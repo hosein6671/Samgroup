@@ -19,7 +19,7 @@ overrides:
   esbuild: 0.28.2
 
 patchedDependencies:
-  next@15.5.29: 832a7f58fd3ed408924d02fc3379e5f238861a59a0bb7ffa07151cbc0d3c3c8a
+  next@15.5.29: b61d94f3416b65bed3bdf95d2bfe3ff56424d69cdffd72f23839ea024f50e5c5
 
 importers:
 
@@ -270,7 +270,7 @@ importers:
         version: 18.4.0
       next:
         specifier: 15.5.29
-        version: 15.5.29(patch_hash=832a7f58fd3ed408924d02fc3379e5f238861a59a0bb7ffa07151cbc0d3c3c8a)(@babel/core@7.29.17(supports-color@8.1.1))(@types/node@24.19.4)(babel-plugin-macros@3.1.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.77.4)
+        version: 15.5.29(patch_hash=b61d94f3416b65bed3bdf95d2bfe3ff56424d69cdffd72f23839ea024f50e5c5)(@babel/core@7.29.17(supports-color@8.1.1))(@types/node@24.19.4)(babel-plugin-macros@3.1.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.77.4)
       react:
         specifier: 19.3.1
         version: 19.3.1
@@ -11812,7 +11812,7 @@ snapshots:
 
   neo-async@2.6.2: {}
 
-  next@15.5.29(patch_hash=832a7f58fd3ed408924d02fc3379e5f238861a59a0bb7ffa07151cbc0d3c3c8a)(@babel/core@7.29.17(supports-color@8.1.1))(@types/node@24.19.4)(babel-plugin-macros@3.1.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.77.4):
+  next@15.5.29(patch_hash=b61d94f3416b65bed3bdf95d2bfe3ff56424d69cdffd72f23839ea024f50e5c5)(@babel/core@7.29.17(supports-color@8.1.1))(@types/node@24.19.4)(babel-plugin-macros@3.1.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.77.4):
     dependencies:
       '@next/env': 15.5.29
       '@swc/helpers': 0.5.15

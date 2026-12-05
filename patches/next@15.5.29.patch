@@ -1,3 +1,39 @@
+diff --git a/dist/compiled/@next/font/dist/google/loader.js b/dist/compiled/@next/font/dist/google/loader.js
+--- a/dist/compiled/@next/font/dist/google/loader.js
++++ b/dist/compiled/@next/font/dist/google/loader.js
+@@ -119,7 +119,31 @@
+             if (fontFileBuffer == null) {
+                 (0, next_font_error_1.nextFontError)(`Failed to fetch \`${fontFamily}\` from Google Fonts.`);
+             }
+-            const ext = /\.(woff|woff2|eot|ttf|otf)$/.exec(googleFontFileUrl)[1];
++            // Google Fonts serves some faces from an extension-less endpoint (`/l/font?kit=...`).
++            // The anchored regex below then matched nothing and reading `[1]` of null threw, which
++            // failed the production build. Prefer the extension carried by the URL, and fall back to
++            // the downloaded file's own signature; the CSS request sends a modern browser user
++            // agent, so an unrecognised signature is woff2.
++            const extFromUrl = /\.(woff2|woff|eot|ttf|otf)(?:[?#]|$)/.exec(googleFontFileUrl);
++            let ext;
++            if (extFromUrl) {
++                ext = extFromUrl[1];
++            }
++            else {
++                const signature = fontFileBuffer.subarray(0, 4).toString('binary');
++                if (signature === 'wOFF') {
++                    ext = 'woff';
++                }
++                else if (signature === 'OTTO') {
++                    ext = 'otf';
++                }
++                else if (signature === 'true' || signature === 'ttcf' || signature === '\u0000\u0001\u0000\u0000') {
++                    ext = 'ttf';
++                }
++                else {
++                    ext = 'woff2';
++                }
++            }
+             // Emit font file to .next/static/media
+             const selfHostedFileUrl = emitFontFile(fontFileBuffer, ext, preloadFontFile, !!adjustFontFallbackMetrics);
+             return {
 diff --git a/dist/esm/server/dev/next-dev-server.js b/dist/esm/server/dev/next-dev-server.js
 index ac6fee65d48e3a7fc861b928cf3c405ea7c15d85..a47ddfb0be991c71cf6d4734f31b33befe49114e 100644
 --- a/dist/esm/server/dev/next-dev-server.js
