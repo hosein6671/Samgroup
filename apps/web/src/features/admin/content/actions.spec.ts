@@ -64,8 +64,8 @@ describe("content editor save actions", () => {
     input.set("locale", "hi");
     expect((await saveContent(previous, input)).saved).toBe(true);
     expect(mocks.patch).toHaveBeenCalledWith(
-      "/admin/products/product-id",
-      expect.objectContaining({ locale: "hi" }),
+      "/admin/products/product-id?locale=hi",
+      expect.objectContaining({ action: "publish" }),
       { accessToken: "server-only-token" },
     );
     expect(mocks.revalidate).toHaveBeenCalledWith("/hi/products/example");

@@ -1,4 +1,4 @@
-# ADR-030: Localized Blog editorial drafts, publication and SEO
+# ADR-033: Localized Blog editorial drafts, publication and SEO
 
 ## Status
 

@@ -1,0 +1,63 @@
+{
+  "status": "owner_approved",
+  "scope": "Display names only; the eight existing Product Type slugs and default English names stay unchanged",
+  "types": [
+    {
+      "slug": "engine-oils",
+      "fa": "روغن موتور",
+      "ar": "زيوت المحركات",
+      "hi": "इंजन ऑयल",
+      "fr": "Huiles moteur"
+    },
+    {
+      "slug": "industrial-oils",
+      "fa": "روغن‌های صنعتی",
+      "ar": "الزيوت الصناعية",
+      "hi": "औद्योगिक ऑयल",
+      "fr": "Huiles industrielles"
+    },
+    {
+      "slug": "lubricant-additives",
+      "fa": "افزودنی‌های روان‌کار",
+      "ar": "إضافات مواد التشحيم",
+      "hi": "लुब्रिकेंट एडिटिव",
+      "fr": "Additifs pour lubrifiants"
+    },
+    {
+      "slug": "gear-oils",
+      "fa": "روغن دنده",
+      "ar": "زيوت التروس",
+      "hi": "गियर ऑयल",
+      "fr": "Huiles pour engrenages"
+    },
+    {
+      "slug": "marine-oils",
+      "fa": "روغن دریایی",
+      "ar": "الزيوت البحرية",
+      "hi": "समुद्री ऑयल",
+      "fr": "Huiles marines"
+    },
+    {
+      "slug": "hydraulic-oils",
+      "fa": "روغن هیدرولیک",
+      "ar": "الزيوت الهيدروليكية",
+      "hi": "हाइड्रॉलिक ऑयल",
+      "fr": "Huiles hydrauliques"
+    },
+    {
+      "slug": "antifreeze-coolants",
+      "fa": "ضدیخ و ضدجوش",
+      "ar": "مضادات التجمد وسوائل التبريد",
+      "hi": "एंटीफ्रीज़ और कूलेंट",
+      "fr": "Antigels et liquides de refroidissement"
+    },
+    {
+      "slug": "greases",
+      "fa": "گریس",
+      "ar": "الشحوم",
+      "hi": "ग्रीस",
+      "fr": "Graisses"
+    }
+  ],
+  "approvedOn": "2026-12-05"
+}

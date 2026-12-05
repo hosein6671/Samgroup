@@ -49,6 +49,8 @@ COPY --from=build --chown=cms:nodejs /workspace/apps/cms/.next/standalone ./
 COPY --from=build --chown=cms:nodejs /workspace/apps/cms/.next/static ./apps/cms/.next/static
 COPY --from=build --chown=cms:nodejs /release/cms-cli /cms-cli
 
+COPY --chown=cms:nodejs output/release/cms-publication.json output/release/cms-publication-manifest.json /cms-cli/content/
+
 USER cms
 EXPOSE 3000
 CMD ["node", "apps/cms/server.js"]

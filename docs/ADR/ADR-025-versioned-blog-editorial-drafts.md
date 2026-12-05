@@ -3,7 +3,7 @@
 Status: Accepted, 2026-09-11. The owner explicitly approved this recommendation and authorized implementation.
 
 **Accepted amendment, 30 November 2026:**
-[ADR-030](./ADR-030-localized-blog-editorial-content.md) adds a non-default-locale draft/publication
+[ADR-030](./ADR-033-localized-blog-editorial-content.md) adds a non-default-locale draft/publication
 path. The default-locale decision below remains unchanged; acceptance does not certify deployment.
 
 ## Context

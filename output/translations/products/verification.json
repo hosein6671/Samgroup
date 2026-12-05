@@ -1,0 +1,13 @@
+{
+  "products": 100,
+  "locales": ["en", "fa", "ar", "hi", "fr"],
+  "authoredTemplates": 1491,
+  "translatedFieldBindings": 3720,
+  "finalPersianPreserved": true,
+  "existingEnglishPreserved": true,
+  "namesSlugsAndSourceRefsPreserved": true,
+  "protectedValuesPreserved": true,
+  "imagesIncluded": false,
+  "ownerPublicationApproved": true,
+  "sha256": "8d39964da95a2bb75ba33aeb7e634fea4b04ce22184a87ce65388f3961c22e8e"
+}

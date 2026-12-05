@@ -24,12 +24,13 @@ import { RolesGuard } from "../identity/guards/roles.guard";
 import type { AuthenticatedUser } from "../identity/authenticated-user";
 import {
   ProductEditorialEdit,
+  ProductEditorLocaleQuery,
   ProductEditorQuery,
   ProductSegmentsEdit,
 } from "./product-editor.dto";
-import { LocaleQuery } from "../../common/locale/locale.query";
-import { LocaleResolutionService } from "../../common/locale/locale-resolution.service";
 import { ProductEditorService } from "./product-editor.service";
+import { ProductEditorLocalizationService } from "./product-editor-localization.service";
+import { LocaleResolutionService } from "../../common/locale/locale-resolution.service";
 
 @Controller("admin/products")
 @UseGuards(JwtAuthGuard, RolesGuard)
@@ -37,6 +38,7 @@ import { ProductEditorService } from "./product-editor.service";
 export class ProductEditorController {
   constructor(
     private readonly editor: ProductEditorService,
+    private readonly localized: ProductEditorLocalizationService,
     private readonly locales: LocaleResolutionService,
   ) {}
   @Get()
@@ -49,9 +51,11 @@ export class ProductEditorController {
   @Header("Cache-Control", "no-store")
   async get(
     @Param("id", ParseUUIDPipe) id: string,
-    @Query() query: LocaleQuery,
+    @Query() query: ProductEditorLocaleQuery,
   ): Promise<Record<string, unknown>> {
-    return this.editor.get(id, await this.locales.resolve(query.locale));
+    // An unknown or inactive locale is refused by the resolver (400), never treated as default.
+    const locale = await this.locales.resolve(query.locale);
+    return locale.isDefault ? this.editor.get(id) : this.localized.get(id, locale.code);
   }
   @Get(":id/images")
   @Header("Cache-Control", "no-store")
@@ -110,13 +114,11 @@ export class ProductEditorController {
     @Param("id", ParseUUIDPipe) id: string,
     @CurrentUser() actor: AuthenticatedUser,
     @Body() body: ProductEditorialEdit,
+    @Query() query: ProductEditorLocaleQuery,
   ): Promise<{ revision: string; slug: string }> {
-    return this.editor.save(
-      id,
-      actor.id,
-      body,
-      await this.locales.resolve(body.locale),
-      actor.email,
-    );
+    const locale = await this.locales.resolve(query.locale);
+    return locale.isDefault
+      ? this.editor.save(id, actor.id, body)
+      : this.localized.save(id, locale.code, actor.id, body, actor.email);
   }
 }

@@ -1,0 +1,1436 @@
+{
+  "version": 1,
+  "locale": "fr",
+  "sourceDigest": "1307356f588cdbee9747be02d18c2b9a1b51bef0e1aa2576a75fc560cd63aa52",
+  "authoring": "assistant_authored",
+  "status": "authored_translation",
+  "rows": [
+    [
+      0,
+      "{{p0}} est une huile moteur diesel entièrement synthétique de grade de viscosité SAE {{p1}}W{{p2}}, conforme à la catégorie {{p3}}. L’API définit la catégorie {{p4}} pour les moteurs diesel quatre temps à haut régime conçus pour les normes d’émissions routières du millésime {{p5}} et la norme Tier {{p6}} des équipements non routiers ; elle couvre également les moteurs diesel plus anciens.\n\nLe tableau des caractéristiques présente les valeurs typiques de la fiche technique et leurs méthodes d’essai ASTM : viscosité cinématique à {{p7}} et {{p8}} degrés Celsius, viscosité au démarrage à froid, indice de basicité, volatilité Noack et tendance au moussage, ainsi que viscosité après cisaillement et corrosion du cuivre. Avant toute commande, comparez ces valeurs et la catégorie API aux exigences du constructeur du moteur."
+    ],
+    [1, "Moteurs diesel quatre temps à haut régime"],
+    [
+      2,
+      "Moteurs dont le constructeur prescrit la catégorie {{p0}} ou l’une des catégories diesel antérieures couvertes par {{p1}}."
+    ],
+    [3, "Équipements routiers et non routiers"],
+    [
+      4,
+      "La catégorie API {{p0}} concerne les moteurs conçus pour les normes d’émissions routières et Tier {{p1}} non routières : camions, autobus et engins hors route dont le manuel prescrit cette catégorie."
+    ],
+    [5, "Conditions climatiques adaptées au grade SAE {{p0}}W{{p1}}"],
+    [
+      6,
+      "Le démarrage à froid est évalué selon {{p0}} à moins {{p1}} degrés Celsius ; choisissez ce grade lorsque la température ambiante et le tableau de viscosité du constructeur autorisent le {{p2}}W{{p3}}."
+    ],
+    [7, "Dans les limites de {{p0}} pour le {{p1}}W{{p2}}"],
+    [
+      8,
+      "La viscosité cinématique à {{p0}} degrés Celsius est de {{p1}} centistokes, dans la plage définie par {{p2}} pour le grade {{p3}} : de {{p4}} à moins de {{p5}} centistokes. La viscosité au démarrage à froid à moins {{p6}} degrés Celsius est de {{p7}} centipoises, inférieure au maximum de {{p8}} centipoises fixé par {{p9}} pour le {{p10}}W."
+    ],
+    [9, "Indice de basicité de {{p0}} milligrammes de KOH par gramme"],
+    [
+      10,
+      "L’indice de basicité total (TBN, méthode {{p0}}) est de {{p1}} milligrammes de KOH par gramme : la réserve alcaline de l’huile pour neutraliser les produits acides de la combustion entre deux vidanges."
+    ],
+    [11, "Indice de viscosité de {{p0}} et volatilité Noack de {{p1}} pour cent en masse"],
+    [
+      12,
+      "L’indice de viscosité de {{p0}} ({{p1}}), la perte par évaporation Noack de {{p2}} pour cent en masse ({{p3}}) et le point d’écoulement de moins {{p4}} degrés Celsius ({{p5}}) sont publiés à titre de valeurs typiques."
+    ],
+    [13, "Peut-on utiliser {{p0}} dans un moteur exigeant {{p1}} ?"],
+    [
+      14,
+      "L’API définit la catégorie {{p0}} pour les moteurs conçus pour les normes {{p1}} ainsi que les moteurs diesel plus anciens ; elle constitue donc généralement une alternative compatible avec les exigences antérieures. Respectez toujours les préconisations du constructeur du moteur, y compris les homologations OEM requises."
+    ],
+    [15, "{{p0}} est-il identique à FA{{p1}} ?"],
+    [
+      16,
+      "Non. L’API définit FA{{p0}} comme une catégorie distincte d’huiles XW{{p1}} pour certains moteurs {{p2}} et précise qu’elle n’est pas interchangeable avec {{p3}} ou les catégories antérieures."
+    ],
+    [17, "Huile moteur diesel {{p0}} | Groupe SAM"],
+    [
+      18,
+      "Huile moteur diesel {{p0}}, grade SAE {{p1}}W{{p2}}, catégorie {{p3}} ; indice de viscosité {{p4}} et TBN {{p5}}. Caractéristiques techniques et demande de prix."
+    ],
+    [
+      19,
+      "{{p0}} est une huile moteur diesel de technologie synthétique de grade de viscosité SAE {{p1}}W{{p2}}, conforme à la catégorie {{p3}}. L’API définit la catégorie {{p4}} pour les moteurs diesel quatre temps à haut régime conçus pour les normes d’émissions routières du millésime {{p5}} et la norme Tier {{p6}} des équipements non routiers ; elle couvre également les moteurs diesel plus anciens.\n\nLe tableau des caractéristiques présente les valeurs typiques de la fiche technique et leurs méthodes d’essai ASTM : viscosité cinématique à {{p7}} et {{p8}} degrés Celsius, viscosité au démarrage à froid, indice de basicité, volatilité Noack et tendance au moussage. Avant toute commande, comparez ces valeurs et la catégorie API aux exigences du constructeur du moteur."
+    ],
+    [20, "Quelle est la différence entre {{p0}} et {{p1}} ?"],
+    [
+      21,
+      "L’API définit la catégorie {{p0}} pour les moteurs conçus pour les normes routières {{p1}} et Tier {{p2}} non routières, et la catégorie {{p3}} pour les moteurs conçus pour les normes {{p4}}. Si le manuel du moteur prescrit {{p5}}, choisissez une huile {{p6}}."
+    ],
+    [
+      22,
+      "{{p0}} est une huile moteur diesel pour les applications à couple élevé, de grade de viscosité SAE {{p1}}W{{p2}}, conforme à la catégorie {{p3}}. L’API a introduit la catégorie {{p4}} en {{p5}} pour les moteurs quatre temps à haut régime conçus pour les normes d’émissions {{p6}}, notamment les moteurs équipés de la recirculation des gaz d’échappement (EGR).\n\nLe tableau des caractéristiques présente les valeurs typiques de la fiche technique et leurs méthodes d’essai ASTM : viscosité cinématique à {{p7}} et {{p8}} degrés Celsius, viscosité au démarrage à froid, indice de basicité, volatilité Noack et tendance au moussage, ainsi que viscosité après cisaillement et corrosion du cuivre. Avant toute commande, comparez ces valeurs et la catégorie API aux exigences du constructeur du moteur."
+    ],
+    [
+      23,
+      "Moteurs dont le manuel prescrit la catégorie {{p0}} ou une catégorie diesel API antérieure."
+    ],
+    [24, "Quel grade de viscosité {{p0}} choisir ?"],
+    [
+      25,
+      "Nous proposons la catégorie {{p0}} en plusieurs grades SAE. Selon {{p1}}, un indice hivernal plus faible est évalué au démarrage à une température plus basse : {{p2}}W à moins {{p3}}, {{p4}}W à moins {{p5}} et {{p6}}W à moins {{p7}} degrés Celsius. Suivez le tableau de viscosité du manuel du moteur en fonction de votre climat."
+    ],
+    [
+      26,
+      "{{p0}} est une huile moteur diesel pour service très sévère, de grade de viscosité SAE {{p1}}W{{p2}}, conforme à la catégorie {{p3}}. L’API a introduit la catégorie {{p4}} en {{p5}} pour les moteurs quatre temps à haut régime conçus pour les normes d’émissions {{p6}}.\n\nLe tableau des caractéristiques présente les valeurs typiques de la fiche technique et leurs méthodes d’essai ASTM : viscosité cinématique à {{p7}} et {{p8}} degrés Celsius, viscosité au démarrage à froid, indice de basicité, volatilité Noack et tendance au moussage, ainsi que viscosité après cisaillement et corrosion du cuivre. Avant toute commande, comparez ces valeurs et la catégorie API aux exigences du constructeur du moteur."
+    ],
+    [
+      27,
+      "{{p0}} est une huile moteur diesel pour service sévère, de grade de viscosité SAE {{p1}}W{{p2}}, conforme à la catégorie {{p3}}. L’API classe désormais {{p4}} comme obsolète : cette catégorie ne convient pas à la plupart des moteurs diesel automobiles construits après {{p5}} et ne concerne que les moteurs plus anciens dont le manuel la prescrit.\n\nLe tableau des caractéristiques présente les valeurs typiques de la fiche technique et leurs méthodes d’essai ASTM : viscosité cinématique à {{p6}} et {{p7}} degrés Celsius, viscosité au démarrage à froid, indice de basicité, volatilité Noack et tendance au moussage, ainsi que viscosité après cisaillement et corrosion du cuivre. Avant toute commande, comparez ces valeurs et la catégorie API aux exigences du constructeur du moteur."
+    ],
+    [28, "Moteurs diesel anciens exigeant {{p0}}"],
+    [
+      29,
+      "Moteurs et flottes dont les instructions d’entretien prescrivent la catégorie {{p0}}, généralement des équipements construits avant l’introduction des catégories diesel plus récentes."
+    ],
+    [30, "{{p0}} convient-il aux moteurs diesel récents ?"],
+    [
+      31,
+      "L’API classe la catégorie {{p0}} comme obsolète et inadaptée à la plupart des moteurs diesel automobiles construits après {{p1}}. Pour les moteurs plus récents, choisissez la catégorie prescrite dans le manuel, par exemple {{p2}}, {{p3}} ou {{p4}}."
+    ],
+    [
+      32,
+      "{{p0}} est une huile moteur diesel multigrade pour moteurs diesel lourds, formulée à partir d’une huile de base entièrement synthétique et d’un ensemble d’additifs avancé. Grades disponibles : CJ{{p1}} {{p2}}W{{p3}}, CJ{{p4}} {{p5}}W{{p6}}. L’API définit la catégorie {{p7}} pour les moteurs diesel quatre temps à haut régime conçus pour les normes d’émissions routières du millésime {{p8}} et la norme Tier {{p9}} des équipements non routiers ; elle couvre également les moteurs diesel plus anciens.\n\nLe tableau présente séparément, pour chaque grade, la viscosité à {{p10}} degrés Celsius, l’indice de viscosité, le point d’éclair, le point d’écoulement, la masse volumique et l’indice de basicité, pour permettre une comparaison directe avant commande."
+    ],
+    [33, "Moteurs diesel lourds"],
+    [
+      34,
+      "Camions, autobus et engins dont le manuel moteur prescrit la catégorie {{p0}} ou une catégorie diesel antérieure."
+    ],
+    [35, "Valeurs publiées par grade"],
+    [
+      36,
+      "CJ{{p0}} {{p1}}W{{p2}} : viscosité à {{p3}} degrés de {{p4}} centistokes, indice de viscosité {{p5}}, TBN {{p6}}, point d’écoulement de moins {{p7}} degrés ; CJ{{p8}} {{p9}}W{{p10}} : viscosité à {{p11}} degrés de {{p12}} centistokes, indice de viscosité {{p13}}, TBN {{p14}}, point d’écoulement de moins {{p15}} degrés."
+    ],
+    [37, "Choix du grade de viscosité"],
+    [
+      38,
+      "{{p0}} grades dans une même gamme : une flotte peut conserver un même niveau API malgré des climats ou des exigences moteur différents."
+    ],
+    [39, "Quel grade choisir ?"],
+    [
+      40,
+      "Choisissez le grade SAE prescrit dans le manuel du moteur en fonction de la plage de températures ambiantes. Les huiles multigrades, telles que {{p0}}W{{p1}}, couvrent une plage de températures plus large que les huiles monogrades, telles que SAE {{p2}} ou {{p3}}."
+    ],
+    [
+      41,
+      "Huile moteur diesel {{p0}}, catégorie {{p1}}, grades CJ{{p2}} {{p3}}W{{p4}}, CJ{{p5}} {{p6}}W{{p7}} ; viscosité, indice de viscosité, point d’éclair et TBN de chaque grade. Demande de prix."
+    ],
+    [
+      42,
+      "{{p0}} est une huile moteur diesel multigrade à base minérale, formulée avec une réserve alcaline (TBN) élevée pour maîtriser la corrosion. Grades disponibles : CI{{p1}} {{p2}}W{{p3}}, CI{{p4}} {{p5}}W{{p6}}. L’API a introduit la catégorie {{p7}} en {{p8}} pour les moteurs quatre temps à haut régime conçus pour les normes d’émissions {{p9}}, notamment les moteurs équipés de la recirculation des gaz d’échappement (EGR).\n\nLe tableau présente séparément, pour chaque grade, la viscosité à {{p10}} degrés Celsius, l’indice de viscosité, le point d’éclair, le point d’écoulement, la masse volumique et l’indice de basicité, pour permettre une comparaison directe avant commande."
+    ],
+    [43, "Véhicules diesel modernes"],
+    [
+      44,
+      "Véhicules diesel routiers dont le manuel prescrit la catégorie {{p0}} ou une catégorie antérieure."
+    ],
+    [45, "Engins de travaux routiers"],
+    [
+      46,
+      "Équipements de construction et de travaux routiers à moteur diesel, conformément à la documentation source du produit."
+    ],
+    [
+      47,
+      "CI{{p0}} {{p1}}W{{p2}} : viscosité à {{p3}} degrés de {{p4}} centistokes, indice de viscosité {{p5}}, TBN {{p6}}, point d’écoulement de moins {{p7}} degrés ; CI{{p8}} {{p9}}W{{p10}} : viscosité à {{p11}} degrés de {{p12}} centistokes, indice de viscosité {{p13}}, TBN {{p14}}, point d’écoulement de moins {{p15}} degrés."
+    ],
+    [48, "Réserve alcaline pour maîtriser la corrosion"],
+    [
+      49,
+      "Le catalogue source présente cette huile par son alcalinité ; le TBN publié pour chaque grade est de {{p0}} milligrammes de KOH par gramme."
+    ],
+    [
+      50,
+      "Huile moteur diesel {{p0}}, catégorie {{p1}}, grades CI{{p2}} {{p3}}W{{p4}}, CI{{p5}} {{p6}}W{{p7}} ; viscosité, indice de viscosité, point d’éclair et TBN de chaque grade. Demande de prix."
+    ],
+    [
+      51,
+      "{{p0}} est une huile moteur diesel pour moteurs diesel quatre temps à haut régime préconisant le niveau de performance {{p1}}, notamment les moteurs à compresseur et turbocompressés. Grades disponibles : CH{{p2}} {{p3}}W{{p4}}, CH{{p5}} {{p6}}W{{p7}}. L’API a introduit la catégorie {{p8}} en {{p9}} pour les moteurs quatre temps à haut régime conçus pour les normes d’émissions {{p10}}.\n\nLe tableau présente séparément, pour chaque grade, la viscosité à {{p11}} degrés Celsius, l’indice de viscosité, le point d’éclair, le point d’écoulement, la masse volumique et l’indice de basicité, pour permettre une comparaison directe avant commande."
+    ],
+    [52, "Moteurs diesel turbocompressés et à compresseur"],
+    [
+      53,
+      "Moteurs quatre temps à haut régime pour lesquels le niveau de performance {{p0}} est recommandé."
+    ],
+    [54, "Construction, mines et agriculture"],
+    [
+      55,
+      "Engins de construction, de travaux routiers, d’exploitation minière et d’agriculture, conformément à la documentation source du produit."
+    ],
+    [
+      56,
+      "CH{{p0}} {{p1}}W{{p2}} : viscosité à {{p3}} degrés de {{p4}} centistokes, indice de viscosité {{p5}}, TBN {{p6}}, point d’écoulement de moins {{p7}} degrés ; CH{{p8}} {{p9}}W{{p10}} : viscosité à {{p11}} degrés de {{p12}} centistokes, indice de viscosité {{p13}}, TBN {{p14}}, point d’écoulement de moins {{p15}} degrés."
+    ],
+    [
+      57,
+      "Huile moteur diesel {{p0}}, catégorie {{p1}}, grades CH{{p2}} {{p3}}W{{p4}}, CH{{p5}} {{p6}}W{{p7}} ; viscosité, indice de viscosité, point d’éclair et TBN de chaque grade. Demande de prix."
+    ],
+    [
+      58,
+      "{{p0}} est une huile moteur diesel monograde à base minérale, formulée avec une réserve alcaline (TBN) élevée. Grades disponibles : {{p1}} {{p2}}, {{p3}} {{p4}}. L’API classe la catégorie {{p5}} comme obsolète : elle ne convient pas à la plupart des moteurs diesel automobiles construits après {{p6}}.\n\nLe tableau présente séparément, pour chaque grade, la viscosité à {{p7}} degrés Celsius, l’indice de viscosité, le point d’éclair, le point d’écoulement, la masse volumique et l’indice de basicité, pour permettre une comparaison directe avant commande."
+    ],
+    [59, "Engins diesel de travaux routiers, conformément à la documentation source du produit."],
+    [60, "Véhicules diesel à aspiration naturelle"],
+    [61, "Véhicules diesel sans compresseur, en service normal, dont le manuel prescrit {{p0}}."],
+    [
+      62,
+      "{{p0}} {{p1}} : viscosité à {{p2}} degrés de {{p3}} centistokes, indice de viscosité {{p4}}, TBN {{p5}}, point d’écoulement de moins {{p6}} degrés ; {{p7}} {{p8}} : viscosité à {{p9}} degrés de {{p10}} centistokes, indice de viscosité {{p11}}, TBN {{p12}}, point d’écoulement de moins {{p13}} degrés."
+    ],
+    [
+      63,
+      "Huile moteur diesel {{p0}}, catégorie {{p1}}, grades {{p2}} {{p3}}, {{p4}} {{p5}} ; viscosité, indice de viscosité, point d’éclair et TBN de chaque grade. Demande de prix."
+    ],
+    [
+      64,
+      "{{p0}} est une huile moteur essence à base synthétique pour voitures particulières, de grade de viscosité SAE {{p1}}W{{p2}}, conforme à la catégorie {{p3}}. L’API présente la catégorie {{p4}} comme actuelle pour les moteurs automobiles à essence du millésime {{p5}} et antérieurs.\n\nLe tableau des caractéristiques présente les valeurs typiques et leurs méthodes ASTM : viscosité cinématique, viscosité au démarrage à froid, volatilité Noack, indice de basicité, stabilité au cisaillement, tendance au moussage et corrosion du cuivre. Il permet de comparer l’huile aux prescriptions du manuel du véhicule avant l’achat."
+    ],
+    [65, "Moteurs essence de voitures particulières"],
+    [
+      66,
+      "Véhicules dont le manuel prescrit la catégorie {{p0}} — selon l’API, moteurs essence du millésime {{p1}} et antérieurs — ou une catégorie essence antérieure."
+    ],
+    [67, "Conditions climatiques adaptées au grade SAE {{p0}}W{{p1}}"],
+    [
+      68,
+      "L’indice hivernal {{p0}}W est testé selon {{p1}} à moins {{p2}} degrés Celsius ; utilisez ce grade lorsque le tableau de viscosité du manuel autorise le {{p3}}W{{p4}} pour la température locale."
+    ],
+    [69, "Peut-on utiliser {{p0}} lorsque le manuel prescrit {{p1}} ?"],
+    [
+      70,
+      "{{p0}} est une catégorie plus récente, introduite en {{p1}} avec une protection accrue contre le préallumage à bas régime et l’usure de la chaîne de distribution. Si le manuel prescrit {{p2}}, utilisez une huile {{p3}} ; {{p4}} concerne les moteurs du millésime {{p5}} et antérieurs."
+    ],
+    [71, "Huile moteur essence {{p0}} | Groupe SAM"],
+    [
+      72,
+      "Huile moteur essence à base synthétique {{p0}}, grade SAE {{p1}}W{{p2}}, catégorie {{p3}} ; indice de viscosité {{p4}} et volatilité Noack {{p5}} pour cent. Caractéristiques techniques et demande de prix."
+    ],
+    [
+      73,
+      "{{p0}} est une huile moteur essence semi-synthétique pour voitures particulières, de grade de viscosité SAE {{p1}}W{{p2}}, conforme à la catégorie {{p3}}. L’API présente la catégorie {{p4}} comme actuelle pour les moteurs automobiles à essence du millésime {{p5}} et antérieurs.\n\nLe tableau des caractéristiques présente les valeurs typiques et leurs méthodes ASTM : viscosité cinématique, viscosité au démarrage à froid, volatilité Noack, indice de basicité, stabilité au cisaillement, tendance au moussage et corrosion du cuivre. Il permet de comparer l’huile aux prescriptions du manuel du véhicule avant l’achat."
+    ],
+    [74, "{{p0}} convient-il à mon véhicule ?"],
+    [
+      75,
+      "L’API considère la catégorie {{p0}} comme adaptée aux moteurs essence du millésime {{p1}} et antérieurs. Vérifiez la catégorie API et le grade SAE indiqués dans le manuel du véhicule ; les moteurs plus récents nécessitent généralement une catégorie plus récente."
+    ],
+    [
+      76,
+      "Huile moteur essence semi-synthétique {{p0}}, grade SAE {{p1}}W{{p2}}, catégorie {{p3}} ; indice de viscosité {{p4}} et volatilité Noack {{p5}} pour cent. Caractéristiques techniques et demande de prix."
+    ],
+    [
+      77,
+      "{{p0}} est une huile moteur essence pour voitures particulières, de grade de viscosité SAE {{p1}}W{{p2}}, conforme à la catégorie {{p3}}. L’API présente la catégorie {{p4}} comme actuelle pour les moteurs automobiles à essence du millésime {{p5}} et antérieurs.\n\nLe tableau des caractéristiques présente les valeurs typiques et leurs méthodes ASTM : viscosité cinématique, viscosité au démarrage à froid, volatilité Noack, indice de basicité, stabilité au cisaillement, tendance au moussage et corrosion du cuivre. Il permet de comparer l’huile aux prescriptions du manuel du véhicule avant l’achat."
+    ],
+    [
+      78,
+      "Huile moteur essence {{p0}}, grade SAE {{p1}}W{{p2}}, catégorie {{p3}} ; indice de viscosité {{p4}} et volatilité Noack {{p5}} pour cent. Caractéristiques techniques et demande de prix."
+    ],
+    [
+      79,
+      "{{p0}} est une huile moteur essence multigrade à base synthétique et d’additifs pour véhicules essence modernes, en quatre grades de {{p1}}W{{p2}} à {{p3}}W{{p4}}. Grades disponibles : {{p5}} {{p6}}W{{p7}}, {{p8}} {{p9}}W{{p10}}, {{p11}} {{p12}}W{{p13}}, {{p14}} {{p15}}W{{p16}}. L’API présente la catégorie {{p17}} comme actuelle pour les moteurs automobiles à essence du millésime {{p18}} et antérieurs.\n\nLe tableau présente séparément, pour chaque grade, la viscosité à {{p19}} degrés Celsius, l’indice de viscosité, le point d’éclair, le point d’écoulement, la masse volumique et l’indice de basicité, pour permettre une comparaison directe avant commande."
+    ],
+    [80, "Véhicules essence modernes"],
+    [
+      81,
+      "Véhicules dont le manuel prescrit {{p0}} — selon l’API, moteurs essence du millésime {{p1}} et antérieurs."
+    ],
+    [
+      82,
+      "{{p0}} {{p1}}W{{p2}} : viscosité à {{p3}} degrés de {{p4}} centistokes, indice de viscosité {{p5}}, TBN {{p6}}, point d’écoulement de moins {{p7}} degrés ; {{p8}} {{p9}}W{{p10}} : viscosité à {{p11}} degrés de {{p12}} centistokes, indice de viscosité {{p13}}, TBN {{p14}}, point d’écoulement de moins {{p15}} degrés ; {{p16}} {{p17}}W{{p18}} : viscosité à {{p19}} degrés de {{p20}} centistokes, indice de viscosité {{p21}}, TBN {{p22}}, point d’écoulement de moins {{p23}} degrés ; {{p24}} {{p25}}W{{p26}} : viscosité à {{p27}} degrés de {{p28}} centistokes, indice de viscosité {{p29}}, TBN {{p30}}, point d’écoulement de moins {{p31}} degrés."
+    ],
+    [
+      83,
+      "Basez-vous sur le grade SAE du manuel du véhicule. Selon {{p0}}, un indice W inférieur est évalué au démarrage à une température plus basse : {{p1}}W à moins {{p2}}, {{p3}}W à moins {{p4}}, {{p5}}W à moins {{p6}} et {{p7}}W à moins {{p8}} degrés Celsius. Le second nombre indique le grade de viscosité à température de fonctionnement."
+    ],
+    [84, "Ce produit est-il identique à {{p0}} pour motos ?"],
+    [
+      85,
+      "Non. Ce produit {{p0}} est destiné aux voitures particulières ; {{p1}} pour motos est un produit distinct, entièrement synthétique, pour motos quatre temps."
+    ],
+    [
+      86,
+      "Huile moteur essence {{p0}}, catégorie {{p1}}, grades {{p2}} {{p3}}W{{p4}}, {{p5}} {{p6}}W{{p7}}, {{p8}} {{p9}}W{{p10}}, {{p11}} {{p12}}W{{p13}} ; viscosité, indice de viscosité, point d’éclair et TBN de chaque grade. Demande de prix."
+    ],
+    [
+      87,
+      "{{p0}} est une huile moteur essence multigrade à base synthétique et d’additifs pour véhicules essence modernes, avec des grades portant la double désignation {{p1}}/{{p2}}. Grades disponibles : {{p3}}/{{p4}} {{p5}}W{{p6}}, {{p7}}/{{p8}} {{p9}}W{{p10}}. L’API présente la catégorie {{p11}} comme actuelle pour les moteurs automobiles à essence du millésime {{p12}} et antérieurs.\n\nLe tableau présente séparément, pour chaque grade, la viscosité à {{p13}} degrés Celsius, l’indice de viscosité, le point d’éclair, le point d’écoulement, la masse volumique et l’indice de basicité, pour permettre une comparaison directe avant commande."
+    ],
+    [88, "Voitures particulières à essence"],
+    [
+      89,
+      "{{p0}}/{{p1}} {{p2}}W{{p3}} : viscosité à {{p4}} degrés de {{p5}} centistokes, indice de viscosité {{p6}}, TBN {{p7}}, point d’écoulement de moins {{p8}} degrés ; {{p9}}/{{p10}} {{p11}}W{{p12}} : viscosité à {{p13}} degrés de {{p14}} centistokes, indice de viscosité {{p15}}, TBN {{p16}}, point d’écoulement de moins {{p17}} degrés."
+    ],
+    [
+      90,
+      "Huile moteur essence {{p0}}, catégorie {{p1}}, grades {{p2}}/{{p3}} {{p4}}W{{p5}}, {{p6}}/{{p7}} {{p8}}W{{p9}} ; viscosité, indice de viscosité, point d’éclair et TBN de chaque grade. Demande de prix."
+    ],
+    [
+      91,
+      "{{p0}} est une huile moteur essence multigrade à base semi-synthétique et d’additifs, avec des grades portant la double désignation {{p1}}/{{p2}}. Grades disponibles : {{p3}}/{{p4}} {{p5}}W{{p6}}, {{p7}}/{{p8}} {{p9}}W{{p10}}. L’API présente la catégorie {{p11}} comme actuelle pour les moteurs automobiles à essence du millésime {{p12}} et antérieurs.\n\nLe tableau présente séparément, pour chaque grade, la viscosité à {{p13}} degrés Celsius, l’indice de viscosité, le point d’éclair, le point d’écoulement, la masse volumique et l’indice de basicité, pour permettre une comparaison directe avant commande."
+    ],
+    [
+      92,
+      "{{p0}} est une huile moteur essence multigrade à base minérale et d’additifs, avec des grades portant la double désignation {{p1}}/{{p2}}. Grades disponibles : {{p3}}/{{p4}} {{p5}}W{{p6}}, {{p7}}/{{p8}} {{p9}}W{{p10}}. L’API présente la catégorie {{p11}} comme actuelle pour les moteurs automobiles à essence du millésime {{p12}} et antérieurs.\n\nLe tableau présente séparément, pour chaque grade, la viscosité à {{p13}} degrés Celsius, l’indice de viscosité, le point d’éclair, le point d’écoulement, la masse volumique et l’indice de basicité, pour permettre une comparaison directe avant commande."
+    ],
+    [
+      93,
+      "{{p0}} est une huile moteur essence multigrade à base minérale et d’additifs, de grade {{p1}}/{{p2}} {{p3}}W{{p4}}. Grades disponibles : {{p5}}/{{p6}} {{p7}}W{{p8}}. L’API classe la catégorie {{p9}} comme obsolète : elle ne convient pas à la plupart des moteurs automobiles à essence construits après {{p10}}.\n\nLe tableau présente séparément, pour chaque grade, la viscosité à {{p11}} degrés Celsius, l’indice de viscosité, le point d’éclair, le point d’écoulement, la masse volumique et l’indice de basicité, pour permettre une comparaison directe avant commande."
+    ],
+    [94, "Véhicules essence anciens"],
+    [
+      95,
+      "Véhicules dont le manuel prescrit {{p0}} ; l’API considère cette catégorie comme obsolète pour la plupart des moteurs construits après {{p1}}."
+    ],
+    [
+      96,
+      "{{p0}}/{{p1}} {{p2}}W{{p3}} : viscosité à {{p4}} degrés de {{p5}} centistokes, indice de viscosité {{p6}}, TBN {{p7}}, point d’écoulement de moins {{p8}} degrés."
+    ],
+    [
+      97,
+      "Disponible dans un seul grade, ce produit simplifie la gestion des stocks des flottes utilisant une seule viscosité."
+    ],
+    [
+      98,
+      "Huile moteur essence {{p0}}, catégorie {{p1}}, grades {{p2}}/{{p3}} {{p4}}W{{p5}} ; viscosité, indice de viscosité, point d’éclair et TBN de chaque grade. Demande de prix."
+    ],
+    [
+      99,
+      "{{p0}} est une gamme d’huiles moteur multigrades et monogrades à base minérale pour véhicules essence et véhicules diesel légers à aspiration naturelle, en service normal. Grades disponibles : {{p1}}/CC {{p2}}, {{p3}}/CC {{p4}}W{{p5}}, {{p6}}/CC {{p7}}. L’API classe la catégorie {{p8}} comme obsolète : elle ne convient pas à la plupart des moteurs automobiles à essence construits après {{p9}}.\n\nLe tableau présente séparément, pour chaque grade, la viscosité à {{p10}} degrés Celsius, l’indice de viscosité, le point d’éclair, le point d’écoulement, la masse volumique et l’indice de basicité, pour permettre une comparaison directe avant commande."
+    ],
+    [100, "Diesels légers à aspiration naturelle"],
+    [
+      101,
+      "Véhicules diesel légers sans compresseur, en service normal, couverts par la partie CC de la désignation {{p0}}/CC."
+    ],
+    [
+      102,
+      "{{p0}}/CC {{p1}} : viscosité à {{p2}} degrés de {{p3}} centistokes, indice de viscosité {{p4}}, TBN {{p5}}, point d’écoulement de moins {{p6}} degrés ; {{p7}}/CC {{p8}}W{{p9}} : viscosité à {{p10}} degrés de {{p11}} centistokes, indice de viscosité {{p12}}, TBN {{p13}}, point d’écoulement de moins {{p14}} degrés ; {{p15}}/CC {{p16}} : viscosité à {{p17}} degrés de {{p18}} centistokes, indice de viscosité {{p19}}, TBN {{p20}}, point d’écoulement de moins {{p21}} degrés."
+    ],
+    [103, "Huile moteur {{p0}} | Groupe SAM"],
+    [
+      104,
+      "Huile moteur {{p0}}, catégorie {{p1}}, grades {{p2}}/CC {{p3}}, {{p4}}/CC {{p5}}W{{p6}}, {{p7}}/CC {{p8}} ; viscosité, indice de viscosité, point d’éclair et TBN de chaque grade. Demande de prix."
+    ],
+    [
+      105,
+      "{{p0}} est une huile moteur monograde à base minérale pour véhicules essence et véhicules diesel légers à aspiration naturelle, en service normal. Grades disponibles : {{p1}} {{p2}}, {{p3}} {{p4}}. L’API classe la catégorie SC comme obsolète : elle ne convient pas à la plupart des moteurs automobiles à essence construits après {{p5}}.\n\nLe tableau présente séparément, pour chaque grade, la viscosité à {{p6}} degrés Celsius, l’indice de viscosité, le point d’éclair, le point d’écoulement, la masse volumique et l’indice de basicité, pour permettre une comparaison directe avant commande."
+    ],
+    [106, "Moteurs anciens"],
+    [
+      107,
+      "Moteurs dont la documentation prescrit {{p0}} ; l’API considère la catégorie SC comme obsolète pour la plupart des moteurs essence construits après {{p1}}."
+    ],
+    [
+      108,
+      "Huile moteur {{p0}}, catégorie API SC, grades {{p1}} {{p2}}, {{p3}} {{p4}} ; viscosité, indice de viscosité, point d’éclair et TBN de chaque grade. Demande de prix."
+    ],
+    [
+      109,
+      "{{p0}} est une huile moteur sans zinc (Zinc-free) pour moteurs diesel de locomotives, formulée à partir d’huiles de base et d’additifs sans zinc. Elle est proposée en deux grades : SAE {{p1}} et SAE {{p2}}w{{p3}}.\n\nLa formulation sans zinc est importante pour les moteurs dont le constructeur limite la teneur en zinc de l’huile ; certains moteurs de locomotives utilisent des matériaux de paliers ou des composants pour lesquels les huiles contenant du zinc ne sont pas recommandées. Le TBN publié pour les deux grades est de {{p4}} milligrammes de KOH par gramme."
+    ],
+    [110, "Moteurs diesel de locomotives"],
+    [111, "Moteurs diesel ferroviaires dont le constructeur exige un lubrifiant sans zinc."],
+    [112, "Applications monogrades ou multigrades"],
+    [
+      113,
+      "SAE {{p0}} pour les moteurs prescrivant une huile monograde et SAE {{p1}}w{{p2}} lorsque le manuel autorise une huile multigrade."
+    ],
+    [114, "Formulation sans zinc"],
+    [115, "Formulée sans zinc, conformément à la documentation source du produit."],
+    [
+      116,
+      "SAE {{p0}}w{{p1}} : viscosité à {{p2}} degrés de {{p3}} centistokes, indice de viscosité {{p4}}, TBN {{p5}}, point d’écoulement de moins {{p6}} degrés ; SAE {{p7}} : viscosité à {{p8}} degrés de {{p9}} centistokes, indice de viscosité {{p10}}, TBN {{p11}}, point d’écoulement de moins {{p12}} degrés."
+    ],
+    [117, "Pourquoi une huile de locomotive doit-elle être sans zinc ?"],
+    [
+      118,
+      "Certains constructeurs de moteurs de locomotives limitent le zinc dans l’huile en raison des matériaux utilisés dans le moteur. Vérifiez les exigences du constructeur avant de changer d’huile."
+    ],
+    [119, "Huile moteur de locomotive sans zinc {{p0}} | Groupe SAM"],
+    [
+      120,
+      "Huile moteur diesel de locomotive sans zinc, grades SAE {{p0}} et SAE {{p1}}w{{p2}}, TBN {{p3}}. Données d’essai et demande de prix auprès du Groupe SAM."
+    ],
+    [
+      121,
+      "{{p0}} est une huile moteur de compétition à base synthétique et de formulation spécifique, destinée aux voitures de course et à la conduite intensive. Elle est proposée en deux grades : {{p1}}W{{p2}} et {{p3}}W{{p4}}.\n\nLe grade à chaud {{p5}} est la classe la plus visqueuse de {{p6}}, choisie pour les moteurs fonctionnant en continu à haute température et sous forte charge. Les indices de viscosité publiés sont {{p7}} et {{p8}} ; les viscosités cinématiques de ces grades sont encore en cours d’examen technique et ne sont pas affichées pour le moment."
+    ],
+    [122, "Voitures de course"],
+    [123, "Moteurs de compétition dont le constructeur prescrit le grade à chaud {{p0}}."],
+    [124, "Conduite intensive"],
+    [
+      125,
+      "Usage routier sous forte charge et à haute température, si le constructeur autorise le grade {{p0}}."
+    ],
+    [126, "Huile de base synthétique"],
+    [
+      127,
+      "Selon la documentation source, formulée à partir d’une huile de base synthétique avec une formulation spécifique à la compétition."
+    ],
+    [
+      128,
+      "{{p0}}W{{p1}} : indice de viscosité {{p2}}, TBN {{p3}}, point d’écoulement de moins {{p4}} degrés ; {{p5}}W{{p6}} : indice de viscosité {{p7}}, TBN {{p8}}, point d’écoulement de moins {{p9}} degrés."
+    ],
+    [129, "Puis-je utiliser le grade {{p0}} dans une voiture ordinaire ?"],
+    [
+      130,
+      "Uniquement si le manuel du véhicule l’autorise. La plupart des moteurs routiers modernes prescrivent des grades moins visqueux ; une huile plus visqueuse que la limite autorisée peut réduire la circulation de l’huile au démarrage."
+    ],
+    [131, "Huile moteur de compétition {{p0}} | Groupe SAM"],
+    [
+      132,
+      "Huile moteur de compétition synthétique, grades {{p0}}W{{p1}} et {{p2}}W{{p3}}, pour voitures de course et conduite intensive ; point d’éclair, point d’écoulement, indice de viscosité et TBN par grade."
+    ],
+    [
+      133,
+      "Dans notre gamme d’huiles pour motos, {{p0}} est une huile moteur à base entièrement synthétique pour motos quatre temps sur circuit, disponible uniquement en grade {{p1}}W{{p2}}.\n\nCe produit est distinct de {{p3}} pour voitures particulières portant le même nom. Le tableau indique une viscosité à {{p4}} degrés Celsius de {{p5}} centistokes, un indice de viscosité de {{p6}} et un TBN de {{p7}} milligrammes de KOH par gramme."
+    ],
+    [134, "Motos quatre temps"],
+    [135, "Motos dont le constructeur prescrit une huile moteur SAE {{p0}}W{{p1}}."],
+    [136, "Carter commun au moteur et à la boîte de vitesses"],
+    [
+      137,
+      "Sur de nombreuses motos, l’huile moteur lubrifie également l’embrayage et la boîte de vitesses ; vérifiez les exigences du constructeur relatives à la compatibilité avec l’embrayage avant utilisation."
+    ],
+    [138, "Disponible dans un seul grade"],
+    [
+      139,
+      "Un seul grade {{p0}}W{{p1}}, pour simplifier les commandes des ateliers et distributeurs."
+    ],
+    [140, "Valeurs publiées"],
+    [
+      141,
+      "Viscosité à {{p0}} degrés de {{p1}} centistokes, indice de viscosité {{p2}}, point d’éclair {{p3}} degrés, point d’écoulement de moins {{p4}} degrés et TBN {{p5}}."
+    ],
+    [142, "Est-ce la même huile que celle pour voitures portant ce nom ?"],
+    [
+      143,
+      "Non. Il s’agit de {{p0}} pour motos ; {{p1}} pour voitures particulières est un autre produit. Précisez la version moto lors de la commande."
+    ],
+    [144, "Huile moto {{p0}} {{p1}}W{{p2}} | Groupe SAM"],
+    [
+      145,
+      "Huile moto {{p0}}, grade {{p1}}W{{p2}}, à base entièrement synthétique ; viscosité, indice de viscosité, point d’éclair et TBN. Demande de prix auprès du Groupe SAM."
+    ],
+    [
+      146,
+      "Dans notre gamme d’huiles pour motos, {{p0}} est une huile moteur à base minérale et d’additifs pour motos, disponible uniquement en grade {{p1}} {{p2}}W{{p3}}.\n\nCe produit est distinct de {{p4}} pour voitures particulières portant le même nom. Le tableau indique une viscosité à {{p5}} degrés Celsius de {{p6}} centistokes, un indice de viscosité de {{p7}} et un TBN de {{p8}} milligrammes de KOH par gramme."
+    ],
+    [
+      147,
+      "Un seul grade {{p0}} {{p1}}W{{p2}}, pour simplifier les commandes des ateliers et distributeurs."
+    ],
+    [148, "Huile moto {{p0}} {{p1}} {{p2}}W{{p3}} | Groupe SAM"],
+    [
+      149,
+      "Huile moto {{p0}}, grade {{p1}} {{p2}}W{{p3}}, à base minérale et d’additifs ; viscosité, indice de viscosité, point d’éclair et TBN. Demande de prix auprès du Groupe SAM."
+    ],
+    [
+      150,
+      "{{p0}} est une huile pour engrenages industriels extrême pression (EP), destinée aux réducteurs industriels fermés. Grades disponibles : {{p1}}, {{p2}}, ISO VG {{p3}}, ISO VG {{p4}}, {{p5}}{{p6}}, {{p7}}{{p8}}, {{p9}}{{p10}}, {{p11}}{{p12}}.\n\nLe tableau présente, pour chaque grade, la viscosité cinématique à {{p13}} et {{p14}} degrés Celsius, l’indice de viscosité, le point d’écoulement, le point d’éclair et la charge de soudure quatre billes, avec les méthodes d’essai. Pour confirmer le grade avant approvisionnement, communiquez vos conditions de fonctionnement à nos spécialistes techniques."
+    ],
+    [151, "Réducteurs industriels fermés"],
+    [
+      152,
+      "Engrenages droits, hélicoïdaux et coniques dont le constructeur prescrit une huile EP dans l’un des grades ISO VG disponibles."
+    ],
+    [
+      153,
+      "{{p0}} : viscosité à {{p1}} degrés de {{p2}} centistokes, viscosité à {{p3}} degrés de {{p4}} centistokes, indice de viscosité {{p5}}, point d’écoulement de moins {{p6}} degrés ; {{p7}} : viscosité à {{p8}} degrés de {{p9}} centistokes, viscosité à {{p10}} degrés de {{p11}} centistokes, indice de viscosité {{p12}}, point d’écoulement de moins {{p13}} degrés ; ISO VG {{p14}} : viscosité à {{p15}} degrés de {{p16}} centistokes, viscosité à {{p17}} degrés de {{p18}} centistokes, indice de viscosité {{p19}}, point d’écoulement de moins {{p20}} degrés ; ISO VG {{p21}} : viscosité à {{p22}} degrés de {{p23}} centistokes, viscosité à {{p24}} degrés de {{p25}} centistokes, indice de viscosité {{p26}}, point d’écoulement de moins {{p27}} degrés ; {{p28}}{{p29}} : viscosité à {{p30}} degrés de {{p31}} centistokes, viscosité à {{p32}} degrés de {{p33}} centistokes, indice de viscosité {{p34}}, point d’écoulement de moins {{p35}} degrés ; {{p36}}{{p37}} : viscosité à {{p38}} degrés de {{p39}} centistokes, viscosité à {{p40}} degrés de {{p41}} centistokes, indice de viscosité {{p42}}, point d’écoulement de moins {{p43}} degrés ; {{p44}}{{p45}} : viscosité à {{p46}} degrés de {{p47}} centistokes, viscosité à {{p48}} degrés de {{p49}} centistokes, indice de viscosité {{p50}}, point d’écoulement de moins {{p51}} degrés ; {{p52}}{{p53}} : viscosité à {{p54}} degrés de {{p55}} centistokes, viscosité à {{p56}} degrés de {{p57}} centistokes, indice de viscosité {{p58}}, point d’écoulement de moins {{p59}} degrés."
+    ],
+    [154, "Grades de viscosité conformes à {{p0}}"],
+    [
+      155,
+      "La viscosité cinématique publiée à {{p0}} degrés Celsius respecte la tolérance de {{p1}} (valeur médiane ±{{p2}} pour cent) pour {{p3}} ({{p4}} centistokes) ; {{p5}} ({{p6}} centistokes) ; ISO VG {{p7}} ({{p8}} centistokes) ; ISO VG {{p9}} ({{p10}} centistokes) ; {{p11}}{{p12}} ({{p13}} centistokes) ; {{p14}}{{p15}} ({{p16}} centistokes) ; {{p17}}{{p18}} ({{p19}} centistokes) ; {{p20}}{{p21}} ({{p22}} centistokes)."
+    ],
+    [156, "Essais complémentaires"],
+    [
+      157,
+      "Outre la viscosité, les données publiées comprennent la charge de soudure quatre billes, le point d’éclair (COC) et la tendance au moussage."
+    ],
+    [158, "Comment choisir le grade adapté ?"],
+    [
+      159,
+      "Commencez par la préconisation du constructeur concernant la viscosité à température de fonctionnement. Le nombre ISO VG correspond à la valeur médiane de la viscosité cinématique à {{p0}} degrés Celsius ({{p1}}) ; les valeurs sont publiées séparément pour chaque grade."
+    ],
+    [160, "{{p0}} | Huile industrielle | Groupe SAM"],
+    [
+      161,
+      "Huile pour engrenages industriels {{p0}}, pour réducteurs fermés, de {{p1}} à {{p2}}, avec données de soudure quatre billes. Demande de prix."
+    ],
+    [
+      162,
+      "{{p0}} est une huile synthétique pour engrenages industriels à base de polyalphaoléfine (PAO). Grades disponibles : ISO VG {{p1}}, ISO VG {{p2}}, {{p3}}{{p4}}, {{p5}}{{p6}}.\n\nLe tableau présente, pour chaque grade, la viscosité cinématique à {{p7}} et {{p8}} degrés Celsius, l’indice de viscosité, le point d’écoulement, le point d’éclair et la charge de soudure quatre billes, avec les méthodes d’essai. Pour confirmer le grade avant approvisionnement, communiquez vos conditions de fonctionnement à nos spécialistes techniques."
+    ],
+    [163, "Réducteurs industriels exigeant une huile synthétique"],
+    [164, "Réducteurs dont le constructeur prescrit une huile pour engrenages à base de PAO."],
+    [
+      165,
+      "ISO VG {{p0}} : viscosité à {{p1}} degrés de {{p2}} centistokes, viscosité à {{p3}} degrés de {{p4}} centistokes, indice de viscosité {{p5}}, point d’écoulement de moins {{p6}} degrés ; ISO VG {{p7}} : viscosité à {{p8}} degrés de {{p9}} centistokes, viscosité à {{p10}} degrés de {{p11}} centistokes, indice de viscosité {{p12}}, point d’écoulement de moins {{p13}} degrés ; {{p14}}{{p15}} : viscosité à {{p16}} degrés de {{p17}} centistokes, viscosité à {{p18}} degrés de {{p19}} centistokes, indice de viscosité {{p20}}, point d’écoulement de moins {{p21}} degrés ; {{p22}}{{p23}} : viscosité à {{p24}} degrés de {{p25}} centistokes, viscosité à {{p26}} degrés de {{p27}} centistokes, indice de viscosité {{p28}}, point d’écoulement de moins {{p29}} degrés."
+    ],
+    [
+      166,
+      "La viscosité cinématique publiée à {{p0}} degrés Celsius respecte la tolérance de {{p1}} (valeur médiane ±{{p2}} pour cent) pour ISO VG {{p3}} ({{p4}} centistokes) ; ISO VG {{p5}} ({{p6}} centistokes) ; {{p7}}{{p8}} ({{p9}} centistokes) ; {{p10}}{{p11}} ({{p12}} centistokes)."
+    ],
+    [
+      167,
+      "Huile synthétique pour engrenages industriels {{p0}}, de ISO VG {{p1}} à {{p2}}, avec données d’essai publiées. Demande de prix."
+    ],
+    [
+      168,
+      "{{p0}} est une huile synthétique pour engrenages industriels à base de polyalkylène glycol (PAG). Grades disponibles : ISO VG {{p1}}, ISO VG {{p2}}, {{p3}}{{p4}}.\n\nLe tableau présente, pour chaque grade, la viscosité cinématique à {{p5}} et {{p6}} degrés Celsius, l’indice de viscosité, le point d’écoulement, le point d’éclair et la charge de soudure quatre billes, avec les méthodes d’essai. Pour confirmer le grade avant approvisionnement, communiquez vos conditions de fonctionnement à nos spécialistes techniques."
+    ],
+    [169, "Réducteurs industriels exigeant une huile PAG"],
+    [
+      170,
+      "Réducteurs dont le constructeur prescrit une huile pour engrenages à base de PAG. Les huiles PAG ont une chimie différente ; vérifiez la miscibilité et la compatibilité avec les joints avant le changement d’huile."
+    ],
+    [
+      171,
+      "ISO VG {{p0}} : viscosité à {{p1}} degrés de {{p2}} centistokes, viscosité à {{p3}} degrés de {{p4}} centistokes, indice de viscosité {{p5}}, point d’écoulement de moins {{p6}} degrés ; ISO VG {{p7}} : viscosité à {{p8}} degrés de {{p9}} centistokes, viscosité à {{p10}} degrés de {{p11}} centistokes, indice de viscosité {{p12}}, point d’écoulement de moins {{p13}} degrés ; {{p14}}{{p15}} : viscosité à {{p16}} degrés de {{p17}} centistokes, viscosité à {{p18}} degrés de {{p19}} centistokes, indice de viscosité {{p20}}, point d’écoulement de moins {{p21}} degrés."
+    ],
+    [
+      172,
+      "La viscosité cinématique publiée à {{p0}} degrés Celsius respecte la tolérance de {{p1}} (valeur médiane ±{{p2}} pour cent) pour ISO VG {{p3}} ({{p4}} centistokes) ; ISO VG {{p5}} ({{p6}} centistokes) ; {{p7}}{{p8}} ({{p9}} centistokes)."
+    ],
+    [
+      173,
+      "Huile synthétique pour engrenages industriels {{p0}}, de ISO VG {{p1}} à {{p2}}, avec un indice de viscosité élevé de {{p3}}. Demande de prix."
+    ],
+    [
+      174,
+      "{{p0}} est une huile de turbine industrielle pour turbines à écoulement radial. Grades disponibles : {{p1}}, {{p2}}.\n\nLe tableau présente, pour chaque grade, la viscosité cinématique à {{p3}} et {{p4}} degrés Celsius, l’indice de viscosité, le point d’écoulement, le point d’éclair, l’indice d’acide et la désaération, avec les méthodes d’essai. Pour confirmer le grade avant approvisionnement, communiquez vos conditions de fonctionnement à nos spécialistes techniques."
+    ],
+    [175, "Turbines à écoulement radial"],
+    [176, "Turbines dont le constructeur prescrit une huile de turbine {{p0}} ou {{p1}}."],
+    [
+      177,
+      "{{p0}} : viscosité à {{p1}} degrés de {{p2}} centistokes, viscosité à {{p3}} degrés de {{p4}} centistokes, indice de viscosité {{p5}}, point d’écoulement de moins {{p6}} degrés ; {{p7}} : viscosité à {{p8}} degrés de {{p9}} centistokes, viscosité à {{p10}} degrés de {{p11}} centistokes, indice de viscosité {{p12}}, point d’écoulement de moins {{p13}} degrés."
+    ],
+    [
+      178,
+      "La viscosité cinématique publiée à {{p0}} degrés Celsius respecte la tolérance de {{p1}} (valeur médiane ±{{p2}} pour cent) pour {{p3}} ({{p4}} centistokes) ; {{p5}} ({{p6}} centistokes)."
+    ],
+    [
+      179,
+      "Outre la viscosité, les données publiées comprennent l’indice d’acide et la désaération, le point d’éclair (COC) et la tendance au moussage."
+    ],
+    [
+      180,
+      "{{p0}} ; huile de turbine industrielle pour turbines à écoulement radial. Grades : {{p1}}, {{p2}}. Viscosité, indice de viscosité et données d’essai. Demande de prix."
+    ],
+    [
+      181,
+      "{{p0}} est une huile de turbine industrielle pour turbines à gaz. Grades disponibles : {{p1}}, {{p2}}, {{p3}}, {{p4}}.\n\nLe tableau présente, pour chaque grade, la viscosité cinématique à {{p5}} et {{p6}} degrés Celsius, l’indice de viscosité, le point d’écoulement, le point d’éclair, l’indice d’acide et la désaération, avec les méthodes d’essai. Pour confirmer le grade avant approvisionnement, communiquez vos conditions de fonctionnement à nos spécialistes techniques."
+    ],
+    [182, "Turbines à gaz"],
+    [
+      183,
+      "Turbines à gaz dont le constructeur prescrit une huile de turbine dans l’un des grades ISO VG disponibles."
+    ],
+    [
+      184,
+      "{{p0}} : viscosité à {{p1}} degrés de {{p2}} centistokes, viscosité à {{p3}} degrés de {{p4}} centistokes, indice de viscosité {{p5}}, point d’écoulement de moins {{p6}} degrés ; {{p7}} : viscosité à {{p8}} degrés de {{p9}} centistokes, viscosité à {{p10}} degrés de {{p11}} centistokes, indice de viscosité {{p12}}, point d’écoulement de moins {{p13}} degrés ; {{p14}} : viscosité à {{p15}} degrés de {{p16}} centistokes, viscosité à {{p17}} degrés de {{p18}} centistokes, indice de viscosité {{p19}}, point d’écoulement de moins {{p20}} degrés ; {{p21}} : viscosité à {{p22}} degrés de {{p23}} centistokes, viscosité à {{p24}} degrés de {{p25}} centistokes, indice de viscosité {{p26}}, point d’écoulement de moins {{p27}} degrés."
+    ],
+    [
+      185,
+      "La viscosité cinématique publiée à {{p0}} degrés Celsius respecte la tolérance de {{p1}} (valeur médiane ±{{p2}} pour cent) pour {{p3}} ({{p4}} centistokes) ; {{p5}} ({{p6}} centistokes) ; {{p7}} ({{p8}} centistokes) ; {{p9}} ({{p10}} centistokes)."
+    ],
+    [
+      186,
+      "Huile de turbine à gaz {{p0}}, de {{p1}} à {{p2}}, avec données d’essai. Demande de prix."
+    ],
+    [
+      187,
+      "{{p0}} est une huile pour compresseurs industriels. Grades disponibles : {{p1}}, {{p2}}, {{p3}}, {{p4}}.\n\nLe tableau présente, pour chaque grade, la viscosité cinématique à {{p5}} et {{p6}} degrés Celsius, l’indice de viscosité, le point d’écoulement, le point d’éclair, l’indice d’acide et la désaération, avec les méthodes d’essai. Pour confirmer le grade avant approvisionnement, communiquez vos conditions de fonctionnement à nos spécialistes techniques."
+    ],
+    [188, "Compresseurs d’air industriels"],
+    [
+      189,
+      "Compresseurs dont le constructeur prescrit une huile minérale pour compresseurs de {{p0}} à {{p1}}."
+    ],
+    [
+      190,
+      "{{p0}} ; huile pour compresseurs industriels. Grades : {{p1}}, {{p2}}, {{p3}}, {{p4}}. Viscosité, indice de viscosité et données d’essai. Demande de prix."
+    ],
+    [
+      191,
+      "{{p0}} est une huile synthétique pour compresseurs industriels à base de polyalphaoléfine (PAO). Grades disponibles : {{p1}}, {{p2}}, {{p3}}, {{p4}}.\n\nLe tableau présente, pour chaque grade, la viscosité cinématique à {{p5}} et {{p6}} degrés Celsius, l’indice de viscosité, le point d’écoulement, le point d’éclair et l’indice d’acide, avec les méthodes d’essai. Pour confirmer le grade avant approvisionnement, communiquez vos conditions de fonctionnement à nos spécialistes techniques."
+    ],
+    [192, "Compresseurs exigeant une huile synthétique"],
+    [193, "Compresseurs dont le constructeur prescrit une huile à base de PAO."],
+    [
+      194,
+      "Outre la viscosité, les données publiées comprennent l’indice d’acide, le point d’éclair (COC) et la tendance au moussage."
+    ],
+    [195, "{{p0}} | Groupe SAM"],
+    [196, "{{p0}} ; huile synthétique PAO pour compresseurs, de {{p1}} à {{p2}}. Demande de prix."],
+    [
+      197,
+      "{{p0}} est une huile pour compresseurs frigorifiques. Grades disponibles : {{p1}}, {{p2}}, {{p3}}, {{p4}}.\n\nLe tableau présente, pour chaque grade, la viscosité cinématique à {{p5}} et {{p6}} degrés Celsius, l’indice de viscosité, le point d’écoulement, le point d’éclair et l’indice d’acide, avec les méthodes d’essai. Pour confirmer le grade avant approvisionnement, communiquez vos conditions de fonctionnement à nos spécialistes techniques."
+    ],
+    [198, "Compresseurs frigorifiques"],
+    [
+      199,
+      "Compresseurs pour lesquels le type de fluide frigorigène et les instructions du constructeur autorisent cette huile ; précisez le fluide frigorigène avant commande."
+    ],
+    [200, "{{p0}} ; huile pour compresseurs frigorifiques, de {{p1}} à {{p2}}. Demande de prix."],
+    [
+      201,
+      "{{p0}} est une huile de laminage des métaux. Grades disponibles : ISO VG {{p1}}, {{p2}}{{p3}}, {{p4}}{{p5}}.\n\nLe tableau présente, pour chaque grade, la viscosité cinématique à {{p6}} et {{p7}} degrés Celsius, l’indice de viscosité, le point d’écoulement, le point d’éclair, la charge de soudure quatre billes et l’indice d’acide, avec les méthodes d’essai. Pour confirmer le grade avant approvisionnement, communiquez vos conditions de fonctionnement à nos spécialistes techniques."
+    ],
+    [202, "Lignes de laminage des métaux"],
+    [
+      203,
+      "Opérations de laminage prescrivant une huile ISO VG {{p0}}, {{p1}} ou {{p2}} ; le choix du grade dépend du type de laminage, du métal et de la réduction d’épaisseur."
+    ],
+    [
+      204,
+      "ISO VG {{p0}} : viscosité à {{p1}} degrés de {{p2}} centistokes, viscosité à {{p3}} degrés de {{p4}} centistokes, indice de viscosité {{p5}}, point d’écoulement de moins {{p6}} degrés ; {{p7}}{{p8}} : viscosité à {{p9}} degrés de {{p10}} centistokes, viscosité à {{p11}} degrés de {{p12}} centistokes, indice de viscosité {{p13}}, point d’écoulement de moins {{p14}} degrés ; {{p15}}{{p16}} : viscosité à {{p17}} degrés de {{p18}} centistokes, viscosité à {{p19}} degrés de {{p20}} centistokes, indice de viscosité {{p21}}, point d’écoulement de moins {{p22}} degrés."
+    ],
+    [
+      205,
+      "La viscosité cinématique publiée à {{p0}} degrés Celsius respecte la tolérance de {{p1}} (valeur médiane ±{{p2}} pour cent) pour ISO VG {{p3}} ({{p4}} centistokes) ; {{p5}}{{p6}} ({{p7}} centistokes) ; {{p8}}{{p9}} ({{p10}} centistokes)."
+    ],
+    [
+      206,
+      "Outre la viscosité, les données publiées comprennent la charge de soudure quatre billes et l’indice d’acide, le point d’éclair (COC) et la tendance au moussage."
+    ],
+    [
+      207,
+      "{{p0}} ; huile de laminage des métaux. Grades : ISO VG {{p1}}, {{p2}}{{p3}}, {{p4}}{{p5}}. Viscosité, indice de viscosité et données d’essai. Demande de prix."
+    ],
+    [
+      208,
+      "{{p0}} est une huile caloporteuse pour systèmes de transfert thermique. Grades disponibles : {{p1}}, {{p2}}.\n\nLe tableau présente, pour chaque grade, la viscosité cinématique à {{p3}} et {{p4}} degrés Celsius, l’indice de viscosité, le point d’écoulement, le point d’éclair et l’indice d’acide, avec les méthodes d’essai. Pour confirmer le grade avant approvisionnement, communiquez vos conditions de fonctionnement à nos spécialistes techniques."
+    ],
+    [209, "Circuits de transfert thermique"],
+    [
+      210,
+      "Systèmes de chauffage indirect dont les conditions de conception sont compatibles avec ce fluide ; la plage de températures de fonctionnement est définie par la documentation technique approuvée."
+    ],
+    [
+      211,
+      "La viscosité cinématique publiée à {{p0}} degrés Celsius respecte la tolérance de {{p1}} (valeur médiane ±{{p2}} pour cent) pour {{p3}} ({{p4}} centistokes)."
+    ],
+    [
+      212,
+      "{{p0}} ; huile caloporteuse en {{p1}} et {{p2}}, avec données d’essai publiées. Demande de prix."
+    ],
+    [
+      213,
+      "{{p0}} est une huile industrielle de la famille des huiles thermiques pour métaux (Heat Metal Oil). Grades disponibles : {{p1}}, {{p2}}.\n\nLe tableau présente, pour chaque grade, la viscosité cinématique à {{p3}} et {{p4}} degrés Celsius, l’indice de viscosité, le point d’écoulement, le point d’éclair et l’indice d’acide, avec les méthodes d’essai. Pour confirmer le grade avant approvisionnement, communiquez vos conditions de fonctionnement à nos spécialistes techniques."
+    ],
+    [214, "Application de procédé à examiner"],
+    [
+      215,
+      "Le procédé envisagé est examiné au cas par cas avec nos spécialistes techniques avant approvisionnement."
+    ],
+    [
+      216,
+      "{{p0}} ; huile industrielle en {{p1}} et {{p2}}, avec données d’essai publiées. Demande de prix."
+    ],
+    [
+      217,
+      "{{p0}} est une huile de coupe pour le travail des métaux, proposée en quatre variantes de viscosité. Ce produit est disponible en quatre variantes de viscosité.\n\nLe tableau présente, pour chaque grade, la viscosité cinématique à {{p1}} et {{p2}} degrés Celsius, l’indice de viscosité, le point d’écoulement, le point d’éclair et l’indice d’acide, avec les méthodes d’essai. Pour confirmer le grade avant approvisionnement, communiquez vos conditions de fonctionnement à nos spécialistes techniques."
+    ],
+    [218, "Opérations d’usinage"],
+    [
+      219,
+      "Procédés de coupe et d’usinage ; la variante adaptée dépend du type d’opération, du matériau de la pièce et de la vitesse de coupe."
+    ],
+    [
+      220,
+      "ISO VG {{p0}} : viscosité à {{p1}} degrés de {{p2}} centistokes, viscosité à {{p3}} degrés de {{p4}} centistokes, indice de viscosité {{p5}}, point d’écoulement de moins {{p6}} degrés ; ISO VG {{p7}} : viscosité à {{p8}} degrés de {{p9}} centistokes, viscosité à {{p10}} degrés de {{p11}} centistokes, indice de viscosité {{p12}}, point d’écoulement de moins {{p13}} degrés ; ISO VG {{p14}} : viscosité à {{p15}} degrés de {{p16}} centistokes, viscosité à {{p17}} degrés de {{p18}} centistokes, indice de viscosité {{p19}}, point d’écoulement de moins {{p20}} degrés ; ISO VG {{p21}} : viscosité à {{p22}} degrés de {{p23}} centistokes, viscosité à {{p24}} degrés de {{p25}} centistokes, indice de viscosité {{p26}}, point d’écoulement de moins {{p27}} degrés."
+    ],
+    [
+      221,
+      "{{p0}} ; huile de coupe pour le travail des métaux en quatre variantes de viscosité. Viscosité, indice de viscosité et données d’essai. Demande de prix."
+    ],
+    [
+      222,
+      "{{p0}} est une huile industrielle proposée comme produit unique, sans variantes de viscosité.\n\nLe tableau présente, pour chaque grade, la viscosité cinématique à {{p1}} et {{p2}} degrés Celsius, l’indice de viscosité, le point d’écoulement, le point d’éclair et l’indice d’acide, avec les méthodes d’essai. Pour confirmer le grade avant approvisionnement, communiquez vos conditions de fonctionnement à nos spécialistes techniques."
+    ],
+    [223, "Application soumise à validation technique"],
+    [
+      224,
+      "Communiquez votre système et vos conditions d’utilisation à nos spécialistes techniques afin de confirmer l’adéquation du produit avant approvisionnement."
+    ],
+    [
+      225,
+      "Viscosité à {{p0}} degrés de {{p1}} centistokes, viscosité à {{p2}} degrés de {{p3}} centistokes, indice de viscosité {{p4}}, point d’écoulement de moins {{p5}} degrés."
+    ],
+    [
+      226,
+      "{{p0}} ; huile industrielle proposée comme produit unique, sans variantes de viscosité. Viscosité, indice de viscosité et données d’essai. Demande de prix."
+    ],
+    [
+      227,
+      "{{p0}} est une huile hydraulique à base minérale et d’additifs pour systèmes de commande hydraulique, de transmission de puissance et de circulation. Grades : HL {{p1}}, HL {{p2}}, HL {{p3}}, HL {{p4}}, HL {{p5}}. Dans la famille {{p6}}, la catégorie HL désigne une huile de base raffinée contenant des inhibiteurs de rouille et d’oxydation ({{p7}}).\n\nLe tableau présente chaque grade séparément avec les méthodes d’essai de chaque valeur, pour permettre une comparaison directe avant commande."
+    ],
+    [228, "Commande hydraulique et transmission de puissance"],
+    [229, "Systèmes dont le constructeur prescrit un fluide de catégorie HL selon {{p0}}."],
+    [230, "Systèmes de circulation"],
+    [231, "Lubrification par circulation prescrivant une huile de type HL de viscosité adaptée."],
+    [
+      232,
+      "HL {{p0}} : viscosité à {{p1}} degrés de {{p2}} centistokes, viscosité à {{p3}} degrés de {{p4}} centistokes, indice de viscosité {{p5}}, point d’écoulement de moins {{p6}} degrés, point d’éclair {{p7}} degrés ; HL {{p8}} : viscosité à {{p9}} degrés de {{p10}} centistokes, viscosité à {{p11}} degrés de {{p12}} centistokes, indice de viscosité {{p13}}, point d’écoulement de moins {{p14}} degrés, point d’éclair {{p15}} degrés ; HL {{p16}} : viscosité à {{p17}} degrés de {{p18}} centistokes, viscosité à {{p19}} degrés de {{p20}} centistokes, indice de viscosité {{p21}}, point d’écoulement de moins {{p22}} degrés, point d’éclair {{p23}} degrés ; HL {{p24}} : viscosité à {{p25}} degrés de {{p26}} centistokes, viscosité à {{p27}} degrés de {{p28}} centistokes, indice de viscosité {{p29}}, point d’écoulement de moins {{p30}} degrés, point d’éclair {{p31}} degrés ; HL {{p32}} : viscosité à {{p33}} degrés de {{p34}} centistokes, viscosité à {{p35}} degrés de {{p36}} centistokes, indice de viscosité {{p37}}, point d’écoulement de moins {{p38}} degrés, point d’éclair {{p39}} degrés."
+    ],
+    [233, "Quelle est la différence entre HL et HH ?"],
+    [
+      234,
+      "Selon {{p0}} (d’après le résumé de {{p1}}), HH est une huile de base raffinée sans additifs antirouille, antioxydants ou antiusure ; HL y ajoute des inhibiteurs de rouille et d’oxydation. Utilisez la catégorie prescrite par le constructeur de l’équipement."
+    ],
+    [
+      235,
+      "{{p0}} ; huile hydraulique minérale de catégorie HL selon {{p1}}, grades HL {{p2}} à HL {{p3}}. Demande de prix."
+    ],
+    [
+      236,
+      "{{p0}} est une huile hydraulique à base minérale et d’additifs pour systèmes hydrauliques et de transmission de puissance, selon les normes correspondantes. Grades : HH {{p1}}, HH {{p2}}, HH {{p3}}, HH {{p4}}, HH {{p5}}. Dans la famille {{p6}}, la catégorie HH désigne une huile de base raffinée sans additifs antirouille, antioxydants ou antiusure ({{p7}}).\n\nLe tableau présente chaque grade séparément avec les méthodes d’essai de chaque valeur, pour permettre une comparaison directe avant commande."
+    ],
+    [237, "Systèmes hydrauliques peu exigeants"],
+    [
+      238,
+      "Systèmes dont le constructeur prescrit un fluide HH selon {{p0}} ; si HL, HM ou HV est prescrit, choisissez cette catégorie."
+    ],
+    [
+      239,
+      "HH {{p0}} : viscosité à {{p1}} degrés de {{p2}} centistokes, viscosité à {{p3}} degrés de {{p4}} centistokes, indice de viscosité {{p5}}, point d’écoulement de moins {{p6}} degrés, point d’éclair {{p7}} degrés ; HH {{p8}} : viscosité à {{p9}} degrés de {{p10}} centistokes, viscosité à {{p11}} degrés de {{p12}} centistokes, indice de viscosité {{p13}}, point d’écoulement de moins {{p14}} degrés, point d’éclair {{p15}} degrés ; HH {{p16}} : viscosité à {{p17}} degrés de {{p18}} centistokes, viscosité à {{p19}} degrés de {{p20}} centistokes, indice de viscosité {{p21}}, point d’écoulement de moins {{p22}} degrés, point d’éclair {{p23}} degrés ; HH {{p24}} : viscosité à {{p25}} degrés de {{p26}} centistokes, viscosité à {{p27}} degrés de {{p28}} centistokes, indice de viscosité {{p29}}, point d’écoulement de moins {{p30}} degrés, point d’éclair {{p31}} degrés ; HH {{p32}} : viscosité à {{p33}} degrés de {{p34}} centistokes, viscosité à {{p35}} degrés de {{p36}} centistokes, indice de viscosité {{p37}}, point d’écoulement de moins {{p38}} degrés, point d’éclair {{p39}} degrés."
+    ],
+    [
+      240,
+      "{{p0}} ; huile hydraulique minérale de catégorie HH selon {{p1}}, grades HH {{p2}} à HH {{p3}}. Demande de prix."
+    ],
+    [
+      241,
+      "{{p0}} est un lubrifiant pour systèmes de lubrification par circulation, en cinq grades de viscosité. Grades : Iso{{p1}}, Iso{{p2}}, Iso{{p3}}, Iso{{p4}}, Iso{{p5}}.\n\nLe tableau présente chaque grade séparément avec les méthodes d’essai de chaque valeur, pour permettre une comparaison directe avant commande."
+    ],
+    [242, "Systèmes de lubrification par circulation"],
+    [
+      243,
+      "Paliers et engrenages alimentés par un système centralisé de circulation, dont le grade est prescrit par le constructeur de la machine."
+    ],
+    [
+      244,
+      "Iso{{p0}} : viscosité à {{p1}} degrés de {{p2}} centistokes, viscosité à {{p3}} degrés de {{p4}} centistokes, indice de viscosité {{p5}}, point d’écoulement de moins {{p6}} degrés, point d’éclair {{p7}} degrés ; Iso{{p8}} : viscosité à {{p9}} degrés de {{p10}} centistokes, viscosité à {{p11}} degrés de {{p12}} centistokes, indice de viscosité {{p13}}, point d’écoulement de moins {{p14}} degrés, point d’éclair {{p15}} degrés ; Iso{{p16}} : viscosité à {{p17}} degrés de {{p18}} centistokes, viscosité à {{p19}} degrés de {{p20}} centistokes, indice de viscosité {{p21}}, point d’écoulement de moins {{p22}} degrés, point d’éclair {{p23}} degrés ; Iso{{p24}} : viscosité à {{p25}} degrés de {{p26}} centistokes, viscosité à {{p27}} degrés de {{p28}} centistokes, indice de viscosité {{p29}}, point d’écoulement de moins {{p30}} degrés, point d’éclair {{p31}} degrés ; Iso{{p32}} : viscosité à {{p33}} degrés de {{p34}} centistokes, viscosité à {{p35}} degrés de {{p36}} centistokes, indice de viscosité {{p37}}, point d’écoulement de moins {{p38}} degrés, point d’éclair {{p39}} degrés."
+    ],
+    [
+      245,
+      "Basez-vous sur la préconisation du constructeur concernant la viscosité à température de fonctionnement, puis comparez les valeurs publiées par grade dans le tableau des caractéristiques."
+    ],
+    [
+      246,
+      "{{p0}} ; huile pour systèmes de lubrification par circulation en cinq grades, de Iso{{p1}} à Iso{{p2}}. Demande de prix."
+    ],
+    [
+      247,
+      "{{p0}} est une huile caloporteuse à base paraffinique et d’additifs pour systèmes de transfert thermique ouverts et fermés à pression atmosphérique. Grades : HT {{p1}}.\n\nLe tableau présente chaque grade séparément avec les méthodes d’essai de chaque valeur, pour permettre une comparaison directe avant commande."
+    ],
+    [248, "Systèmes de transfert thermique ouverts et fermés"],
+    [
+      249,
+      "Circuits de chauffage indirect à pression atmosphérique ; la température maximale du fluide diffère entre systèmes ouverts et fermés et se vérifie dans la documentation approuvée."
+    ],
+    [
+      250,
+      "HT {{p0}} : viscosité à {{p1}} degrés de {{p2}} centistokes, viscosité à {{p3}} degrés de {{p4}} centistokes, indice de viscosité {{p5}}, point d’écoulement de moins {{p6}} degrés, point d’éclair {{p7}} degrés."
+    ],
+    [
+      251,
+      "{{p0}}, grade HT {{p1}} ; huile caloporteuse paraffinique pour systèmes ouverts et fermés. Demande de prix."
+    ],
+    [
+      252,
+      "{{p0}} est une huile de trempe, pour le refroidissement rapide des métaux, à base paraffinique et d’additifs. Elle est proposée comme produit unique.\n\nLe tableau présente chaque grade séparément avec les méthodes d’essai de chaque valeur, pour permettre une comparaison directe avant commande."
+    ],
+    [253, "Traitement thermique de l’acier"],
+    [
+      254,
+      "Bains de trempe dont le type d’acier, l’épaisseur de la pièce et les conditions du bain ont été examinés avec nos spécialistes techniques."
+    ],
+    [
+      255,
+      "Viscosité à {{p0}} degrés de {{p1}} centistokes, viscosité à {{p2}} degrés de {{p3}} centistokes, indice de viscosité {{p4}}, point d’écoulement de moins {{p5}} degrés, point d’éclair {{p6}} degrés."
+    ],
+    [
+      256,
+      "{{p0}} ; huile de trempe pour le refroidissement rapide des métaux, à base paraffinique et d’additifs. Données d’essai publiées. Demande de prix."
+    ],
+    [
+      257,
+      "{{p0}} est une huile pour turbines hydrauliques, à vapeur et à gaz, formulée à partir d’huiles de base et d’additifs spécifiques, en versions standard et Plus. Grades : T{{p1}}, T{{p2}}, T{{p3}}, T{{p4}}, T{{p5}} Plus, T{{p6}} Plus, T{{p7}} plus.\n\nLe tableau présente chaque grade séparément avec les méthodes d’essai de chaque valeur, pour permettre une comparaison directe avant commande."
+    ],
+    [258, "Turbines à vapeur, à gaz et hydrauliques"],
+    [259, "Turbines dont le constructeur prescrit l’une des viscosités disponibles."],
+    [
+      260,
+      "T{{p0}} : viscosité à {{p1}} degrés de {{p2}} centistokes, indice de viscosité {{p3}}, point d’écoulement de moins {{p4}} degrés, point d’éclair {{p5}} degrés ; T{{p6}} : viscosité à {{p7}} degrés de {{p8}} centistokes, indice de viscosité {{p9}}, point d’écoulement de moins {{p10}} degrés, point d’éclair {{p11}} degrés ; T{{p12}} : viscosité à {{p13}} degrés de {{p14}} centistokes, indice de viscosité {{p15}}, point d’écoulement de moins {{p16}} degrés, point d’éclair {{p17}} degrés ; T{{p18}} : viscosité à {{p19}} degrés de {{p20}} centistokes, indice de viscosité {{p21}}, point d’écoulement de moins {{p22}} degrés, point d’éclair {{p23}} degrés ; T{{p24}} Plus : viscosité à {{p25}} degrés de {{p26}} centistokes, indice de viscosité {{p27}}, point d’écoulement de moins {{p28}} degrés, point d’éclair {{p29}} degrés ; T{{p30}} Plus : viscosité à {{p31}} degrés de {{p32}} centistokes, indice de viscosité {{p33}}, point d’écoulement de moins {{p34}} degrés, point d’éclair {{p35}} degrés ; T{{p36}} plus : viscosité à {{p37}} degrés de {{p38}} centistokes, indice de viscosité {{p39}}, point d’écoulement de moins {{p40}} degrés, point d’éclair {{p41}} degrés."
+    ],
+    [261, "Versions standard et Plus"],
+    [
+      262,
+      "À grade de viscosité identique, les versions Plus présentent un indice de viscosité plus élevé, d’environ {{p0}} à {{p1}}, que les versions standard ({{p2}})."
+    ],
+    [
+      263,
+      "{{p0}} ; huile pour turbines à vapeur, à gaz et hydrauliques, versions standard et Plus, de T{{p1}} à T{{p2}}. Demande de prix."
+    ],
+    [
+      264,
+      "{{p0}} est une huile pour compresseurs à base synthétique, destinée aux compresseurs d’air à vis et alternatifs. Grades : VB- {{p1}}, VB- {{p2}}, VB- {{p3}}, VB- {{p4}}, VB- {{p5}}, VB- {{p6}}.\n\nLe tableau présente chaque grade séparément avec les méthodes d’essai de chaque valeur, pour permettre une comparaison directe avant commande."
+    ],
+    [265, "Compresseurs d’air à vis"],
+    [266, "Compresseurs rotatifs à vis, fonctionnant généralement avec des grades moins visqueux."],
+    [267, "Compresseurs d’air alternatifs"],
+    [268, "Compresseurs à pistons, fonctionnant généralement avec des grades plus visqueux."],
+    [
+      269,
+      "VB- {{p0}} : viscosité à {{p1}} degrés de {{p2}} centistokes, indice de viscosité {{p3}}, point d’écoulement de moins {{p4}} degrés, point d’éclair {{p5}} degrés ; VB- {{p6}} : viscosité à {{p7}} degrés de {{p8}} centistokes, indice de viscosité {{p9}}, point d’écoulement de moins {{p10}} degrés, point d’éclair {{p11}} degrés ; VB- {{p12}} : viscosité à {{p13}} degrés de {{p14}} centistokes, indice de viscosité {{p15}}, point d’écoulement de moins {{p16}} degrés, point d’éclair {{p17}} degrés ; VB- {{p18}} : viscosité à {{p19}} degrés de {{p20}} centistokes, indice de viscosité {{p21}}, point d’écoulement de moins {{p22}} degrés, point d’éclair {{p23}} degrés ; VB- {{p24}} : viscosité à {{p25}} degrés de {{p26}} centistokes, indice de viscosité {{p27}}, point d’écoulement de moins {{p28}} degrés, point d’éclair {{p29}} degrés ; VB- {{p30}} : viscosité à {{p31}} degrés de {{p32}} centistokes, indice de viscosité {{p33}}, point d’écoulement de moins {{p34}} degrés, point d’éclair {{p35}} degrés."
+    ],
+    [
+      270,
+      "{{p0}} ; huile synthétique pour compresseurs à vis et alternatifs, grades VB- {{p1}} à VB- {{p2}}. Demande de prix."
+    ],
+    [
+      271,
+      "{{p0}} est une huile pour compresseurs frigorifiques ouverts, semi-hermétiques et hermétiques, dans les systèmes de réfrigération domestiques, commerciaux et industriels. Grades : KD{{p1}}, KD{{p2}}, KD{{p3}}.\n\nLe tableau présente chaque grade séparément avec les méthodes d’essai de chaque valeur, pour permettre une comparaison directe avant commande."
+    ],
+    [
+      272,
+      "Compresseurs ouverts, semi-hermétiques et hermétiques ; vérifiez la compatibilité avec le fluide frigorigène auprès de nos spécialistes techniques avant approvisionnement."
+    ],
+    [
+      273,
+      "KD{{p0}} : indice de viscosité {{p1}}, point d’écoulement de moins {{p2}} degrés, point d’éclair {{p3}} degrés ; KD{{p4}} : indice de viscosité {{p5}}, point d’écoulement de moins {{p6}} degrés, point d’éclair {{p7}} degrés ; KD{{p8}} : indice de viscosité {{p9}}, point d’écoulement de moins {{p10}} degrés, point d’éclair {{p11}} degrés."
+    ],
+    [274, "Viscosité en cours d’examen"],
+    [
+      275,
+      "Les valeurs de viscosité ne sont pas publiées tant que la température d’essai du tableau source n’est pas clarifiée ; la masse volumique, le point d’éclair, le point d’écoulement et l’indice de viscosité sont publiés."
+    ],
+    [
+      276,
+      "{{p0}} ; huile pour compresseurs frigorifiques ouverts, semi-hermétiques et hermétiques, grades KD{{p1}} à KD{{p2}}. Demande de prix."
+    ],
+    [
+      277,
+      "{{p0}} est une huile pour engrenages de grade de viscosité SAE {{p1}}W{{p2}}, de catégorie API GL{{p3}}, présentée pour les boîtes de vitesses manuelles. La norme API {{p4}} définit la catégorie GL{{p5}} pour les engrenages, notamment les engrenages hypoïdes des essieux soumis à une combinaison de charges de choc à grande vitesse et de couples élevés à basse vitesse.\n\nLes valeurs typiques publiées sont une viscosité cinématique de {{p6}} centistokes à {{p7}} degrés Celsius, un indice de viscosité de {{p8}} et un point d’écoulement de moins {{p9}} degrés Celsius ; le point d’éclair, l’aspect et la corrosion du cuivre ({{p10}}) figurent également dans le tableau."
+    ],
+    [278, "Essieux et différentiels"],
+    [
+      279,
+      "Différentiels et essieux, y compris les engrenages hypoïdes, lorsque le constructeur du véhicule prescrit API GL{{p0}}."
+    ],
+    [280, "Boîtes manuelles exigeant GL{{p0}}"],
+    [
+      281,
+      "Boîtes manuelles dont le manuel prescrit une huile GL{{p0}} de ce grade. Certaines boîtes manuelles prescrivent GL{{p1}} ; vérifiez avant utilisation."
+    ],
+    [282, "Huile pour engrenages SAE {{p0}}W{{p1}}"],
+    [
+      283,
+      "Viscosité à {{p0}} degrés Celsius de {{p1}} centistokes et indice de viscosité {{p2}} ({{p3}} et D{{p4}})."
+    ],
+    [284, "Écoulement à basse température"],
+    [285, "Point d’écoulement publié de moins {{p0}} degrés Celsius ({{p1}})."],
+    [286, "Résultat de corrosion du cuivre"],
+    [
+      287,
+      "La corrosion à la lame de cuivre à {{p0}} degrés Celsius ({{p1}}) fait partie des essais publiés."
+    ],
+    [288, "Peut-on remplacer une huile GL{{p1}} par une GL{{p0}} ?"],
+    [
+      289,
+      "Pas automatiquement. API {{p0}} les considère comme deux catégories distinctes et certaines boîtes manuelles sont conçues uniquement pour GL{{p1}}. Basez-vous sur les instructions du constructeur de la boîte."
+    ],
+    [290, "Huile pour engrenages {{p0}} | Groupe SAM"],
+    [
+      291,
+      "Huile pour engrenages {{p0}}, grade SAE {{p1}}W{{p2}}, catégorie API GL{{p3}}, pour essieux et boîtes manuelles ; viscosité {{p4}} centistokes, indice de viscosité {{p5}}. Demande de prix."
+    ],
+    [
+      292,
+      "DCT est une huile de transmission entièrement synthétique pour boîtes à double embrayage (DCT). Le nom du produit indique le type de transmission pour lequel l’huile est formulée et ne constitue pas une homologation de la part d’un constructeur de véhicules ou de transmissions.\n\nLes valeurs typiques publiées sont une viscosité de {{p0}} centistokes à {{p1}} degrés et de {{p2}} centistokes à {{p3}} degrés Celsius, un indice de viscosité de {{p4}} et un point d’écoulement de moins {{p5}} degrés Celsius. Le point d’éclair, l’aspect et la corrosion du cuivre figurent également dans le tableau."
+    ],
+    [293, "Boîtes à double embrayage"],
+    [
+      294,
+      "À utiliser lorsque le manuel du véhicule ou de la transmission prescrit ce type d’huile. Vérifiez la spécification exacte du fluide avant remplissage."
+    ],
+    [295, "Fluidité à basse température"],
+    [
+      296,
+      "Point d’écoulement de moins {{p0}} degrés Celsius ({{p1}}) et indice de viscosité {{p2}} ({{p3}})."
+    ],
+    [297, "Comportement viscosimétrique"],
+    [
+      298,
+      "{{p0}} centistokes à {{p1}} degrés et {{p2}} centistokes à {{p3}} degrés Celsius ({{p4}})."
+    ],
+    [299, "Le nom DCT signifie-t-il que cette huile est homologuée par le constructeur ?"],
+    [
+      300,
+      "Non. Le nom du produit décrit le type d’huile. Les constructeurs de transmissions délivrent leurs propres homologations ; consultez le manuel et demandez-nous la documentation pour les véhicules sous garantie."
+    ],
+    [301, "Huile de transmission DCT | Groupe SAM"],
+    [
+      302,
+      "DCT ; huile de transmission entièrement synthétique pour boîtes à double embrayage (DCT). Viscosité à {{p0}} degrés de {{p1}} centistokes, indice de viscosité {{p2}}, point d’écoulement de moins {{p3}} degrés. Demande de prix."
+    ],
+    [
+      303,
+      "{{p0}} est une huile de transmission automatique entièrement synthétique de type {{p1}}. Le nom du produit indique le type de transmission pour lequel l’huile est formulée et ne constitue pas une homologation de la part d’un constructeur de véhicules ou de transmissions.\n\nLes valeurs typiques publiées sont une viscosité de {{p2}} centistokes à {{p3}} degrés et de {{p4}} centistokes à {{p5}} degrés Celsius, un indice de viscosité de {{p6}} et un point d’écoulement de moins {{p7}} degrés Celsius. Le point d’éclair, l’aspect et la corrosion du cuivre figurent également dans le tableau."
+    ],
+    [304, "Boîtes automatiques exigeant une huile de type {{p0}}"],
+    [305, "Le nom {{p0}} signifie-t-il que cette huile est homologuée par le constructeur ?"],
+    [306, "Huile de transmission {{p0}} | Groupe SAM"],
+    [
+      307,
+      "{{p0}} ; huile de transmission automatique entièrement synthétique de type {{p1}}. Viscosité à {{p2}} degrés de {{p3}} centistokes, indice de viscosité {{p4}}, point d’écoulement de moins {{p5}} degrés. Demande de prix."
+    ],
+    [
+      308,
+      "{{p0}} est une huile de transmission automatique de type {{p1}}. Le nom du produit indique le type de transmission pour lequel l’huile est formulée et ne constitue pas une homologation de la part d’un constructeur de véhicules ou de transmissions.\n\nLes valeurs typiques publiées sont une viscosité de {{p2}} centistokes à {{p3}} degrés et de {{p4}} centistokes à {{p5}} degrés Celsius, un indice de viscosité de {{p6}} et un point d’écoulement de moins {{p7}} degrés Celsius. Le point d’éclair, l’aspect et la corrosion du cuivre figurent également dans le tableau."
+    ],
+    [
+      309,
+      "{{p0}} ; huile de transmission automatique de type {{p1}}. Viscosité à {{p2}} degrés de {{p3}} centistokes, indice de viscosité {{p4}}, point d’écoulement de moins {{p5}} degrés. Demande de prix."
+    ],
+    [
+      310,
+      "CVT est une huile entièrement synthétique pour transmissions à variation continue (CVT). Le nom du produit indique le type de transmission pour lequel l’huile est formulée et ne constitue pas une homologation de la part d’un constructeur de véhicules ou de transmissions.\n\nLes valeurs typiques publiées sont une viscosité de {{p0}} centistokes à {{p1}} degrés et de {{p2}} centistokes à {{p3}} degrés Celsius, un indice de viscosité de {{p4}} et un point d’écoulement de moins {{p5}} degrés Celsius. Le point d’éclair, l’aspect et la corrosion du cuivre figurent également dans le tableau."
+    ],
+    [311, "Transmissions à variation continue"],
+    [312, "Le nom CVT signifie-t-il que cette huile est homologuée par le constructeur ?"],
+    [313, "Huile de transmission CVT | Groupe SAM"],
+    [
+      314,
+      "CVT ; huile entièrement synthétique pour transmissions à variation continue (CVT). Viscosité à {{p0}} degrés de {{p1}} centistokes, indice de viscosité {{p2}}, point d’écoulement de moins {{p3}} degrés. Demande de prix."
+    ],
+    [
+      315,
+      "{{p0}} est une huile de transmission automatique semi-synthétique de type {{p1}}. Le nom du produit indique le type de transmission pour lequel l’huile est formulée et ne constitue pas une homologation de la part d’un constructeur de véhicules ou de transmissions.\n\nLes valeurs typiques publiées sont une viscosité de {{p2}} centistokes à {{p3}} degrés et de {{p4}} centistokes à {{p5}} degrés Celsius, un indice de viscosité de {{p6}} et un point d’écoulement de moins {{p7}} degrés Celsius. Le point d’éclair, l’aspect et la corrosion du cuivre figurent également dans le tableau."
+    ],
+    [
+      316,
+      "{{p0}} ; huile de transmission automatique semi-synthétique de type {{p1}}. Viscosité à {{p2}} degrés de {{p3}} centistokes, indice de viscosité {{p4}}, point d’écoulement de moins {{p5}} degrés. Demande de prix."
+    ],
+    [
+      317,
+      "MV est une huile de transmission automatique contenant un mélange à base d’huile synthétique. Le nom du produit indique le type de transmission pour lequel l’huile est formulée et ne constitue pas une homologation de la part d’un constructeur de véhicules ou de transmissions.\n\nLes valeurs typiques publiées sont une viscosité de {{p0}} centistokes à {{p1}} degrés et de {{p2}} centistokes à {{p3}} degrés Celsius, un indice de viscosité de {{p4}} et un point d’écoulement de moins {{p5}} degrés Celsius. Le point d’éclair, l’aspect et la corrosion du cuivre figurent également dans le tableau."
+    ],
+    [318, "Boîtes de vitesses automatiques"],
+    [319, "Le nom MV signifie-t-il que cette huile est homologuée par le constructeur ?"],
+    [320, "Huile de transmission MV | Groupe SAM"],
+    [
+      321,
+      "MV ; huile de transmission automatique contenant un mélange à base d’huile synthétique. Viscosité à {{p0}} degrés de {{p1}} centistokes, indice de viscosité {{p2}}, point d’écoulement de moins {{p3}} degrés. Demande de prix."
+    ],
+    [
+      322,
+      "{{p0}} est une huile hydraulique de grade de viscosité {{p1}}. Selon {{p2}}, le grade {{p3}} correspond à une viscosité cinématique de {{p4}} à {{p5}} centistokes à {{p6}} degrés Celsius ; la valeur publiée pour ce produit est de {{p7}} centistokes.\n\nLe tableau présente également la viscosité à {{p8}} degrés Celsius ({{p9}} centistokes), l’indice de viscosité {{p10}}, le point d’écoulement de moins {{p11}} degrés, le point d’éclair {{p12}} degrés et la masse volumique, avec les méthodes d’essai."
+    ],
+    [323, "Systèmes hydrauliques industriels et mobiles"],
+    [
+      324,
+      "Pompes et circuits dont le constructeur prescrit {{p0}} à la température de fonctionnement du système."
+    ],
+    [325, "Conformité à {{p0}}"],
+    [
+      326,
+      "La viscosité de {{p0}} centistokes à {{p1}} degrés se situe dans la plage du grade {{p2}}, de {{p3}} à {{p4}} centistokes."
+    ],
+    [
+      327,
+      "Viscosité à {{p0}} degrés de {{p1}} centistokes, indice de viscosité {{p2}}, point d’écoulement de moins {{p3}} et point d’éclair {{p4}} degrés Celsius."
+    ],
+    [328, "De quel grade ISO VG mon système a-t-il besoin ?"],
+    [
+      329,
+      "Basez-vous sur la plage de viscosité prescrite par le constructeur de la pompe à la température de fonctionnement. Les grades inférieurs conviennent aux conditions plus froides ou aux pompes à grande vitesse, les grades supérieurs aux températures et charges plus élevées."
+    ],
+    [330, "Huile hydraulique {{p0}} | Groupe SAM"],
+    [
+      331,
+      "Huile hydraulique {{p0}} ; viscosité à {{p1}} degrés de {{p2}} centistokes, indice de viscosité {{p3}}, point d’éclair {{p4}} degrés. Demande de prix."
+    ],
+    [
+      332,
+      "{{p0}} est un lubrifiant marin proposé comme produit unique. Les données publiées indiquent une viscosité cinématique de {{p1}} centistokes à {{p2}} degrés et de {{p3}} centistokes à {{p4}} degrés Celsius, un indice de viscosité de {{p5}} et un point d’écoulement de moins {{p6}} degrés Celsius.\n\nLa rubrique indice de basicité énumère les niveaux {{p7}}, {{p8}}, {{p9}}, {{p10}}, {{p11}} et {{p12}} milligrammes de KOH par gramme. Pour les moteurs marins, l’indice de basicité se choisit en fonction de la teneur en soufre du carburant ; confirmez le niveau requis avec nos spécialistes techniques lors de la commande."
+    ],
+    [333, "Moteurs marins"],
+    [
+      334,
+      "Moteurs dont les spécifications du constructeur sont compatibles avec la viscosité et l’indice de basicité disponibles ; le choix dépend du type et du régime du moteur ainsi que du soufre du carburant."
+    ],
+    [335, "Options d’indice de basicité"],
+    [
+      336,
+      "Niveaux TBN publiés : {{p0}}, {{p1}}, {{p2}}, {{p3}}, {{p4}} et {{p5}} milligrammes de KOH par gramme."
+    ],
+    [
+      337,
+      "Viscosité à {{p0}} degrés de {{p1}} et à {{p2}} degrés de {{p3}} centistokes, indice de viscosité {{p4}}, point d’écoulement de moins {{p5}} degrés ; le point d’éclair (COC) et la tendance au moussage sont également indiqués."
+    ],
+    [338, "De quel indice de basicité ai-je besoin ?"],
+    [
+      339,
+      "Cela dépend de la teneur en soufre du carburant et des instructions du constructeur du moteur. Communiquez les caractéristiques du carburant et le modèle du moteur afin de confirmer le niveau adapté."
+    ],
+    [340, "Lubrifiant marin {{p0}} | Groupe SAM"],
+    [
+      341,
+      "{{p0}} ; lubrifiant marin, viscosité {{p1}} centistokes à {{p2}} degrés, options TBN de {{p3}} à {{p4}}. Demande de prix auprès du Groupe SAM."
+    ],
+    [
+      342,
+      "{{p0}} est un lubrifiant marin semi-synthétique proposé comme produit unique. Les données publiées indiquent une viscosité cinématique de {{p1}} centistokes à {{p2}} degrés et de {{p3}} centistokes à {{p4}} degrés Celsius, un indice de viscosité de {{p5}} et un point d’écoulement de moins {{p6}} degrés Celsius.\n\nLa rubrique indice de basicité énumère les niveaux {{p7}}, {{p8}}, {{p9}}, {{p10}}, {{p11}} et {{p12}} milligrammes de KOH par gramme. Pour les moteurs marins, l’indice de basicité se choisit en fonction de la teneur en soufre du carburant ; confirmez le niveau requis avec nos spécialistes techniques lors de la commande."
+    ],
+    [
+      343,
+      "{{p0}} ; lubrifiant marin semi-synthétique, viscosité {{p1}} centistokes à {{p2}} degrés, options TBN de {{p3}} à {{p4}}. Demande de prix auprès du Groupe SAM."
+    ],
+    [
+      344,
+      "{{p0}} est une huile pour moteurs essence deux temps, proposée comme produit unique.\n\nDans les moteurs diesel marins et stationnaires, l’indice de basicité se choisit selon la teneur en soufre du carburant : un carburant plus soufré exige un indice supérieur pour neutraliser les acides issus de la combustion. Le tableau présente chaque grade avec les méthodes d’essai."
+    ],
+    [345, "Moteurs essence deux temps"],
+    [
+      346,
+      "Moteurs de bateaux et autres moteurs essence deux temps ; respectez la spécification de l’huile et le rapport de mélange du constructeur."
+    ],
+    [
+      347,
+      "Viscosité à {{p0}} degrés de {{p1}} centistokes, indice de viscosité {{p2}}, point d’écoulement de moins {{p3}} degrés."
+    ],
+    [348, "Comment choisir l’indice de basicité ?"],
+    [
+      349,
+      "Selon le soufre du carburant et les instructions du constructeur du moteur. Communiquez l’analyse du carburant et le modèle du moteur afin de confirmer le produit adapté."
+    ],
+    [350, "{{p0}} | Huile moteur marine | Groupe SAM"],
+    [
+      351,
+      "{{p0}} ; huile pour moteurs essence deux temps, proposée comme produit unique. Demande de prix auprès du Groupe SAM."
+    ],
+    [
+      352,
+      "{{p0}} est une huile moteur pour moteurs diesel quatre temps à moyen régime. Grades : SAE {{p1}}, SAE {{p2}}. Son indice de basicité publié est de {{p3}} milligrammes de KOH par gramme.\n\nDans les moteurs diesel marins et stationnaires, l’indice de basicité se choisit selon la teneur en soufre du carburant : un carburant plus soufré exige un indice supérieur pour neutraliser les acides issus de la combustion. Le tableau présente chaque grade avec les méthodes d’essai."
+    ],
+    [353, "Moteurs diesel quatre temps à moyen régime"],
+    [
+      354,
+      "Moteurs dont le constructeur prescrit SAE {{p0}} ou SAE {{p1}} et un indice de basicité correspondant à la valeur publiée."
+    ],
+    [
+      355,
+      "SAE {{p0}} : viscosité à {{p1}} degrés de {{p2}} centistokes, indice de viscosité {{p3}}, TBN {{p4}} milligrammes de KOH par gramme, point d’écoulement de moins {{p5}} degrés ; SAE {{p6}} : viscosité à {{p7}} degrés de {{p8}} centistokes, indice de viscosité {{p9}}, TBN {{p10}} milligrammes de KOH par gramme, point d’écoulement de moins {{p11}} degrés."
+    ],
+    [
+      356,
+      "{{p0}} ; huile pour moteurs diesel quatre temps à moyen régime, SAE {{p1}} et SAE {{p2}}, TBN {{p3}}. Demande de prix."
+    ],
+    [
+      357,
+      "{{p0}} est un lubrifiant pour moteurs quatre temps à piston fourreau (Trunk Piston), à moyen régime, utilisant un carburant à forte teneur en soufre. Grades : {{p1}}W{{p2}}. Son indice de basicité publié est de {{p3}} milligrammes de KOH par gramme.\n\nDans les moteurs diesel marins et stationnaires, l’indice de basicité se choisit selon la teneur en soufre du carburant : un carburant plus soufré exige un indice supérieur pour neutraliser les acides issus de la combustion. Le tableau présente chaque grade avec les méthodes d’essai."
+    ],
+    [358, "Moteurs à piston fourreau utilisant un carburant riche en soufre"],
+    [
+      359,
+      "Moteurs quatre temps à moyen régime dont le soufre du carburant nécessite un indice de basicité élevé."
+    ],
+    [
+      360,
+      "{{p0}}W{{p1}} : viscosité à {{p2}} degrés de {{p3}} centistokes, indice de viscosité {{p4}}, TBN {{p5}} milligrammes de KOH par gramme, point d’écoulement de moins {{p6}} degrés."
+    ],
+    [
+      361,
+      "{{p0}} ; lubrifiant pour moteurs à piston fourreau à moyen régime utilisant un carburant riche en soufre, TBN {{p1}}. Demande de prix."
+    ],
+    [
+      362,
+      "{{p0}} est un lubrifiant pour moteurs quatre temps à piston fourreau à moyen régime utilisant un combustible lourd à forte teneur en soufre. Grades : {{p1}}, {{p2}}. Son indice de basicité publié est de {{p3}} milligrammes de KOH par gramme. Pour un combustible distillé à faible teneur en soufre, consultez {{p4}}.\n\nDans les moteurs diesel marins et stationnaires, l’indice de basicité se choisit selon la teneur en soufre du carburant : un carburant plus soufré exige un indice supérieur pour neutraliser les acides issus de la combustion. Le tableau présente chaque grade avec les méthodes d’essai."
+    ],
+    [363, "Moteurs à piston fourreau utilisant un combustible lourd"],
+    [364, "Moteurs à moyen régime utilisant un combustible lourd à forte teneur en soufre."],
+    [
+      365,
+      "{{p0}} : viscosité à {{p1}} degrés de {{p2}} centistokes, indice de viscosité {{p3}}, TBN {{p4}} milligrammes de KOH par gramme, point d’écoulement de moins {{p5}} degrés ; {{p6}} : viscosité à {{p7}} degrés de {{p8}} centistokes, indice de viscosité {{p9}}, TBN {{p10}} milligrammes de KOH par gramme, point d’écoulement de moins {{p11}} degrés."
+    ],
+    [
+      366,
+      "{{p0}} ; lubrifiant pour moteurs à piston fourreau à moyen régime utilisant un combustible lourd riche en soufre, grades {{p1}} et {{p2}}, TBN {{p3}}. Demande de prix."
+    ],
+    [
+      367,
+      "{{p0}} est un lubrifiant pour moteurs quatre temps à piston fourreau à moyen régime utilisant des combustibles distillés à faible teneur en soufre. Grades : {{p1}}, {{p2}}. Son indice de basicité publié est de {{p3}} milligrammes de KOH par gramme. Pour un combustible lourd riche en soufre, consultez {{p4}} ou {{p5}}.\n\nDans les moteurs diesel marins et stationnaires, l’indice de basicité se choisit selon la teneur en soufre du carburant : un carburant plus soufré exige un indice supérieur pour neutraliser les acides issus de la combustion. Le tableau présente chaque grade avec les méthodes d’essai."
+    ],
+    [368, "Moteurs à piston fourreau utilisant un combustible distillé"],
+    [
+      369,
+      "Moteurs à moyen régime utilisant un combustible distillé à faible teneur en soufre et pour lesquels un indice de basicité inférieur convient."
+    ],
+    [
+      370,
+      "{{p0}} ; lubrifiant pour moteurs à piston fourreau utilisant un combustible distillé pauvre en soufre, grades {{p1}} et {{p2}}, TBN {{p3}}. Demande de prix."
+    ],
+    [
+      371,
+      "{{p0}} est une gamme d’huiles de transmission automatique formulées à partir d’huile synthétique et d’huile de base paraffinique entièrement hydrofinie à indice de viscosité élevé, pour répondre aux besoins de lubrification de transmissions automatiques déterminées. Grades : ATF-CVT, ATF{{p1}}, ATF{{p2}}. Les noms des grades décrivent le type d’huile et ne signifient pas une homologation par le constructeur.\n\nChaque grade dispose d’une ligne distincte dans le tableau indiquant la viscosité à {{p3}} degrés Celsius, l’indice de viscosité, le point d’éclair, le point d’écoulement et la masse volumique."
+    ],
+    [
+      372,
+      "Transmissions dont le manuel prescrit le type d’huile correspondant à ATF{{p0}}, ATF{{p1}} ou ATF-CVT."
+    ],
+    [
+      373,
+      "ATF-CVT : viscosité à {{p0}} degrés de {{p1}} centistokes, indice de viscosité {{p2}}, point d’écoulement de moins {{p3}} degrés, point d’éclair {{p4}} degrés ; ATF{{p5}} : viscosité à {{p6}} degrés de {{p7}} centistokes, indice de viscosité {{p8}}, point d’écoulement de moins {{p9}} degrés, point d’éclair {{p10}} degrés ; ATF{{p11}} : viscosité à {{p12}} degrés de {{p13}} centistokes, indice de viscosité {{p14}}, point d’écoulement de moins {{p15}} degrés, point d’éclair {{p16}} degrés."
+    ],
+    [374, "Quel grade commander ?"],
+    [
+      375,
+      "Commandez le grade correspondant à la viscosité et à la catégorie API du manuel de la transmission ou de l’essieu. Les valeurs de chaque grade figurent séparément dans le tableau des caractéristiques."
+    ],
+    [376, "Huile de transmission automatique {{p0}} | Groupe SAM"],
+    [
+      377,
+      "Huile de transmission automatique {{p0}}, grades ATF-CVT, ATF{{p1}}, ATF{{p2}} ; viscosité, indice de viscosité, points d’éclair et d’écoulement par grade. Demande de prix auprès du Groupe SAM."
+    ],
+    [
+      378,
+      "{{p0}} est une huile de transmission synthétique pour certaines boîtes manuelles et certains essieux, et pour les transmissions sous charges moyennes à fortes, sur route et hors route. Grades : GL{{p1}} {{p2}}W{{p3}}, GL{{p4}} {{p5}}W{{p6}}, GL{{p7}} {{p8}}, GL{{p9}} {{p10}}, GL{{p11}} {{p12}}W{{p13}}. API {{p14}} définit la catégorie GL{{p15}} pour les engrenages, notamment les engrenages hypoïdes des essieux soumis à des charges de choc à grande vitesse et à des couples élevés à basse vitesse.\n\nChaque grade dispose d’une ligne distincte dans le tableau indiquant la viscosité à {{p16}} degrés Celsius, l’indice de viscosité, le point d’éclair, le point d’écoulement et la masse volumique."
+    ],
+    [379, "Essieux et systèmes de transmission"],
+    [
+      380,
+      "Transmissions routières et hors route sous charges moyennes à fortes, pour lesquelles API GL{{p0}} est prescrit."
+    ],
+    [381, "Certaines boîtes manuelles"],
+    [382, "Boîtes manuelles dont le manuel autorise une huile GL{{p0}}."],
+    [
+      383,
+      "GL{{p0}} {{p1}}W{{p2}} : viscosité à {{p3}} degrés de {{p4}} centistokes, indice de viscosité {{p5}}, point d’écoulement de moins {{p6}} degrés, point d’éclair {{p7}} degrés ; GL{{p8}} {{p9}}W{{p10}} : viscosité à {{p11}} degrés de {{p12}} centistokes, indice de viscosité {{p13}}, point d’écoulement de moins {{p14}} degrés, point d’éclair {{p15}} degrés ; GL{{p16}} {{p17}} : viscosité à {{p18}} degrés de {{p19}} centistokes, indice de viscosité {{p20}}, point d’écoulement de moins {{p21}} degrés, point d’éclair {{p22}} degrés ; GL{{p23}} {{p24}} : viscosité à {{p25}} degrés de {{p26}} centistokes, indice de viscosité {{p27}}, point d’écoulement de moins {{p28}} degrés, point d’éclair {{p29}} degrés ; GL{{p30}} {{p31}}W{{p32}} : viscosité à {{p33}} degrés de {{p34}} centistokes, indice de viscosité {{p35}}, point d’écoulement de moins {{p36}} degrés, point d’éclair {{p37}} degrés."
+    ],
+    [
+      384,
+      "Huile synthétique pour engrenages {{p0}}, pour essieux et transmissions, en cinq grades de GL{{p1}} {{p2}}W{{p3}} à GL{{p4}} {{p5}}. Demande de prix."
+    ],
+    [
+      385,
+      "{{p0}} est une gamme d’huiles pour engrenages de catégorie API GL{{p1}}. Grades : GL{{p2}} {{p3}}W{{p4}}, GL{{p5}} {{p6}}W{{p7}}, GL{{p8}} {{p9}}W{{p10}}. API {{p11}} définit la catégorie GL{{p12}} pour les essieux à engrenages spiro-coniques en service modéré à sévère ou à engrenages hypoïdes en service modéré ; elle est également utilisée dans certaines boîtes manuelles et boîtes-ponts.\n\nChaque grade dispose d’une ligne distincte dans le tableau indiquant la viscosité à {{p13}} degrés Celsius, l’indice de viscosité, le point d’éclair, le point d’écoulement et la masse volumique."
+    ],
+    [386, "Boîtes manuelles et boîtes-ponts"],
+    [387, "Transmissions dont le constructeur prescrit API GL{{p0}}."],
+    [388, "Essieux à engrenages spiro-coniques"],
+    [389, "Essieux à engrenages spiro-coniques en service modéré à sévère."],
+    [
+      390,
+      "GL{{p0}} {{p1}}W{{p2}} : viscosité à {{p3}} degrés de {{p4}} centistokes, indice de viscosité {{p5}}, point d’écoulement de moins {{p6}} degrés, point d’éclair {{p7}} degrés ; GL{{p8}} {{p9}}W{{p10}} : viscosité à {{p11}} degrés de {{p12}} centistokes, indice de viscosité {{p13}}, point d’écoulement de moins {{p14}} degrés, point d’éclair {{p15}} degrés ; GL{{p16}} {{p17}}W{{p18}} : viscosité à {{p19}} degrés de {{p20}} centistokes, indice de viscosité {{p21}}, point d’écoulement de moins {{p22}} degrés, point d’éclair {{p23}} degrés."
+    ],
+    [
+      391,
+      "Huile pour engrenages {{p0}}, grades GL{{p1}} {{p2}}W{{p3}}, GL{{p4}} {{p5}}W{{p6}}, GL{{p7}} {{p8}}W{{p9}} ; viscosité, indice de viscosité, points d’éclair et d’écoulement par grade. Demande de prix auprès du Groupe SAM."
+    ],
+    [
+      392,
+      "{{p0}} est une huile pour engrenages destinée aux boîtes manuelles et aux réducteurs hélicoïdaux et à denture spirale. Grades : GL{{p1}} {{p2}}, GL{{p3}} {{p4}}, GL{{p5}} {{p6}}, GL{{p7}} {{p8}}, GL{{p9}} {{p10}}. API {{p11}} présente GL{{p12}} comme une catégorie inactive, initialement destinée aux boîtes manuelles en service modéré à sévère et aux essieux à engrenages spiro-coniques en service léger à modéré ; elle ne concerne pas les essieux hypoïdes.\n\nChaque grade dispose d’une ligne distincte dans le tableau indiquant la viscosité à {{p13}} degrés Celsius, l’indice de viscosité, le point d’éclair, le point d’écoulement et la masse volumique."
+    ],
+    [393, "Boîtes de vitesses manuelles"],
+    [394, "Transmissions dont la documentation prescrit une huile GL{{p0}}."],
+    [395, "Réducteurs hélicoïdaux et à denture spirale"],
+    [
+      396,
+      "Réducteurs fermés hélicoïdaux et à denture spirale, conformément à la documentation source du produit."
+    ],
+    [
+      397,
+      "GL{{p0}} {{p1}} : viscosité à {{p2}} degrés de {{p3}} centistokes, indice de viscosité {{p4}}, point d’écoulement de moins {{p5}} degrés, point d’éclair {{p6}} degrés ; GL{{p7}} {{p8}} : viscosité à {{p9}} degrés de {{p10}} centistokes, indice de viscosité {{p11}}, point d’écoulement de moins {{p12}} degrés, point d’éclair {{p13}} degrés ; GL{{p14}} {{p15}} : viscosité à {{p16}} degrés de {{p17}} centistokes, indice de viscosité {{p18}}, point d’écoulement de moins {{p19}} degrés, point d’éclair {{p20}} degrés ; GL{{p21}} {{p22}} : viscosité à {{p23}} degrés de {{p24}} centistokes, indice de viscosité {{p25}}, point d’écoulement de moins {{p26}} degrés, point d’éclair {{p27}} degrés ; GL{{p28}} {{p29}} : viscosité à {{p30}} degrés de {{p31}} centistokes, indice de viscosité {{p32}}, point d’écoulement de moins {{p33}} degrés, point d’éclair {{p34}} degrés."
+    ],
+    [
+      398,
+      "Huile pour engrenages {{p0}}, grades GL{{p1}} {{p2}}, GL{{p3}} {{p4}}, GL{{p5}} {{p6}}, GL{{p7}} {{p8}}, GL{{p9}} {{p10}} ; viscosité, indice de viscosité, points d’éclair et d’écoulement par grade. Demande de prix auprès du Groupe SAM."
+    ],
+    [
+      399,
+      "{{p0}} est une huile pour engrenages à base d’huiles minérales et d’additifs pour transmissions automobiles en service normal. Grades : GL{{p1}} {{p2}}, GL{{p3}} {{p4}}. API {{p5}} présente GL{{p6}} comme une catégorie inactive pour les boîtes manuelles en service léger, en rappelant qu’elle ne convient généralement pas à la plupart des boîtes manuelles de voitures particulières.\n\nChaque grade dispose d’une ligne distincte dans le tableau indiquant la viscosité à {{p7}} degrés Celsius, l’indice de viscosité, le point d’éclair, le point d’écoulement et la masse volumique."
+    ],
+    [400, "Boîtes manuelles en service léger"],
+    [401, "Transmissions dont la documentation prescrit GL{{p0}}, en service normal."],
+    [402, "Conformément à la documentation source du produit."],
+    [
+      403,
+      "GL{{p0}} {{p1}} : viscosité à {{p2}} degrés de {{p3}} centistokes, indice de viscosité {{p4}}, point d’écoulement de moins {{p5}} degrés, point d’éclair {{p6}} degrés ; GL{{p7}} {{p8}} : viscosité à {{p9}} degrés de {{p10}} centistokes, indice de viscosité {{p11}}, point d’écoulement de moins {{p12}} degrés, point d’éclair {{p13}} degrés."
+    ],
+    [
+      404,
+      "Huile pour engrenages {{p0}}, grades GL{{p1}} {{p2}}, GL{{p3}} {{p4}} ; viscosité, indice de viscosité, points d’éclair et d’écoulement par grade. Demande de prix auprès du Groupe SAM."
+    ],
+    [
+      405,
+      "{{p0}} est un additif multifonction sans cendres dont la fonction principale est antioxydante.\n\nTout niveau de performance API ou toute autre norme atteinte par l’huile finie dépend de l’huile de base et du taux d’incorporation ; il ne s’agit pas d’une propriété de l’additif lui-même. Un essai de mélange avec votre propre huile de base est recommandé avant production."
+    ],
+    [406, "Fabrication de lubrifiants"],
+    [
+      407,
+      "Formulations nécessitant une maîtrise de l’oxydation sans apport de cendres métalliques."
+    ],
+    [408, "Additif individuel"],
+    [409, "Proposé sous forme d’additif individuel aux fabricants de lubrifiants."],
+    [
+      410,
+      "Masse volumique {{p0}} {{p1}} kilogrammes par mètre cube, viscosité à {{p2}} degrés de {{p3}}{{p4}} millimètres carrés par seconde, point d’éclair ≥ {{p5}} degrés."
+    ],
+    [411, "Quel taux d’incorporation utiliser ?"],
+    [
+      412,
+      "Cela dépend de l’huile de base, du niveau de performance visé et des autres composants de la formulation. Pour obtenir des conseils de mélange, communiquez la norme visée à nos spécialistes techniques."
+    ],
+    [413, "{{p0}} | Additif pour lubrifiants | Groupe SAM"],
+    [
+      414,
+      "{{p0}} ; additif multifonction sans cendres à fonction principalement antioxydante. Pour les fabricants de lubrifiants, avec données physiques et assistance au mélange du Groupe SAM."
+    ],
+    [
+      415,
+      "{{p0}} est un additif dispersant destiné à maintenir en suspension les contaminants insolubles dans l’huile.\n\nTout niveau de performance API ou toute autre norme atteinte par l’huile finie dépend de l’huile de base et du taux d’incorporation ; il ne s’agit pas d’une propriété de l’additif lui-même. Un essai de mélange avec votre propre huile de base est recommandé avant production."
+    ],
+    [416, "Formulations d’huiles moteur nécessitant la dispersion des suies et des boues."],
+    [
+      417,
+      "Masse volumique {{p0}}{{p1}} kilogrammes par mètre cube, viscosité à {{p2}} degrés de {{p3}}{{p4}} millimètres carrés par seconde, point d’éclair ≥{{p5}} degrés, TBN {{p6}}{{p7}} milligrammes de KOH par gramme."
+    ],
+    [
+      418,
+      "{{p0}} ; additif dispersant pour formulations d’huiles moteur, avec données physiques publiées. Demande de prix."
+    ],
+    [
+      419,
+      "{{p0}} est un dispersant sans cendres boraté et sans chlore, de masse moléculaire élevée, obtenu à partir d’isobutylène hautement réactif.\n\nTout niveau de performance API ou toute autre norme atteinte par l’huile finie dépend de l’huile de base et du taux d’incorporation ; il ne s’agit pas d’une propriété de l’additif lui-même. Un essai de mélange avec votre propre huile de base est recommandé avant production."
+    ],
+    [420, "Formulations d’huiles moteur essence et diesel nécessitant un dispersant sans cendres."],
+    [
+      421,
+      "Masse volumique {{p0}}{{p1}} kilogrammes par mètre cube, viscosité à {{p2}} degrés de {{p3}}{{p4}} millimètres carrés par seconde, point d’éclair ≥{{p5}} degrés, TBN {{p6}} milligrammes de KOH par gramme."
+    ],
+    [
+      422,
+      "{{p0}} ; dispersant sans cendres boraté et sans chlore pour huiles moteur. Demande de prix."
+    ],
+    [
+      423,
+      "{{p0}} est un additif liquide au molybdène organique, soluble dans l’huile et contenant de l’azote.\n\nTout niveau de performance API ou toute autre norme atteinte par l’huile finie dépend de l’huile de base et du taux d’incorporation ; il ne s’agit pas d’une propriété de l’additif lui-même. Un essai de mélange avec votre propre huile de base est recommandé avant production. Les valeurs physiques de ce produit sont encore en cours d’examen technique."
+    ],
+    [424, "Formulations utilisant la chimie du molybdène organique."],
+    [
+      425,
+      "{{p0}} ; additif liquide au molybdène organique, soluble dans l’huile et contenant de l’azote. Pour les fabricants de lubrifiants, avec données physiques et assistance au mélange du Groupe SAM."
+    ],
+    [
+      426,
+      "{{p0}} est un additif dialkyldithiophosphate de zinc (ZDDP), composé antiusure couramment utilisé.\n\nTout niveau de performance API ou toute autre norme atteinte par l’huile finie dépend de l’huile de base et du taux d’incorporation ; il ne s’agit pas d’une propriété de l’additif lui-même. Un essai de mélange avec votre propre huile de base est recommandé avant production."
+    ],
+    [
+      427,
+      "Formulations d’huiles moteur et hydrauliques ; vérifiez d’abord la limite de phosphore de la norme de l’huile visée."
+    ],
+    [
+      428,
+      "Masse volumique {{p0}}{{p1}} kilogrammes par mètre cube, viscosité à {{p2}} degrés : Report millimètres carrés par seconde."
+    ],
+    [
+      429,
+      "{{p0}} ; additif dialkyldithiophosphate de zinc (ZDDP), composé antiusure couramment utilisé. Pour les fabricants de lubrifiants, avec données physiques et assistance au mélange du Groupe SAM."
+    ],
+    [
+      430,
+      "{{p0}} est un sulfonate de calcium synthétique surbasé, obtenu à partir d’acide alkylbenzènesulfonique à longue chaîne, pour augmenter l’indice de basicité.\n\nTout niveau de performance API ou toute autre norme atteinte par l’huile finie dépend de l’huile de base et du taux d’incorporation ; il ne s’agit pas d’une propriété de l’additif lui-même. Un essai de mélange avec votre propre huile de base est recommandé avant production."
+    ],
+    [
+      431,
+      "Formulations nécessitant un TBN plus élevé, notamment les huiles pour moteurs diesel et marins."
+    ],
+    [
+      432,
+      "Masse volumique {{p0}}{{p1}} kilogrammes par mètre cube, viscosité à {{p2}} degrés ≥{{p3}} millimètres carrés par seconde, point d’éclair ≥{{p4}} degrés, TBN {{p5}}{{p6}} milligrammes de KOH par gramme."
+    ],
+    [
+      433,
+      "{{p0}} ; sulfonate de calcium surbasé pour augmenter le TBN, avec TBN publié de {{p1}} à {{p2}}. Demande de prix."
+    ],
+    [
+      434,
+      "{{p0}} est un ensemble d’additifs associant dithiophosphate de zinc, détergent, dispersant et antioxydant, principalement pour fabriquer des huiles moteur diesel de niveaux de performance de base et intermédiaires.\n\nTout niveau de performance API ou toute autre norme atteinte par l’huile finie dépend de l’huile de base et du taux d’incorporation ; il ne s’agit pas d’une propriété de l’additif lui-même. Un essai de mélange avec votre propre huile de base est recommandé avant production."
+    ],
+    [
+      435,
+      "Fabrication d’huiles moteur diesel de niveaux de performance de base et intermédiaires."
+    ],
+    [436, "Ensemble d’additifs"],
+    [437, "Proposé sous forme d’ensemble d’additifs aux fabricants de lubrifiants."],
+    [438, "Masse volumique {{p0}} kilogrammes par mètre cube."],
+    [
+      439,
+      "{{p0}} ; ensemble d’additifs combinés pour la fabrication d’huiles moteur diesel. Demande de prix."
+    ],
+    [
+      440,
+      "{{p0}} est un ensemble d’additifs polyvalent pour huiles moteur, dont les principaux composants sont un sulfonate synthétique basique et un dispersant sans cendres.\n\nTout niveau de performance API ou toute autre norme atteinte par l’huile finie dépend de l’huile de base et du taux d’incorporation ; il ne s’agit pas d’une propriété de l’additif lui-même. Un essai de mélange avec votre propre huile de base est recommandé avant production."
+    ],
+    [
+      441,
+      "Fabrication d’huiles moteur diesel et essence dans les catégories mentionnées dans le nom du produit."
+    ],
+    [
+      442,
+      "Masse volumique {{p0}}{{p1}} kilogrammes par mètre cube, viscosité à {{p2}} degrés de {{p3}} millimètres carrés par seconde, point d’éclair Min {{p4}} degrés, TBN {{p5}}{{p6}} milligrammes de KOH par gramme."
+    ],
+    [443, "{{p0}} ; ensemble d’additifs polyvalent pour huiles moteur. Demande de prix."],
+    [
+      444,
+      "{{p0}} est un ensemble d’additifs pour huiles moteur permettant la fabrication d’huiles de niveaux de performance de base et intermédiaires à faible taux d’incorporation.\n\nTout niveau de performance API ou toute autre norme atteinte par l’huile finie dépend de l’huile de base et du taux d’incorporation ; il ne s’agit pas d’une propriété de l’additif lui-même. Un essai de mélange avec votre propre huile de base est recommandé avant production."
+    ],
+    [445, "Fabrication économique d’huiles moteur essence de niveau de performance de base."],
+    [
+      446,
+      "Masse volumique {{p0}} kilogrammes par mètre cube, viscosité à {{p1}} degrés de {{p2}} millimètres carrés par seconde, point d’éclair Min {{p3}} degrés, TBN {{p4}}{{p5}} milligrammes de KOH par gramme."
+    ],
+    [
+      447,
+      "{{p0}} ; ensemble d’additifs à faible taux d’incorporation pour huiles moteur de niveau de performance de base. Demande de prix."
+    ],
+    [
+      448,
+      "{{p0}} est un ensemble d’additifs pour la formulation d’huiles moteur de voitures particulières dans les catégories API mentionnées dans son nom.\n\nTout niveau de performance API ou toute autre norme atteinte par l’huile finie dépend de l’huile de base et du taux d’incorporation ; il ne s’agit pas d’une propriété de l’additif lui-même. Un essai de mélange avec votre propre huile de base est recommandé avant production."
+    ],
+    [449, "Fabrication d’huiles moteur pour voitures particulières."],
+    [
+      450,
+      "{{p0}} ; ensemble d’additifs pour huiles moteur de voitures particulières. Demande de prix."
+    ],
+    [
+      451,
+      "{{p0}} est un ensemble complet d’additifs pour huiles de moteurs à combustion interne, destiné à la fabrication d’huiles à haut niveau de performance.\n\nTout niveau de performance API ou toute autre norme atteinte par l’huile finie dépend de l’huile de base et du taux d’incorporation ; il ne s’agit pas d’une propriété de l’additif lui-même. Un essai de mélange avec votre propre huile de base est recommandé avant production."
+    ],
+    [452, "Fabrication d’huiles moteur essence et diesel de niveaux de performance supérieurs."],
+    [
+      453,
+      "{{p0}} ; ensemble complet d’additifs pour huiles moteur à haut niveau de performance. Demande de prix."
+    ],
+    [
+      454,
+      "{{p0}} est un ensemble d’additifs polyvalent à base de sulfonate synthétique basique et de dispersant sans cendres, pour les huiles moteur essence dans les catégories API de son nom.\n\nTout niveau de performance API ou toute autre norme atteinte par l’huile finie dépend de l’huile de base et du taux d’incorporation ; il ne s’agit pas d’une propriété de l’additif lui-même. Un essai de mélange avec votre propre huile de base est recommandé avant production."
+    ],
+    [455, "Fabrication d’huiles moteur essence à plusieurs niveaux API."],
+    [456, "{{p0}} ; ensemble d’additifs pour huiles moteur essence. Demande de prix."],
+    [
+      457,
+      "{{p0}} est un ensemble d’additifs pour huiles pour engrenages, aux fonctions antiusure, antirouille et antioxydante, utilisable avec des huiles de base paraffiniques, intermédiaires et naphténiques.\n\nTout niveau de performance API ou toute autre norme atteinte par l’huile finie dépend de l’huile de base et du taux d’incorporation ; il ne s’agit pas d’une propriété de l’additif lui-même. Un essai de mélange avec votre propre huile de base est recommandé avant production."
+    ],
+    [458, "Fabrication d’huiles pour engrenages automobiles et industriels."],
+    [
+      459,
+      "Masse volumique report kilogrammes par mètre cube, viscosité à {{p0}} degrés : report millimètres carrés par seconde, point d’éclair ≥{{p1}} degrés."
+    ],
+    [
+      460,
+      "{{p0}} ; ensemble d’additifs antiusure, antirouille et antioxydant pour huiles pour engrenages. Demande de prix."
+    ],
+    [
+      461,
+      "{{p0}} est un ensemble d’additifs antiusure pour la formulation d’huiles hydrauliques.\n\nTout niveau de performance API ou toute autre norme atteinte par l’huile finie dépend de l’huile de base et du taux d’incorporation ; il ne s’agit pas d’une propriété de l’additif lui-même. Un essai de mélange avec votre propre huile de base est recommandé avant production."
+    ],
+    [
+      462,
+      "Fabrication d’huiles hydrauliques antiusure ; les normes et exigences des constructeurs de pompes s’appliquent à l’huile finie."
+    ],
+    [
+      463,
+      "Masse volumique {{p0}} kilogrammes par mètre cube ({{p1}} degrés), viscosité à {{p2}} degrés de {{p3}} millimètres carrés par seconde, point d’éclair {{p4}} degrés."
+    ],
+    [464, "{{p0}} ; ensemble d’additifs antiusure pour huiles hydrauliques. Demande de prix."],
+    [
+      465,
+      "{{p0}} est un ensemble d’additifs pour la formulation d’huiles moteur deux temps : une combinaison équilibrée de détergent et de dispersant à faible teneur en cendres, et non une huile prête à l’emploi.\n\nTout niveau de performance API ou toute autre norme atteinte par l’huile finie dépend de l’huile de base et du taux d’incorporation ; il ne s’agit pas d’une propriété de l’additif lui-même. Un essai de mélange avec votre propre huile de base est recommandé avant production."
+    ],
+    [466, "Fabrication d’huiles moteur deux temps."],
+    [
+      467,
+      "Viscosité à {{p0}} degrés : report millimètres carrés par seconde, point d’éclair {{p1}} degrés, TBN {{p2}}{{p3}} milligrammes de KOH par gramme."
+    ],
+    [
+      468,
+      "{{p0}} ; ensemble d’additifs pour fabriquer des huiles moteur deux temps, et non une huile prête à l’emploi. Demande de prix."
+    ],
+    [
+      469,
+      "{{p0}} est un antigel à technologie minérale assurant également une protection contre l’ébullition, pour les circuits de refroidissement automobiles. Il se dilue avec de l’eau selon les instructions du constructeur du véhicule.\n\nLes valeurs publiées sont une masse volumique de {{p1}} kilogrammes par mètre cube à {{p2}} degrés Celsius et une réserve alcaline de {{p3}} millilitres d’acide chlorhydrique de normalité {{p4}} ({{p5}}) ; le pH de la solution à {{p6}} pour cent en volume dans l’eau ({{p7}}) est également indiqué. La réserve alcaline traduit la capacité du liquide de refroidissement à neutraliser les acides formés en service."
+    ],
+    [470, "Circuits de refroidissement automobiles"],
+    [
+      471,
+      "Voitures, camions et engins dont la spécification de liquide de refroidissement du constructeur est satisfaite par ce produit ; respectez le rapport de dilution indiqué."
+    ],
+    [472, "Réserve alcaline"],
+    [473, "{{p0}} millilitres d’acide chlorhydrique de normalité {{p1}}, selon la méthode {{p2}}."],
+    [474, "Masse volumique"],
+    [475, "{{p0}} kilogrammes par mètre cube à {{p1}} degrés Celsius."],
+    [476, "pH de la solution"],
+    [
+      477,
+      "Le pH de la solution à {{p0}} pour cent en volume dans l’eau, selon la méthode {{p1}}, figure dans le tableau des caractéristiques."
+    ],
+    [478, "Puis-je le mélanger avec un autre antigel ?"],
+    [
+      479,
+      "Évitez de mélanger différentes technologies d’antigel. Lors d’un changement de type, vidangez et rincez d’abord le circuit, puis remplissez-le en respectant le rapport de dilution du constructeur."
+    ],
+    [480, "Antigel {{p0}} | Groupe SAM"],
+    [
+      481,
+      "{{p0}} ; antigel à technologie minérale avec protection contre l’ébullition. Réserve alcaline {{p1}} millilitres ({{p2}}), masse volumique {{p3}} kilogrammes par mètre cube. Demande de prix auprès du Groupe SAM."
+    ],
+    [
+      482,
+      "{{p0}} est un antigel assurant également une protection contre l’ébullition, pour les circuits de refroidissement automobiles. Il se dilue avec de l’eau selon les instructions du constructeur du véhicule.\n\nLes valeurs publiées sont une masse volumique de {{p1}} kilogrammes par mètre cube à {{p2}} degrés Celsius et une réserve alcaline de {{p3}} millilitres d’acide chlorhydrique de normalité {{p4}} ({{p5}}) ; le pH de la solution à {{p6}} pour cent en volume dans l’eau ({{p7}}) est également indiqué. La réserve alcaline traduit la capacité du liquide de refroidissement à neutraliser les acides formés en service."
+    ],
+    [
+      483,
+      "{{p0}} ; antigel avec protection contre l’ébullition. Réserve alcaline {{p1}} millilitres ({{p2}}), masse volumique {{p3}} kilogrammes par mètre cube. Demande de prix auprès du Groupe SAM."
+    ],
+    [
+      484,
+      "{{p0}} est une graisse lubrifiante à base de calcium, proposée en grades NLGI {{p1}}, NLGI {{p2}} et NLGI {{p3}}. La documentation source la présente comme adaptée à la lubrification générale des surfaces métalliques, des châssis et carrosseries automobiles, ainsi qu’aux machines en contact avec l’eau.\n\nLe grade NLGI exprime la consistance de la graisse selon sa pénétration après malaxage ({{p4}}) : pour les grades {{p5}}, {{p6}} et {{p7}}, le NLGI indique respectivement les plages {{p8}} à {{p9}}, {{p10}} à {{p11}} et {{p12}} à {{p13}}, en dixièmes de millimètre. Les valeurs d’essai de ce produit sont encore en cours d’examen technique et ne sont pas affichées pour le moment."
+    ],
+    [485, "Lubrification générale"],
+    [
+      486,
+      "Surfaces métalliques, châssis et carrosseries automobiles, conformément à la documentation source."
+    ],
+    [487, "Machines en contact avec l’eau"],
+    [488, "Équipements en contact avec l’eau, conformément à la documentation source."],
+    [489, "Trois grades de consistance"],
+    [
+      490,
+      "NLGI {{p0}} (plus souple), NLGI {{p1}} et NLGI {{p2}} (plus ferme) ; choix selon la méthode de graissage et la préconisation du constructeur de l’équipement."
+    ],
+    [491, "Savon de calcium"],
+    [492, "Graisse à base de calcium, conformément au nom du produit."],
+    [493, "Quel grade NLGI choisir ?"],
+    [
+      494,
+      "NLGI {{p0}} est la consistance la plus courante pour le graissage général ; les grades plus fermes {{p1}} et {{p2}} sont choisis lorsque le constructeur de l’équipement les prescrit. Suivez le tableau de lubrification de votre équipement."
+    ],
+    [495, "Graisse calcique {{p0}} | Groupe SAM"],
+    [
+      496,
+      "Graisse à base de calcium, grades NLGI {{p0}}, {{p1}} et {{p2}}, pour lubrification générale et machines en contact avec l’eau. Demande de prix auprès du Groupe SAM."
+    ]
+  ]
+}

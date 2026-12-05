@@ -383,7 +383,10 @@ export function SiteNav({ locale, locales, localeTargets }: SiteNavProps): React
                 <circle cx="12" cy="12" r="9" />
                 <path d="M3 12h18M12 3a15 15 0 010 18a15 15 0 010-18" />
               </svg>
-              <span>{locale.toUpperCase()}</span>
+              {/* The language's own name from the locale table, not its ISO code. */}
+              <span>
+                {locales.find((entry) => entry.code === locale)?.nativeName ?? locale.toUpperCase()}
+              </span>
             </button>
 
             {/*

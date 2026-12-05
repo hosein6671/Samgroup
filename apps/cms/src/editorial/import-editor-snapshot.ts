@@ -1,3 +1,5 @@
+import { createHash } from "node:crypto";
+import { validatePublication, mediaReferences, assertMediaPreserved } from "./publication-policy";
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -12,17 +14,31 @@ const input = args.find((item) => !item.startsWith("--"));
 const apply = args.includes("--apply");
 const verifyOnly = args.includes("--verify");
 const saveDrafts = args.includes("--save-drafts");
+const publishApproved = args.includes("--publish-approved");
+const production = args.includes("--production");
+const approvedHash = args
+  .find((item) => item.startsWith("--approve-sha256="))
+  ?.slice("--approve-sha256=".length);
+const operator = args.find((item) => item.startsWith("--operator="))?.slice("--operator=".length);
 if (!input) throw new Error("Usage: import-editor-snapshot.ts SNAPSHOT [--apply]");
 const uri = new URL(process.env.DATABASE_URI ?? "");
-if (!["localhost", "127.0.0.1", "[::1]"].includes(uri.hostname) || uri.pathname !== "/sam_cms")
-  throw new Error("This importer only writes to local sam_cms.");
-const snapshot = JSON.parse(readFileSync(resolve(input), "utf8"));
+const sourceBytes = readFileSync(resolve(input), "utf8");
+const snapshot = JSON.parse(sourceBytes);
+const sha256 = createHash("sha256").update(sourceBytes).digest("hex");
+validatePublication({
+  uri,
+  production,
+  apply,
+  saveDrafts,
+  publishApproved,
+  approvedHash,
+  actualHash: sha256,
+  operator,
+  reviewStatus: snapshot.reviewStatus,
+  nodeEnv: process.env.NODE_ENV,
+});
 if (snapshot.version !== 1 || !Array.isArray(snapshot.resources))
   throw new Error("Invalid snapshot.");
-if (apply && ["machine_draft", "authored_draft"].includes(snapshot.reviewStatus) && !saveDrafts)
-  throw new Error(
-    "Unreviewed translations cannot be published. Use --save-drafts for local review.",
-  );
 type Resource = { key: string; locale: CmsLocaleCode; fields: Record<string, unknown> };
 const resources: Resource[] = snapshot.resources;
 const overlayPath = args.find((item) => item.startsWith("--overlay="))?.slice("--overlay=".length);
@@ -102,6 +118,8 @@ console.log(
   JSON.stringify({
     mode: verifyOnly ? "verify" : apply ? "apply" : "dry-run",
     status: saveDrafts ? "draft" : "published",
+    sha256,
+    operator: operator ?? null,
     read: resources.length,
     import: plan.length,
     emptyTranslationsSkipped: resources.length - plan.length,
@@ -183,6 +201,22 @@ try {
         });
     }
   }
+  for (const entry of backup) {
+    const item = plan.find((resource) => resource.key === entry.key)!;
+    const fields = globals.has(item.key)
+      ? base.globals.find((global) => global.slug === item.key)?.fields
+      : base.collections.find(
+          (collection) =>
+            collection.slug ===
+            (item.key.startsWith("faq-") ? "faq-entries" : "product-category-content"),
+        )?.fields;
+    const after = await read(item, "all", req);
+    assertMediaPreserved(
+      mediaReferences(entry.document, fields),
+      mediaReferences(after, fields),
+      item.key,
+    );
+  }
   for (const item of plan) {
     if (!matches(item.fields, await read(item, item.locale, req)))
       throw new Error(`Transaction comparison failed: ${item.key}:${item.locale}`);
@@ -242,13 +276,21 @@ function diff(expected: unknown, actual: unknown, path = ""): string[] {
 const failures = [];
 for (const item of plan) {
   const actual = await read(item);
-  if (!matches(item.fields, actual)) failures.push(`${item.key}:${item.locale}`);
+  if (
+    !matches(item.fields, actual) ||
+    (!saveDrafts && (!actual || !("_status" in actual) || actual._status !== "published"))
+  )
+    failures.push(`${item.key}:${item.locale}`);
 }
 await payload.destroy();
 if (failures.length) throw new Error(`Content comparison failed: ${failures.join(", ")}`);
 console.log(
   JSON.stringify({
     verified: plan.length,
+    published: !saveDrafts,
+    sha256,
+    mediaPreserved: true,
+    locales: [...new Set(plan.map((item) => item.locale))],
     comparison: "all imported fields match the captured editor content",
   }),
 );

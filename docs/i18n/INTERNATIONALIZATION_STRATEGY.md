@@ -201,6 +201,6 @@ Only one item is still open — tracked in [/AI_CONTEXT.md](../../AI_CONTEXT.md)
 
 1. **RTL typeface pairing.** Needs design-team sign-off against `docs/design/FRONTEND_DESIGN_DIRECTION.md` — this document only flags the gap (chosen Latin typefaces have no Arabic/Persian glyph coverage) and proposes candidates (§6), not a final pick.
 
-### ADR-030 — Blog editorial publication
+### ADR-033 — Blog editorial publication
 
 Non-default article title/body/SEO drafts are independent of the default BlogEditorialDraft. Atomic publication writes ContentTranslation title/content and requested-locale SEO. English remains the default and the Admin reference behavior is unchanged. New translated-slug writes, BlogCategory/BlogTag localization and per-locale media are outside this gate. Public titleLocale/contentLocale identify actual field languages; missing translated slugs alone do not imply editorial fallback. Only complete, human-reviewed published translations with safe destinations are advertised as alternates.

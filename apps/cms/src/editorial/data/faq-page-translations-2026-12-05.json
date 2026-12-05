@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "sourceLocale": "fa",
+  "authoring": "Persian fields are the finalized source; other languages are assistant-authored",
+  "locales": {
+    "fa": {
+      "eyebrow": "پرسش و پاسخ از SAM Group",
+      "title": "پاسخ به پرتکرارترین سؤال‌های شما",
+      "introduction": "پیش از پر کردن فرم درخواست، می‌توانید پاسخ سؤالات متداول درباره انتخاب گرید، دریافت نمونه و شرایط سفارش را در این بخش بخوانید.",
+      "questionsHeading": "پرسش‌های متداول",
+      "contactHeading": "نیاز مشخصی دارید؟",
+      "contactText": "محصول یا کاربرد، مقدار و مقصد را ذکر کنید تا استعلام شما به بخش مربوط ارسال شود.",
+      "contactLabel": "پرسش از کارشناسان ←"
+    },
+    "en": {
+      "eyebrow": "Questions and answers from SAM Group",
+      "title": "Answers to your most frequently asked questions",
+      "introduction": "Before submitting an enquiry, find answers about selecting a grade, requesting a sample and order terms.",
+      "questionsHeading": "Frequently asked questions",
+      "contactHeading": "Have a specific requirement?",
+      "contactText": "Include the product or application, quantity and destination so your enquiry reaches the right team.",
+      "contactLabel": "Ask our technical team →"
+    },
+    "ar": {
+      "eyebrow": "أسئلة وأجوبة من SAM Group",
+      "title": "إجابات عن أسئلتكم الأكثر شيوعاً",
+      "introduction": "قبل تعبئة نموذج الطلب، اطّلع على إجابات الأسئلة الشائعة حول اختيار الدرجة وطلب العينات وشروط الطلب.",
+      "questionsHeading": "الأسئلة الشائعة",
+      "contactHeading": "هل لديك متطلبات محددة؟",
+      "contactText": "اذكر المنتج أو التطبيق والكمية والوجهة ليصل استفسارك إلى الفريق المختص.",
+      "contactLabel": "اسأل فريقنا الفني ←"
+    },
+    "hi": {
+      "eyebrow": "SAM Group से सवाल और जवाब",
+      "title": "आपके सबसे आम सवालों के जवाब",
+      "introduction": "पूछताछ फ़ॉर्म भरने से पहले ग्रेड चुनने, सैंपल माँगने और ऑर्डर की शर्तों से जुड़े आम सवालों के जवाब देखें।",
+      "questionsHeading": "अक्सर पूछे जाने वाले सवाल",
+      "contactHeading": "क्या आपकी कोई खास ज़रूरत है?",
+      "contactText": "उत्पाद या उपयोग, मात्रा और गंतव्य बताएँ, ताकि आपकी पूछताछ संबंधित टीम तक पहुँच सके।",
+      "contactLabel": "हमारी तकनीकी टीम से पूछें →"
+    },
+    "fr": {
+      "eyebrow": "Questions et réponses de SAM Group",
+      "title": "Les réponses à vos questions les plus fréquentes",
+      "introduction": "Avant de remplir le formulaire, consultez les réponses sur le choix du grade, les demandes d’échantillons et les conditions de commande.",
+      "questionsHeading": "Questions fréquentes",
+      "contactHeading": "Vous avez un besoin précis ?",
+      "contactText": "Indiquez le produit ou l’application, la quantité et la destination pour orienter votre demande vers l’équipe concernée.",
+      "contactLabel": "Interroger notre équipe technique →"
+    }
+  }
+}

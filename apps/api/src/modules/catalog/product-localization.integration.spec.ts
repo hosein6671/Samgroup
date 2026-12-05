@@ -6,7 +6,8 @@ import { ContentTranslationService } from "../../common/content/content-translat
 import { AuditService } from "../audit/audit.service";
 import { SeoService } from "../seo/seo.service";
 import type { MediaService } from "../media/media.service";
-import { ProductEditorService } from "./product-editor.service";
+import { ProductEditorLocalizationService } from "./product-editor-localization.service";
+import type { ProductEditorialEdit } from "./product-editor.dto";
 import { ProductsService } from "./products.service";
 
 const url = process.env["PRODUCT_EDITOR_TEST_DATABASE_URL"];
@@ -15,7 +16,16 @@ if (url && !/^\/sam_platform_disposable_[a-z0-9_]+$/.test(new URL(url).pathname)
 
 (url ? describe : describe.skip)("localized product publication with PostgreSQL", () => {
   let client: PrismaClient;
-  let editor: ProductEditorService;
+  let editor: {
+    get(id: string, locale: { code: string }): Promise<Record<string, unknown>>;
+    save(
+      id: string,
+      actorId: string,
+      input: ProductEditorialEdit,
+      locale: { code: string },
+      email?: string,
+    ): Promise<{ revision: string; slug: string }>;
+  };
   let products: ProductsService;
   let productId: string;
   let actorId: string;
@@ -36,11 +46,26 @@ if (url && !/^\/sam_platform_disposable_[a-z0-9_]+$/.test(new URL(url).pathname)
     const prisma = client as unknown as PrismaService;
     const translations = new ContentTranslationService(prisma);
     const seo = new SeoService(prisma, translations);
-    editor = new ProductEditorService(
+    const localized = new ProductEditorLocalizationService(
       prisma,
       seo,
       new AuditService(prisma, { observe: () => undefined } as never),
+      translations,
     );
+    editor = {
+      get: (id, locale): Promise<Record<string, unknown>> => localized.get(id, locale.code),
+      save: (id, actorId, input, locale, email): Promise<{ revision: string; slug: string }> =>
+        localized.save(
+          id,
+          locale.code,
+          actorId,
+          {
+            ...input,
+            translationStatus: input.content.translationStatus,
+          },
+          email,
+        ),
+    };
     products = new ProductsService(prisma, translations, seo, {
       findImagesForOwner: async () => [],
     } as unknown as MediaService);
@@ -101,7 +126,7 @@ if (url && !/^\/sam_platform_disposable_[a-z0-9_]+$/.test(new URL(url).pathname)
     );
     expect(
       await client.adminAuditEvent.findFirst({
-        where: { subjectId: productId, event: "product.published" },
+        where: { subjectId: productId, event: "product.localization_published" },
       }),
     ).toMatchObject({ metadata: { locale: "hi" } });
   });
@@ -131,14 +156,17 @@ if (url && !/^\/sam_platform_disposable_[a-z0-9_]+$/.test(new URL(url).pathname)
         { revision: 3, action: "publish", content: { ...draft, name: "Changed" } },
         hi,
       ),
-    ).rejects.toMatchObject({ status: 400 });
+    ).resolves.toMatchObject({ revision: "4" });
+    expect((await client.product.findUniqueOrThrow({ where: { id: productId } })).name).toBe(
+      content.name,
+    );
     expect(
       (
         await client.productEditorialLocalization.findUniqueOrThrow({
           where: { productId_locale: { productId, locale: "hi" } },
         })
       ).revision,
-    ).toBe(3);
+    ).toBe(4);
   });
 
   it("does not advertise machine drafts, and enforces the default-locale storage boundary", async () => {
@@ -146,7 +174,7 @@ if (url && !/^\/sam_platform_disposable_[a-z0-9_]+$/.test(new URL(url).pathname)
       productId,
       actorId,
       {
-        revision: 3,
+        revision: 4,
         action: "publish",
         content: { ...content, translationStatus: "machine_draft" },
       },
@@ -167,8 +195,8 @@ if (url && !/^\/sam_platform_disposable_[a-z0-9_]+$/.test(new URL(url).pathname)
   });
   it("allows only one concurrent publication for a revision and preserves the reviewer identity", async () => {
     const edits = await Promise.allSettled([
-      editor.save(productId, actorId, { revision: 4, action: "publish", content }, hi, actorEmail),
-      editor.save(productId, actorId, { revision: 4, action: "publish", content }, hi, actorEmail),
+      editor.save(productId, actorId, { revision: 5, action: "publish", content }, hi, actorEmail),
+      editor.save(productId, actorId, { revision: 5, action: "publish", content }, hi, actorEmail),
     ]);
     expect(edits.filter((result) => result.status === "fulfilled")).toHaveLength(1);
     expect(edits.filter((result) => result.status === "rejected")).toHaveLength(1);

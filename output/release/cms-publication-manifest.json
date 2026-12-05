@@ -1,0 +1,12 @@
+{
+  "resources": 225,
+  "locales": ["fa", "en", "ar", "hi", "fr"],
+  "sourceLocale": "fa",
+  "intent": "Publish every finalized language resource; explicit operator approval is required to apply.",
+  "sha256": "c0cb76b61484caa73d8f380416a35201a9314a900d38cc30ce95eb85e85df9ff",
+  "imagesIncluded": false,
+  "formFieldsChanged": false,
+  "privacyPolicyIncluded": false,
+  "publicationApplied": false,
+  "ownerPublicationApproved": true
+}

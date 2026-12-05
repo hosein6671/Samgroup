@@ -1,4 +1,4 @@
-# ADR-029: Technical readiness for English, Persian, Arabic, Hindi and French
+# ADR-032: Technical readiness for English, Persian, Arabic, Hindi and French
 
 ## Status
 

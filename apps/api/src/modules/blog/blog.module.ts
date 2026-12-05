@@ -25,7 +25,7 @@ import { BlogPostsService } from "./blog-posts.service";
  * ownership.
  *
  * `BlogPostsService` exports publication evidence to the SEO module through the
- * ADR-030 sitemap candidate interface. SEO never reads Blog-owned tables directly.
+ * ADR-033 sitemap candidate interface. SEO never reads Blog-owned tables directly.
  *
  * Admin editing consumes SEO and owner-scoped Media service interfaces. The Blog module does not
  * query either module's tables directly, and media ownership is always fixed to BlogPost.

@@ -188,12 +188,14 @@ jobs:
         run: psql "${DATABASE_URL%%\?*}" -c 'CREATE DATABASE sam_cms'
 
       - name: Apply migrations
-        run: pnpm exec prisma migrate deploy
+        run: node prisma/deploy-compatible.mjs --apply
 
       # Locale rows are a hard prerequisite rather than a convenience — prisma/seed.ts
       # says so, and the build below reads them through the API.
       - name: Seed the locale set
-        run: pnpm exec tsx prisma/seed.ts
+        run: |
+          pnpm exec tsx prisma/seed.ts
+          node prisma/activate-release-locales.mjs --for-build
 
       # Every suite. The catalog integration suites self-skip unless
       # CATALOG_APPLY_TEST_ADMIN_URL is set; see the note in the job header above.

@@ -1,0 +1,204 @@
+{
+  "version": 1,
+  "authoring": "Direct translation by the assistant; no external translation service",
+  "targets": ["en", "ar", "hi", "fr"],
+  "rows": {
+    "Request a quote for {grade}": [
+      "Request a quote for {grade}",
+      "اطلب عرض سعر للدرجة {grade}",
+      "{grade} के लिए कोटेशन माँगें",
+      "Demander un devis pour {grade}"
+    ],
+    "Request TDS": [
+      "Request TDS",
+      "اطلب ورقة البيانات الفنية TDS",
+      "TDS माँगें",
+      "Demander la fiche technique TDS"
+    ],
+    "Grades & data": ["Grades & data", "الدرجات والبيانات", "ग्रेड और डेटा", "Grades et données"],
+    "FAQ": ["FAQ", "الأسئلة الشائعة", "आम सवाल", "Questions fréquentes"],
+    "Documents": ["Documents", "المستندات", "दस्तावेज़", "Documents"],
+    "Related": ["Related", "منتجات ذات صلة", "संबंधित उत्पाद", "Produits associés"],
+    "Grades & published data": [
+      "Grades & published data",
+      "الدرجات والبيانات المنشورة",
+      "ग्रेड और प्रकाशित डेटा",
+      "Grades et données publiées"
+    ],
+    "All grades side by side": [
+      "All grades side by side",
+      "مقارنة جميع الدرجات",
+      "सभी ग्रेड की एक साथ तुलना",
+      "Tous les grades côte à côte"
+    ],
+    "Typical values from the product data sheet, each with its test method.": [
+      "Typical values from the product data sheet, each with its test method.",
+      "القيم النموذجية من ورقة بيانات المنتج، مع طريقة الاختبار لكل قيمة.",
+      "उत्पाद डेटा शीट के सामान्य मान, हर मान के साथ उसकी परीक्षण विधि।",
+      "Valeurs typiques de la fiche produit, accompagnées de leur méthode d’essai."
+    ],
+    "Application": ["Application", "التطبيق", "उपयोग", "Application"],
+    "Feature": ["Feature", "الميزة", "विशेषता", "Caractéristique"],
+    "Documents & supply": [
+      "Documents & supply",
+      "المستندات والتوريد",
+      "दस्तावेज़ और आपूर्ति",
+      "Documents et approvisionnement"
+    ],
+    "Properties, test methods and guidance": [
+      "Properties, test methods and guidance",
+      "الخصائص وطرق الاختبار والإرشادات",
+      "गुण, परीक्षण विधियाँ और मार्गदर्शन",
+      "Propriétés, méthodes d’essai et indications"
+    ],
+    "Hazards, handling, storage and transport": [
+      "Hazards, handling, storage and transport",
+      "المخاطر والمناولة والتخزين والنقل",
+      "खतरे, हैंडलिंग, भंडारण और परिवहन",
+      "Dangers, manipulation, stockage et transport"
+    ],
+    "Issued per batch, with its test results": [
+      "Issued per batch, with its test results",
+      "يصدر لكل دفعة مع نتائج اختباراتها",
+      "हर बैच के परीक्षण परिणामों के साथ जारी",
+      "Émis pour chaque lot, avec ses résultats d’essai"
+    ],
+    "IBC": ["IBC", "IBC", "IBC", "IBC"],
+    "More in {group}": [
+      "More in {group}",
+      "المزيد ضمن {group}",
+      "{group} में और उत्पाद",
+      "Autres produits : {group}"
+    ],
+    "All of {family}": [
+      "All of {family}",
+      "جميع منتجات {family}",
+      "{family} के सभी उत्पाद",
+      "Tous les produits : {family}"
+    ],
+    "1 product": ["1 product", "منتج واحد", "1 उत्पाद", "1 produit"],
+    "All {count} products": [
+      "All {count} products",
+      "جميع المنتجات: {count}",
+      "सभी {count} उत्पाद",
+      "Voir les {count} produits"
+    ],
+    "Browse the products": [
+      "Browse the products",
+      "تصفّح المنتجات",
+      "उत्पाद देखें",
+      "Consulter les produits"
+    ],
+    "CCS": ["CCS", "CCS", "CCS", "CCS"],
+    "Compare in Product Finder": [
+      "Compare in Product Finder",
+      "قارن في أداة اختيار المنتجات",
+      "उत्पाद खोज में तुलना करें",
+      "Comparer dans l’outil de recherche de produits"
+    ],
+    "Density 15 °C": [
+      "Density 15 °C",
+      "الكثافة عند 15 °C",
+      "15 °C पर घनत्व",
+      "Masse volumique à 15 °C"
+    ],
+    "Dropping point": ["Dropping point", "نقطة الإسقاط", "ड्रॉपिंग पॉइंट", "Point de goutte"],
+    "Flash point": ["Flash point", "نقطة الوميض", "फ़्लैश पॉइंट", "Point d’éclair"],
+    "Grades": ["Grades", "الدرجات", "ग्रेड", "Grades"],
+    "Machine": ["Machine", "المعدة", "उपकरण", "Équipement"],
+    "No published values yet": [
+      "No published values yet",
+      "لا توجد قيم منشورة بعد",
+      "अभी कोई मान प्रकाशित नहीं है",
+      "Aucune valeur publiée pour le moment"
+    ],
+    "Other products": ["Other products", "منتجات أخرى", "अन्य उत्पाद", "Autres produits"],
+    "Penetration": ["Penetration", "الاختراق", "पेनेट्रेशन", "Pénétration"],
+    "Pour point": ["Pour point", "نقطة الانسكاب", "पोर पॉइंट", "Point d’écoulement"],
+    "Pour point, down to": [
+      "Pour point, down to",
+      "نقطة الانسكاب، وصولاً إلى",
+      "न्यूनतम पोर पॉइंट",
+      "Point d’écoulement, jusqu’à"
+    ],
+    "Product groups": ["Product groups", "مجموعات المنتجات", "उत्पाद समूह", "Groupes de produits"],
+    "Ranges span each product’s grades · typical values": [
+      "Ranges span each product’s grades · typical values",
+      "النطاقات تشمل درجات كل منتج · قيم نموذجية",
+      "रेंज हर उत्पाद के ग्रेड को दर्शाती है · सामान्य मान",
+      "Plages couvrant les grades de chaque produit · valeurs typiques"
+    ],
+    "Reserve alkalinity": [
+      "Reserve alkalinity",
+      "القلوية الاحتياطية",
+      "रिज़र्व अल्कलिनिटी",
+      "Réserve alcaline"
+    ],
+    "Single grade": ["Single grade", "درجة واحدة", "एक ग्रेड", "Grade unique"],
+    "TBN": ["TBN", "TBN", "TBN", "TBN"],
+    "The product list is temporarily unavailable. Please try again shortly.": [
+      "The product list is temporarily unavailable. Please try again shortly.",
+      "قائمة المنتجات غير متاحة مؤقتاً. يُرجى المحاولة بعد قليل.",
+      "उत्पाद सूची फ़िलहाल उपलब्ध नहीं है। थोड़ी देर बाद फिर कोशिश करें।",
+      "La liste des produits est temporairement indisponible. Veuillez réessayer dans un instant."
+    ],
+    "VI": ["VI", "VI", "VI", "VI"],
+    "Viscosity 100 °C": [
+      "Viscosity 100 °C",
+      "اللزوجة عند 100 °C",
+      "100 °C पर विस्कोसिटी",
+      "Viscosité à 100 °C"
+    ],
+    "Viscosity 40 °C": [
+      "Viscosity 40 °C",
+      "اللزوجة عند 40 °C",
+      "40 °C पर विस्कोसिटी",
+      "Viscosité à 40 °C"
+    ],
+    "{count} products": ["{count} products", "{count} منتج", "{count} उत्पाद", "{count} produits"],
+    "{count} publish typical values": [
+      "{count} publish typical values",
+      "{count} تتوفر لها قيم نموذجية منشورة",
+      "{count} के सामान्य मान प्रकाशित हैं",
+      "Valeurs typiques publiées pour {count} produits"
+    ],
+    "Loading products…": [
+      "Loading products…",
+      "جارٍ تحميل المنتجات…",
+      "उत्पाद लोड हो रहे हैं…",
+      "Chargement des produits…"
+    ],
+    "No products are published in this family yet.": [
+      "No products are published in this family yet.",
+      "لم تُنشر منتجات ضمن هذه العائلة بعد.",
+      "इस समूह में अभी कोई उत्पाद प्रकाशित नहीं है।",
+      "Aucun produit n’est encore publié dans cette famille."
+    ],
+    "at {temperature}": [
+      "at {temperature}",
+      "عند {temperature}",
+      "{temperature} पर",
+      "à {temperature}"
+    ],
+    "After shear, 30 cycles (ASTM D6278)": [
+      "After shear, 30 cycles (ASTM D6278)",
+      "بعد القص، 30 دورة (ASTM D6278)",
+      "शीयर के बाद, 30 चक्र (ASTM D6278)",
+      "Après cisaillement, 30 cycles (ASTM D6278)"
+    ],
+    "minutes": ["minutes", "دقائق", "मिनट", "minutes"],
+    "%wt": ["%wt", "%wt", "%wt", "%wt"],
+    "This page could not be found.": [
+      "This page could not be found.",
+      "تعذّر العثور على هذه الصفحة.",
+      "यह पेज नहीं मिला।",
+      "Cette page est introuvable."
+    ],
+    "The address may have changed, or the page has not been published yet.": [
+      "The address may have changed, or the page has not been published yet.",
+      "ربما تغيّر العنوان، أو لم تُنشر الصفحة بعد.",
+      "पता बदल गया हो सकता है या पेज अभी प्रकाशित नहीं हुआ है।",
+      "L’adresse a peut-être changé, ou la page n’a pas encore été publiée."
+    ]
+  }
+}

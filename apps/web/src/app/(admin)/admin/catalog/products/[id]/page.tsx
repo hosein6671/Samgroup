@@ -1,4 +1,3 @@
-import { getActiveLocales } from "@/lib/locales";
 import Link from "next/link";
 import { randomUUID } from "node:crypto";
 import { redirect } from "next/navigation";
@@ -9,10 +8,17 @@ import { getAdminAccessToken } from "@/features/admin/session/session";
 import { SESSION_END_PATH } from "@/features/admin/admin-routes";
 import { apiGet } from "@/lib/api-client";
 import { ContentForm } from "@/features/admin/content/content-form";
-import { PRODUCT_EDITOR_SCHEMA } from "@/features/admin/catalog/products/product-editor-schema";
+import {
+  PRODUCT_EDITOR_SCHEMA,
+  PRODUCT_LOCALIZATION_EDITOR_SCHEMA,
+} from "@/features/admin/catalog/products/product-editor-schema";
+import { getActiveLocales } from "@/lib/locales";
 import { ProductMediaManager } from "@/features/admin/catalog/products/product-media-manager";
 import type { ProductMediaItem } from "@/features/admin/catalog/products/media-actions";
 import { ProductSegmentManager } from "@/features/admin/catalog/products/product-segment-manager";
+import { ProductApplicationGroupManager } from "@/features/admin/catalog/products/product-application-group-manager";
+import { ProductClassificationManager } from "@/features/admin/catalog/products/product-classification-manager";
+import { ADMIN_ROLE } from "@/features/admin/session/auth-api";
 
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Edit product · SAM Group Admin" };
@@ -21,7 +27,7 @@ export default async function ProductEditorPage({
   searchParams,
 }: {
   params: Promise<{ id: string }>;
-  searchParams: Promise<{ locale?: string }>;
+  searchParams: Promise<{ locale?: string | string[] }>;
 }): Promise<ReactNode> {
   const access = await requireAdminAccess("content");
   if (access.state !== "authorized")
@@ -31,34 +37,26 @@ export default async function ProductEditorPage({
       </AdminShell>
     );
   const { id } = await params;
-  const locales = await getActiveLocales();
   const query = await searchParams;
-  const selected =
-    locales.find((item) => item.code === query.locale) ?? locales.find((item) => item.isDefault);
-  if (!selected) throw new Error("No default locale is available.");
-  const editLocale = selected.isDefault ? undefined : selected.code;
-  const schema = selected.isDefault
-    ? PRODUCT_EDITOR_SCHEMA
-    : [
-        ...PRODUCT_EDITOR_SCHEMA.filter((field) => field.name !== "name"),
-        {
-          name: "translationStatus",
-          label: "Translation review",
-          type: "select",
-          options: [
-            { label: "Machine draft / awaiting review", value: "machine_draft" },
-            { label: "Human reviewed", value: "human_reviewed" },
-          ],
-        },
-      ];
   const token = await getAdminAccessToken();
   if (!token) redirect(SESSION_END_PATH);
+  /*
+   * The language being edited, from `?locale=` (ADR-027 §3). The choices are the active `Locale`
+   * table, never a list in code; anything else edits the default locale.
+   */
+  const locales = await getActiveLocales().catch(() => []);
+  const defaultLocale = locales.find((item) => item.isDefault)?.code ?? "en";
+  const requested = typeof query.locale === "string" ? query.locale : undefined;
+  const locale = locales.some((item) => item.code === requested) ? requested! : defaultLocale;
+  const isDefaultLocale = locale === defaultLocale;
+  const languageName = locales.find((item) => item.code === locale)?.name ?? locale.toUpperCase();
   const result = await apiGet<{
     revision: string;
     slug: string;
     category: string;
+    translationStatus?: "machine_draft" | "human_reviewed";
     fields: Record<string, unknown>;
-  }>(`/admin/products/${encodeURIComponent(id)}`, editLocale ? { locale: editLocale } : {}, {
+  }>(`/admin/products/${encodeURIComponent(id)}`, isDefaultLocale ? {} : { locale }, {
     accessToken: token,
   });
   const images = await apiGet<ProductMediaItem[]>(
@@ -70,6 +68,20 @@ export default async function ProductEditorPage({
     assigned: string[];
     available: { id: string; name: string; slug: string }[];
   }>(`/admin/products/${encodeURIComponent(id)}/segments`, {}, { accessToken: token });
+  const applicationGroup = await apiGet<{
+    assigned: string | null;
+    available: { id: string; name: string; slug: string }[];
+  }>(`/admin/products/${encodeURIComponent(id)}/application-group`, {}, { accessToken: token });
+  // ADR-030: family and type are Admin-only; a Content Manager never asks for them.
+  const isAdmin = access.user.role === ADMIN_ROLE;
+  const classification = isAdmin
+    ? await apiGet<{
+        categoryId: string;
+        productTypeId: string | null;
+        families: { id: string; name: string; slug: string }[];
+        types: { id: string; name: string; slug: string }[];
+      }>(`/admin/products/${encodeURIComponent(id)}/classification`, {}, { accessToken: token })
+    : null;
   if (!result.ok && result.reason === "http" && result.status === 401) redirect(SESSION_END_PATH);
   return (
     <AdminShell title="Edit product" user={access.user} current="products">
@@ -78,49 +90,75 @@ export default async function ProductEditorPage({
           All products
         </Link>
       </p>
-      <nav className="ad-content-locales" aria-label="Product content language">
-        <ul>
-          {locales.map((item) => (
-            <li key={item.code}>
-              <a
-                href={`/admin/catalog/products/${encodeURIComponent(id)}?locale=${item.code}`}
-                aria-current={item.code === selected.code ? "page" : undefined}
-                lang={item.code}
-              >
-                {item.nativeName}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </nav>
       {result.ok && typeof result.data.revision === "string" && result.data.fields ? (
         <>
+          {locales.length > 1 && (
+            <nav className="ad-content-locales" aria-label="Content language">
+              <ul>
+                {locales.map((item) => (
+                  <li key={item.code}>
+                    <Link
+                      href={
+                        item.code === defaultLocale
+                          ? `/admin/catalog/products/${encodeURIComponent(id)}`
+                          : `/admin/catalog/products/${encodeURIComponent(id)}?locale=${item.code}`
+                      }
+                      aria-current={item.code === locale ? "page" : undefined}
+                      lang={item.code}
+                    >
+                      {item.nativeName}
+                      <span>{item.code.toUpperCase()}</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          )}
           <p className="ad-note">
-            {result.data.category} · {selected.name} content. Drafts stay private until published.
+            {result.data.category} · {languageName} content. Drafts stay private until published.
             Product URLs and technical approvals are unchanged by this editor.
+            {!isDefaultLocale &&
+              ` The product name stays "${String(result.data.fields.name ?? "")}" in every language. Sections this language has not published show the ${defaultLocale.toUpperCase()} text on the public page.`}
           </p>
           <p>
-            <Link className="ad-link" href={`/${selected.code}/products/${result.data.slug}`}>
+            <Link className="ad-link" href={`/${locale}/products/${result.data.slug}`}>
               View published product
             </Link>
           </p>
-          <ProductMediaManager productId={id} initial={images.ok ? images.data : []} />
-          <ProductSegmentManager
-            productId={id}
-            initial={segments.ok ? segments.data : { assigned: [], available: [] }}
-          />
-          {!selected.isDefault && (
-            <p className="ad-note">Product name: {String(result.data.fields.name ?? "")}</p>
+          {isDefaultLocale && (
+            <>
+              <ProductMediaManager productId={id} initial={images.ok ? images.data : []} />
+              <ProductSegmentManager
+                productId={id}
+                initial={segments.ok ? segments.data : { assigned: [], available: [] }}
+              />
+              {classification?.ok && (
+                <ProductClassificationManager productId={id} initial={classification.data} />
+              )}
+              <ProductApplicationGroupManager
+                productId={id}
+                initial={
+                  applicationGroup.ok ? applicationGroup.data : { assigned: null, available: [] }
+                }
+              />
+            </>
           )}
           <ContentForm
-            key={`${id}:${selected.code}`}
-            locale={editLocale}
+            key={locale}
             pageKey={id}
             resource="product"
             revision={result.data.revision}
             operationId={randomUUID()}
-            schema={schema}
-            initial={result.data.fields}
+            schema={isDefaultLocale ? PRODUCT_EDITOR_SCHEMA : PRODUCT_LOCALIZATION_EDITOR_SCHEMA}
+            initial={
+              isDefaultLocale
+                ? result.data.fields
+                : {
+                    ...result.data.fields,
+                    translationStatus: result.data.translationStatus ?? "machine_draft",
+                  }
+            }
+            {...(isDefaultLocale ? {} : { locale })}
           />
         </>
       ) : (

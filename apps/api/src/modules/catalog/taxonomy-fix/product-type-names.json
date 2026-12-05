@@ -1,0 +1,42 @@
+{
+  "fa": {
+    "engine-oils": "روغن موتور",
+    "industrial-oils": "روغن‌های صنعتی",
+    "lubricant-additives": "افزودنی‌های روان‌کار",
+    "gear-oils": "روغن دنده",
+    "marine-oils": "روغن دریایی",
+    "hydraulic-oils": "روغن هیدرولیک",
+    "antifreeze-coolants": "ضدیخ و ضدجوش",
+    "greases": "گریس"
+  },
+  "ar": {
+    "engine-oils": "زيوت المحركات",
+    "industrial-oils": "الزيوت الصناعية",
+    "lubricant-additives": "إضافات مواد التشحيم",
+    "gear-oils": "زيوت التروس",
+    "marine-oils": "الزيوت البحرية",
+    "hydraulic-oils": "الزيوت الهيدروليكية",
+    "antifreeze-coolants": "مضادات التجمد وسوائل التبريد",
+    "greases": "الشحوم"
+  },
+  "hi": {
+    "engine-oils": "इंजन ऑयल",
+    "industrial-oils": "औद्योगिक ऑयल",
+    "lubricant-additives": "लुब्रिकेंट एडिटिव",
+    "gear-oils": "गियर ऑयल",
+    "marine-oils": "समुद्री ऑयल",
+    "hydraulic-oils": "हाइड्रॉलिक ऑयल",
+    "antifreeze-coolants": "एंटीफ्रीज़ और कूलेंट",
+    "greases": "ग्रीस"
+  },
+  "fr": {
+    "engine-oils": "Huiles moteur",
+    "industrial-oils": "Huiles industrielles",
+    "lubricant-additives": "Additifs pour lubrifiants",
+    "gear-oils": "Huiles pour engrenages",
+    "marine-oils": "Huiles marines",
+    "hydraulic-oils": "Huiles hydrauliques",
+    "antifreeze-coolants": "Antigels et liquides de refroidissement",
+    "greases": "Graisses"
+  }
+}

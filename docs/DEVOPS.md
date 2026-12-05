@@ -150,13 +150,13 @@ Because `web` and `api` are served from a single origin behind `nginx`, browser 
 
 Nginx is the single entry point. Everything below is served over HTTPS; port 80 redirects to 443.
 
-| Host / path        | Upstream                                              |
-| ------------------ | ----------------------------------------------------- |
-| `<domain>/`        | `web` — public site                                   |
-| `<domain>/api/*`   | `api` — same origin as `web`, so no CORS between them |
-| `<domain>/admin/*` | `web` — the Admin Dashboard area                      |
-| `<domain>/media/*` | `minio`, public bucket only, cached                   |
-| `cms.<domain>`     | `cms` — Payload's admin UI                            |
+| Host / path        | Upstream                                                                             |
+| ------------------ | ------------------------------------------------------------------------------------ |
+| `<domain>/`        | `web` — public site                                                                  |
+| `<domain>/api/*`   | **closed: 404** (1 November 2026) — `web` reaches `api` on the internal network only |
+| `<domain>/admin/*` | `web` — the Admin Dashboard area                                                     |
+| `<domain>/media/*` | `minio`, public bucket only, cached                                                  |
+| `cms.<domain>`     | `cms` — Payload's admin UI                                                           |
 
 Payload's admin UI gets its **own subdomain** because Payload's admin route also defaults to `/admin`, which would collide with the Admin Dashboard that `apps/web` already serves there. The split also keeps the two admin surfaces in separate cookie scopes. See [ADR-005](./ADR/ADR-005-vps-docker-deployment.md).
 
@@ -169,6 +169,23 @@ Payload's admin UI gets its **own subdomain** because Payload's admin route also
 > **`/opt/sam-group-platform` on the VPS is not a git checkout, and `deploy.sh` does not make it one.** Confirmed directly on 18 September 2026: `git status` run inside that directory answers `fatal: not a git repository`. `deploy.sh` pulls the three application images by tag and recreates containers from whatever `docker-compose.yml` / `docker-compose.prod.yml` / `.env` already sit on disk there — it does not fetch, diff, or sync those files against this repository. **A compose-file change therefore ships inside the built image but has no effect in production until the same edit is also applied to the VPS's own copy of the file, by hand.** This was not hypothetical: the `MEDIA_PROXY_ENDPOINT`/`MEDIA_PROXY_BUCKET` variables added to the `web` service above were merged, released and deployed, and `/_next/image` kept failing on production until the VPS's `docker-compose.prod.yml` was patched separately (by hand, over the existing SSH session) and `web` was recreated a second time. There is no tooling that closes this gap today, and none should be assumed — a future compose-file change needs this step called out explicitly, every time, until it is fixed.
 
 ---
+
+### Release image registry on the VPS (ADR-031)
+
+Since 1 November 2026 the VPS pulls release images from a registry on itself, not from GHCR: the
+VPS stopped being able to download image layers from GitHub (every layer stalled at
+`Pulling fs layer`). See [ADR-031](./ADR/ADR-031-release-image-registry-on-vps.md).
+
+- `deploy/registry.sh setup <user>` creates the login, starts `registry:2` on `PUBLIC_HOST:5443`
+  with the site's Let's Encrypt certificate, and installs a certbot hook that restarts it after a
+  renewal. `start` and `status` do what they say.
+- `.github/workflows/mirror-images.yml` copies `api`, `web`, `cms` and `deploy` for every published
+  release to it, under the same SHA, using the `SAM_REGISTRY`, `SAM_REGISTRY_USER` and
+  `SAM_REGISTRY_PASSWORD` repository secrets. Re-run it by hand for one SHA from the Actions tab.
+- The VPS `.env` sets `SAM_IMAGE_PREFIX=<PUBLIC_HOST>:5443/sam-group-platform`, after a one-time
+  `docker login <PUBLIC_HOST>:5443`. Deploying is unchanged: `./deploy/deploy.sh <sha>`, once the
+  mirror workflow for that SHA has finished.
+- Old tags are not pruned yet (ADR-031 consequences).
 
 ## Application authentication
 

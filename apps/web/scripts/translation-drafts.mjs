@@ -4,17 +4,35 @@ import { createHash } from "node:crypto";
 import { pathToFileURL } from "node:url";
 
 const targets = ["en", "ar", "hi", "fr"];
-// ADR-020 keeps this controlled vocabulary in English pending separate approval.
-const controlledVocabulary = new Set([
-  "Engine Oils",
-  "Industrial Oils",
-  "Lubricant Additives",
-  "Gear Oils",
-  "Marine Oils",
-  "Hydraulic Oils",
-  "Antifreeze Coolants",
-  "Greases",
-]);
+// Display-name translations approved by the owner on 5 December 2026; slugs stay unchanged.
+const approvedTypeNames = JSON.parse(
+  readFileSync(
+    new URL("../../api/src/modules/catalog/taxonomy-fix/product-type-names.json", import.meta.url),
+    "utf8",
+  ),
+);
+const typeSlugs = [
+  "engine-oils",
+  "industrial-oils",
+  "lubricant-additives",
+  "gear-oils",
+  "marine-oils",
+  "hydraulic-oils",
+  "antifreeze-coolants",
+  "greases",
+];
+const controlledVocabulary = new Map(
+  [
+    "Engine Oils",
+    "Industrial Oils",
+    "Lubricant Additives",
+    "Gear Oils",
+    "Marine Oils",
+    "Hydraulic Oils",
+    "Antifreeze Coolants",
+    "Greases",
+  ].map((name, index) => [name, typeSlugs[index]]),
+);
 const read = (path) => JSON.parse(readFileSync(path, "utf8"));
 const write = (path, value) => {
   mkdirSync(dirname(path), { recursive: true });
@@ -94,8 +112,11 @@ export function generate(sourcePath, authoredPath, outputRoot) {
         entry.kind === "ui" &&
         authored.englishUiSourceRetained &&
         !(authored.englishUiOverrideSources ?? []).includes(values.indexOf(entry.source));
-      const translation =
-        retainedVocabulary || retainEnglishUi ? entry.key : translate(entry, locale);
+      const translation = retainedVocabulary
+        ? (approvedTypeNames[locale]?.[controlledVocabulary.get(entry.key)] ?? entry.key)
+        : retainEnglishUi
+          ? entry.key
+          : translate(entry, locale);
       if (translation === undefined) {
         missing.push({
           id: entry.id,
@@ -119,7 +140,7 @@ export function generate(sourcePath, authoredPath, outputRoot) {
         locale,
         translation,
         status: retainedVocabulary
-          ? "retained-controlled-vocabulary"
+          ? "owner-approved-controlled-vocabulary"
           : warnings.has(values.indexOf(entry.source))
             ? "source_review_required"
             : "authored_draft",

@@ -49,6 +49,8 @@ if ! sh ./deploy/compose.sh up -d --remove-orphans --wait --wait-timeout 180; th
   exit 1
 fi
 
+sh ./deploy/product-content.sh
+
 mkdir -p deploy/state
 printf '%s\n' "$current_tag" > deploy/state/previous-image-tag
 printf '%s\n' "$new_tag" > deploy/state/current-image-tag

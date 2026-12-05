@@ -77,8 +77,9 @@ jobs:
           # identical fix in .github/workflows/ci.yml. Stripped for this one
           # invocation only; Prisma itself still reads the full DATABASE_URL.
           psql "${DATABASE_URL%%\?*}" -c 'CREATE DATABASE sam_cms'
-          pnpm exec prisma migrate deploy
+          node prisma/deploy-compatible.mjs --apply
           pnpm exec tsx prisma/seed.ts
+          node prisma/activate-release-locales.mjs --for-build
           pnpm --filter @sam-group/api build
           node apps/api/dist/main.js > /tmp/sam-api.log 2>&1 &
           for i in $(seq 1 60); do
