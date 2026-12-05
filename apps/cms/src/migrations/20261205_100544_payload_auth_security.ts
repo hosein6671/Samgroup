@@ -1,9 +1,10 @@
 import { MigrateUpArgs, MigrateDownArgs, sql } from "@payloadcms/db-postgres";
+import { compatibleSecurityUp } from "../migration-compatibility";
 
 // Payload 3.94 adds password-reset replay protection and a nullable storage object key.
 // Existing filenames, prefixes and editorial rows stay intact. The remaining DDL
 // preserves relationships while normalizing long identifiers and adding lookup indexes.
-export async function up({ db, payload, req }: MigrateUpArgs): Promise<void> {
+async function applySecurityDdl({ db, payload, req }: MigrateUpArgs): Promise<void> {
   await db.execute(sql`
    ALTER TABLE "_product_category_content_v_version_application_notes" DROP CONSTRAINT "_product_category_content_v_version_application_notes_parent_id_fk";
 
@@ -129,6 +130,20 @@ export async function up({ db, payload, req }: MigrateUpArgs): Promise<void> {
   CREATE INDEX "_footer_v_version_lists_columns_locales_parent_id_idx" ON "_footer_v_version_lists_columns_locales" USING btree ("_parent_id");
   CREATE INDEX "_footer_v_version_lists_company_links_locales_parent_id_idx" ON "_footer_v_version_lists_company_links_locales" USING btree ("_parent_id");
   CREATE INDEX "_footer_v_locales_parent_id_idx" ON "_footer_v_locales" USING btree ("_parent_id");`);
+}
+
+// `payload migrate` loads the files in this directory directly -- the deploy log says so:
+// "Reading migration files from /cms-cli/src/migrations". It never reads the `migrations`
+// array in ./index.ts, so the `compatibleSecurityUp` entry there does not run on deploy and
+// this migration reached production as raw DDL. The columns below were already added by the
+// parallel 3.92 history in 20261101_150943_payload_3_92, so `ADD COLUMN` aborted the release
+// with `column "reset_password_requested_at" of relation "users" already exists`. Wrapping the
+// exported `up` here puts the compatibility adapter in both paths: it makes only the repeated
+// additive column and index statements restatable, verifies the existing columns really are
+// the nullable timestamptz/varchar this migration expects, and leaves the relationship DDL
+// untouched. Double wrapping through ./index.ts is harmless -- both rewrites are idempotent.
+export async function up(args: MigrateUpArgs): Promise<void> {
+  await compatibleSecurityUp(applySecurityDdl, args);
 }
 
 export async function down({ db, payload, req }: MigrateDownArgs): Promise<void> {
