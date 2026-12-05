@@ -77,11 +77,15 @@ export function ProductHero({
                   {t(product.category.name)}
                 </a>
               </li>
-              <li aria-current="page">{product.name}</li>
+              <li aria-current="page">
+                <bdi dir="auto">{product.name}</bdi>
+              </li>
             </ol>
           </nav>
 
-          <h1 className="fs-d1 pd-title">{product.name}</h1>
+          <h1 className="fs-d1 pd-title">
+            <bdi dir="auto">{product.name}</bdi>
+          </h1>
 
           {product.description !== null && product.description !== "" && (
             <p className="fs-lead pd-lead" dir="auto">

@@ -115,7 +115,7 @@ export function ProductCard({
          * which is the accessible name this link should have.
          */}
         <a className="pl-card-link" href={`/${locale}/products/${product.slug}`}>
-          {product.name}
+          <bdi dir="auto">{product.name}</bdi>
         </a>
       </h3>
 

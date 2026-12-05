@@ -1,0 +1,56 @@
+{
+  "scope": "Five-language technical SEO and authored metadata",
+  "productionPages": 80,
+  "languages": 5,
+  "reciprocalLinks": 35,
+  "sitemapUrls": 27,
+  "staticAssets": [
+    {
+      "locale": "fa",
+      "status": 200
+    },
+    {
+      "locale": "en",
+      "status": 200
+    },
+    {
+      "locale": "ar",
+      "status": 200
+    },
+    {
+      "locale": "hi",
+      "status": 200
+    },
+    {
+      "locale": "fr",
+      "status": 200
+    }
+  ],
+  "indexingGatePreserved": true,
+  "privacyPolicy": "unpublished; 404 and excluded as expected",
+  "note": "Raw streamed contact HTML contains fallback markup; the rendered DOM was verified to have one h1.",
+  "tests": {
+    "webPassed": 1983,
+    "workspaceTypeCheck": "5 successful tasks",
+    "lint": "passed",
+    "linuxProductionBuild": "passed",
+    "frozenInstall": "passed; 1325 lockfile entries passed supply-chain policy"
+  },
+  "metadata": {
+    "pages": 15,
+    "languages": ["en", "fa", "ar", "hi", "fr"],
+    "sets": 75,
+    "cmsDraftsSavedAndVerified": 70,
+    "codeOwnedQuoteMetadata": 5,
+    "reviewStatus": "authored_draft",
+    "publishedContentUnchanged": true,
+    "imagesChanged": false
+  },
+  "notPerformed": [
+    "Production deployment",
+    "Production indexing activation",
+    "Search Console verification",
+    "Commit or push"
+  ],
+  "contentReviewRequired": true
+}

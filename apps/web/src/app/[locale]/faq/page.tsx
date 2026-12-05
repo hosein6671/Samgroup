@@ -1,3 +1,5 @@
+import { publishedFaqTranslation } from "@/features/faq/published-faq";
+import { translatedGlobalAlternates } from "@/features/seo/page-translations";
 import { FAQ_PAGE_DEFAULTS, getFaqPageContent, faqPageMetadata } from "@/features/faq/page-content";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
@@ -29,10 +31,16 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
   const [{ locale }, query] = await Promise.all([params, searchParams]);
   // Independent of each other — neither consumes the other's result.
   const [entries, faqContent] = await Promise.all([
-    publishedFaq(locale),
+    publishedFaqTranslation(locale),
     getFaqPageContent(locale),
   ]);
-  return faqPageMetadata(locale, faqContent, !!entries?.length, !!query.topic);
+  const metadata = faqPageMetadata(locale, faqContent, !!entries?.length, !!query.topic);
+  if (!query.topic && entries?.length)
+    metadata.alternates = {
+      ...(await translatedGlobalAlternates("faq-page", locale, `/${locale}/faq`)),
+      canonical: metadata.alternates?.canonical,
+    };
+  return metadata;
 }
 export default async function FaqPage({ params, searchParams }: Props): Promise<ReactNode> {
   const [{ locale }, query, locales] = await Promise.all([

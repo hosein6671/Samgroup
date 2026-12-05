@@ -11,6 +11,7 @@ import { AboutUsService } from "./about-us.service";
 import { CustomizedSolutionsService } from "./customized-solutions.service";
 import { ContactUsService } from "./contact-us.service";
 import { QualityCertificationsService } from "./quality-certifications.service";
+import { RequestAQuoteService } from "./request-a-quote.service";
 
 import type { ContentGlobalResult } from "./content-global.reader";
 import type { ResponseWithMeta } from "../../common/http/with-meta";
@@ -21,6 +22,7 @@ import type {
   CustomizedSolutionsContent,
   ContactUsContent,
   QualityCertificationsContent,
+  RequestAQuoteContent,
 } from "@sam-group/types";
 
 const UNKNOWN_GLOBAL_MESSAGE = "No content global is served under that name.";
@@ -37,6 +39,7 @@ type ServedGlobal = ContentGlobalResponse<
   | CustomizedSolutionsContent
   | QualityCertificationsContent
   | FaqPageContent
+  | RequestAQuoteContent
 >;
 
 /**
@@ -73,18 +76,31 @@ export class ContentGlobalsController {
     private readonly localeResolution: LocaleResolutionService,
     faqPage: FaqPageService,
     structural: StructuralContentService,
+    requestAQuote: RequestAQuoteService,
   ) {
     this.readers = {
       ...Object.fromEntries(
-        (["home", "products-landing", "export-logistics", "header", "footer"] as const).map(
-          (scope) => [scope, { find: (locale: ResolvedLocale) => structural.read(scope, locale) }],
-        ),
+        (
+          [
+            "home",
+            "products-landing",
+            "export-logistics",
+            "contact-page",
+            "product-finder",
+            "header",
+            "footer",
+          ] as const
+        ).map((scope) => [
+          scope,
+          { find: (locale: ResolvedLocale) => structural.read(scope, locale) },
+        ]),
       ),
       "about-us": aboutUs,
       "customized-solutions": customizedSolutions,
       "quality-certifications": qualityCertifications,
       "contact-us": contactUs,
       "faq-page": faqPage,
+      "request-a-quote": requestAQuote,
     };
   }
 

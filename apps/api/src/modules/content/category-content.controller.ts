@@ -15,6 +15,12 @@ export const CATEGORY_CONTENT_KEYS = [
   "antifreeze-coolants",
 ];
 const FIELDS = [
+  "heroPrimaryLabel",
+  "heroSecondaryLabel",
+  "closingEyebrow",
+  "closingHeading",
+  "closingDescription",
+  "closingActionLabel",
   "heroTitle",
   "heroSupportingText",
   "overviewHeading",

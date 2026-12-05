@@ -39,3 +39,25 @@ describe("category narrative boundary", () => {
     ).toBeUndefined();
   });
 });
+
+describe("category action copy", () => {
+  const content = getCategoryContent("lubricant-additives")!;
+  it("edits labels and closing copy without changing action routes or technical data", () => {
+    const result = overlayCategoryEditorial(
+      content,
+      {
+        heroSecondaryLabel: "گفت‌وگو با کارشناس فنی",
+        closingHeading: "محصول موردنیازتان را پیدا نکردید؟",
+        closingDescription: "درخواست فرمولاسیون اختصاصی را ثبت کنید.",
+        closingActionLabel: "ثبت سفارش اختصاصی",
+        heroSecondaryRoute: "https://untrusted.invalid",
+      },
+      "fa",
+    );
+    expect(result.hero.secondary.label).toBe("گفت‌وگو با کارشناس فنی");
+    expect(result.hero.secondary.route).toBe(content.hero.secondary.route);
+    expect(result.properties).toBe(content.properties);
+    expect(result.closingCta).toMatchObject({ label: "ثبت سفارش اختصاصی" });
+    expect(overlayCategoryEditorial(content, { closingHeading: " " })).toEqual(content);
+  });
+});

@@ -1,4 +1,4 @@
-FROM node:24-bookworm-slim AS build
+FROM node:24.23.0-bookworm-slim AS build
 
 ENV PNPM_HOME=/pnpm
 ENV PATH=$PNPM_HOME:$PATH
@@ -9,9 +9,10 @@ RUN apt-get update \
     && apt-get install -y --no-install-recommends openssl \
     && rm -rf /var/lib/apt/lists/* \
     && corepack enable \
-    && corepack prepare pnpm@11.20.0 --activate
+    && corepack prepare pnpm@11.29.0 --activate
 
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml turbo.json prisma.config.ts ./
+COPY patches patches
 COPY apps/api/package.json apps/api/package.json
 COPY apps/web/package.json apps/web/package.json
 COPY apps/cms/package.json apps/cms/package.json
@@ -38,7 +39,7 @@ RUN --mount=type=cache,id=pnpm-api,target=/pnpm/store \
     && cp -R prisma /release/api/prisma \
     && cp prisma.config.ts /release/api/prisma.config.ts
 
-FROM node:24-bookworm-slim AS runtime
+FROM node:24.23.0-bookworm-slim AS runtime
 
 ENV NODE_ENV=production
 WORKDIR /app

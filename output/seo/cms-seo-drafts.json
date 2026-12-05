@@ -1,0 +1,1031 @@
+{
+  "version": 1,
+  "reviewStatus": "authored_draft",
+  "resources": [
+    {
+      "key": "home",
+      "locale": "en",
+      "fields": {
+        "seo": {
+          "metaTitle": "Base Oils & Lubricant Supply | SAM Group",
+          "metaDescription": "Source base oils, lubricant additives, automotive, industrial and marine lubricants, and coolants through SAM Group, with your technical and supply requirements in view.",
+          "ogTitle": "Base Oils & Lubricant Supply | SAM Group",
+          "ogDescription": "Source base oils, lubricant additives, automotive, industrial and marine lubricants, and coolants through SAM Group, with your technical and supply requirements in view.",
+          "twitterTitle": "Base Oils & Lubricant Supply | SAM Group",
+          "twitterDescription": "Source base oils, lubricant additives, automotive, industrial and marine lubricants, and coolants through SAM Group, with your technical and supply requirements in view."
+        }
+      }
+    },
+    {
+      "key": "home",
+      "locale": "fa",
+      "fields": {
+        "seo": {
+          "metaTitle": "تأمین روغن پایه و روانکار | گروه سام",
+          "metaDescription": "تأمین روغن پایه، افزودنی روانکار، روغن موتور، روانکارهای صنعتی و دریایی و ضدیخ از گروه سام، بر اساس مشخصات فنی و نیاز سفارش شما.",
+          "ogTitle": "تأمین روغن پایه و روانکار | گروه سام",
+          "ogDescription": "تأمین روغن پایه، افزودنی روانکار، روغن موتور، روانکارهای صنعتی و دریایی و ضدیخ از گروه سام، بر اساس مشخصات فنی و نیاز سفارش شما.",
+          "twitterTitle": "تأمین روغن پایه و روانکار | گروه سام",
+          "twitterDescription": "تأمین روغن پایه، افزودنی روانکار، روغن موتور، روانکارهای صنعتی و دریایی و ضدیخ از گروه سام، بر اساس مشخصات فنی و نیاز سفارش شما."
+        }
+      }
+    },
+    {
+      "key": "home",
+      "locale": "ar",
+      "fields": {
+        "seo": {
+          "metaTitle": "توريد الزيوت الأساسية ومواد التشحيم | SAM Group",
+          "metaDescription": "توريد الزيوت الأساسية وإضافات التشحيم وزيوت السيارات والصناعة والسفن وسوائل التبريد عبر SAM Group، وفق المواصفات الفنية ومتطلبات طلبك.",
+          "ogTitle": "توريد الزيوت الأساسية ومواد التشحيم | SAM Group",
+          "ogDescription": "توريد الزيوت الأساسية وإضافات التشحيم وزيوت السيارات والصناعة والسفن وسوائل التبريد عبر SAM Group، وفق المواصفات الفنية ومتطلبات طلبك.",
+          "twitterTitle": "توريد الزيوت الأساسية ومواد التشحيم | SAM Group",
+          "twitterDescription": "توريد الزيوت الأساسية وإضافات التشحيم وزيوت السيارات والصناعة والسفن وسوائل التبريد عبر SAM Group، وفق المواصفات الفنية ومتطلبات طلبك."
+        }
+      }
+    },
+    {
+      "key": "home",
+      "locale": "hi",
+      "fields": {
+        "seo": {
+          "metaTitle": "बेस ऑयल और लुब्रिकेंट की आपूर्ति | SAM Group",
+          "metaDescription": "SAM Group से बेस ऑयल, लुब्रिकेंट एडिटिव, वाहन, औद्योगिक और समुद्री लुब्रिकेंट तथा कूलेंट की आपूर्ति के लिए अपनी तकनीकी और ऑर्डर संबंधी ज़रूरतें साझा करें।",
+          "ogTitle": "बेस ऑयल और लुब्रिकेंट की आपूर्ति | SAM Group",
+          "ogDescription": "SAM Group से बेस ऑयल, लुब्रिकेंट एडिटिव, वाहन, औद्योगिक और समुद्री लुब्रिकेंट तथा कूलेंट की आपूर्ति के लिए अपनी तकनीकी और ऑर्डर संबंधी ज़रूरतें साझा करें।",
+          "twitterTitle": "बेस ऑयल और लुब्रिकेंट की आपूर्ति | SAM Group",
+          "twitterDescription": "SAM Group से बेस ऑयल, लुब्रिकेंट एडिटिव, वाहन, औद्योगिक और समुद्री लुब्रिकेंट तथा कूलेंट की आपूर्ति के लिए अपनी तकनीकी और ऑर्डर संबंधी ज़रूरतें साझा करें।"
+        }
+      }
+    },
+    {
+      "key": "home",
+      "locale": "fr",
+      "fields": {
+        "seo": {
+          "metaTitle": "Approvisionnement en huiles et lubrifiants | SAM Group",
+          "metaDescription": "Huiles de base, additifs, lubrifiants automobiles, industriels et marins, et liquides de refroidissement : présentez vos besoins techniques à SAM Group.",
+          "ogTitle": "Approvisionnement en huiles et lubrifiants | SAM Group",
+          "ogDescription": "Huiles de base, additifs, lubrifiants automobiles, industriels et marins, et liquides de refroidissement : présentez vos besoins techniques à SAM Group.",
+          "twitterTitle": "Approvisionnement en huiles et lubrifiants | SAM Group",
+          "twitterDescription": "Huiles de base, additifs, lubrifiants automobiles, industriels et marins, et liquides de refroidissement : présentez vos besoins techniques à SAM Group."
+        }
+      }
+    },
+    {
+      "key": "products-landing",
+      "locale": "en",
+      "fields": {
+        "seo": {
+          "metaTitle": "Six Petroleum Product Families | SAM Group",
+          "metaDescription": "Explore six SAM Group product families, from base oils and additives to automotive, industrial and marine lubricants, antifreeze and coolants.",
+          "ogTitle": "Six Petroleum Product Families | SAM Group",
+          "ogDescription": "Explore six SAM Group product families, from base oils and additives to automotive, industrial and marine lubricants, antifreeze and coolants.",
+          "twitterTitle": "Six Petroleum Product Families | SAM Group",
+          "twitterDescription": "Explore six SAM Group product families, from base oils and additives to automotive, industrial and marine lubricants, antifreeze and coolants."
+        }
+      }
+    },
+    {
+      "key": "products-landing",
+      "locale": "fa",
+      "fields": {
+        "seo": {
+          "metaTitle": "شش گروه محصولات نفتی و روانکار | گروه سام",
+          "metaDescription": "سبد محصولات گروه سام را در شش گروه بررسی کنید؛ از روغن پایه و افزودنی تا روانکارهای خودرویی، صنعتی و دریایی و ضدیخ و مایعات خنک‌کننده.",
+          "ogTitle": "شش گروه محصولات نفتی و روانکار | گروه سام",
+          "ogDescription": "سبد محصولات گروه سام را در شش گروه بررسی کنید؛ از روغن پایه و افزودنی تا روانکارهای خودرویی، صنعتی و دریایی و ضدیخ و مایعات خنک‌کننده.",
+          "twitterTitle": "شش گروه محصولات نفتی و روانکار | گروه سام",
+          "twitterDescription": "سبد محصولات گروه سام را در شش گروه بررسی کنید؛ از روغن پایه و افزودنی تا روانکارهای خودرویی، صنعتی و دریایی و ضدیخ و مایعات خنک‌کننده."
+        }
+      }
+    },
+    {
+      "key": "products-landing",
+      "locale": "ar",
+      "fields": {
+        "seo": {
+          "metaTitle": "ست مجموعات من المنتجات النفطية | SAM Group",
+          "metaDescription": "تعرّف على مجموعات منتجات SAM Group الست، من الزيوت الأساسية والإضافات إلى زيوت السيارات والصناعة والسفن ومضادات التجمد وسوائل التبريد.",
+          "ogTitle": "ست مجموعات من المنتجات النفطية | SAM Group",
+          "ogDescription": "تعرّف على مجموعات منتجات SAM Group الست، من الزيوت الأساسية والإضافات إلى زيوت السيارات والصناعة والسفن ومضادات التجمد وسوائل التبريد.",
+          "twitterTitle": "ست مجموعات من المنتجات النفطية | SAM Group",
+          "twitterDescription": "تعرّف على مجموعات منتجات SAM Group الست، من الزيوت الأساسية والإضافات إلى زيوت السيارات والصناعة والسفن ومضادات التجمد وسوائل التبريد."
+        }
+      }
+    },
+    {
+      "key": "products-landing",
+      "locale": "hi",
+      "fields": {
+        "seo": {
+          "metaTitle": "पेट्रोलियम उत्पादों के छह समूह | SAM Group",
+          "metaDescription": "SAM Group के छह उत्पाद समूह देखें: बेस ऑयल, एडिटिव, वाहन, औद्योगिक और समुद्री लुब्रिकेंट, एंटीफ्रीज़ और कूलेंट।",
+          "ogTitle": "पेट्रोलियम उत्पादों के छह समूह | SAM Group",
+          "ogDescription": "SAM Group के छह उत्पाद समूह देखें: बेस ऑयल, एडिटिव, वाहन, औद्योगिक और समुद्री लुब्रिकेंट, एंटीफ्रीज़ और कूलेंट।",
+          "twitterTitle": "पेट्रोलियम उत्पादों के छह समूह | SAM Group",
+          "twitterDescription": "SAM Group के छह उत्पाद समूह देखें: बेस ऑयल, एडिटिव, वाहन, औद्योगिक और समुद्री लुब्रिकेंट, एंटीफ्रीज़ और कूलेंट।"
+        }
+      }
+    },
+    {
+      "key": "products-landing",
+      "locale": "fr",
+      "fields": {
+        "seo": {
+          "metaTitle": "Six familles de produits pétroliers | SAM Group",
+          "metaDescription": "Découvrez les six familles SAM Group : huiles de base, additifs, lubrifiants automobiles, industriels et marins, antigels et liquides de refroidissement.",
+          "ogTitle": "Six familles de produits pétroliers | SAM Group",
+          "ogDescription": "Découvrez les six familles SAM Group : huiles de base, additifs, lubrifiants automobiles, industriels et marins, antigels et liquides de refroidissement.",
+          "twitterTitle": "Six familles de produits pétroliers | SAM Group",
+          "twitterDescription": "Découvrez les six familles SAM Group : huiles de base, additifs, lubrifiants automobiles, industriels et marins, antigels et liquides de refroidissement."
+        }
+      }
+    },
+    {
+      "key": "about-us",
+      "locale": "en",
+      "fields": {
+        "seo": {
+          "metaTitle": "About SAM Group | Petroleum & Lubricant Supply",
+          "metaDescription": "Learn how SAM Group brings together product selection, technical information and supply requirements for professional petroleum and lubricant buyers.",
+          "ogTitle": "About SAM Group | Petroleum & Lubricant Supply",
+          "ogDescription": "Learn how SAM Group brings together product selection, technical information and supply requirements for professional petroleum and lubricant buyers.",
+          "twitterTitle": "About SAM Group | Petroleum & Lubricant Supply",
+          "twitterDescription": "Learn how SAM Group brings together product selection, technical information and supply requirements for professional petroleum and lubricant buyers."
+        },
+        "hero": {
+          "title": "Lubricants & petroleum products: supply and trade"
+        }
+      }
+    },
+    {
+      "key": "about-us",
+      "locale": "fa",
+      "fields": {
+        "seo": {
+          "metaTitle": "درباره گروه سام | تأمین محصولات نفتی و روانکار",
+          "metaDescription": "با گروه سام و مسیر انتخاب و تأمین محصولات نفتی و روانکار آشنا شوید؛ از بررسی مشخصات فنی و مدارک محصول تا نیازهای سفارش خریداران سازمانی.",
+          "ogTitle": "درباره گروه سام | تأمین محصولات نفتی و روانکار",
+          "ogDescription": "با گروه سام و مسیر انتخاب و تأمین محصولات نفتی و روانکار آشنا شوید؛ از بررسی مشخصات فنی و مدارک محصول تا نیازهای سفارش خریداران سازمانی.",
+          "twitterTitle": "درباره گروه سام | تأمین محصولات نفتی و روانکار",
+          "twitterDescription": "با گروه سام و مسیر انتخاب و تأمین محصولات نفتی و روانکار آشنا شوید؛ از بررسی مشخصات فنی و مدارک محصول تا نیازهای سفارش خریداران سازمانی."
+        },
+        "hero": {
+          "title": "تأمین و تجارت روانکارها و فرآورده‌های نفتی"
+        }
+      }
+    },
+    {
+      "key": "about-us",
+      "locale": "ar",
+      "fields": {
+        "seo": {
+          "metaTitle": "عن SAM Group | توريد المنتجات النفطية ومواد التشحيم",
+          "metaDescription": "تعرّف على SAM Group وكيف نجمع بين اختيار المنتجات والمعلومات الفنية ومتطلبات التوريد للمشترين المتخصصين في المنتجات النفطية ومواد التشحيم.",
+          "ogTitle": "عن SAM Group | توريد المنتجات النفطية ومواد التشحيم",
+          "ogDescription": "تعرّف على SAM Group وكيف نجمع بين اختيار المنتجات والمعلومات الفنية ومتطلبات التوريد للمشترين المتخصصين في المنتجات النفطية ومواد التشحيم.",
+          "twitterTitle": "عن SAM Group | توريد المنتجات النفطية ومواد التشحيم",
+          "twitterDescription": "تعرّف على SAM Group وكيف نجمع بين اختيار المنتجات والمعلومات الفنية ومتطلبات التوريد للمشترين المتخصصين في المنتجات النفطية ومواد التشحيم."
+        },
+        "hero": {
+          "title": "توريد وتجارة مواد التشحيم والمنتجات النفطية"
+        }
+      }
+    },
+    {
+      "key": "about-us",
+      "locale": "hi",
+      "fields": {
+        "seo": {
+          "metaTitle": "SAM Group के बारे में | पेट्रोलियम और लुब्रिकेंट आपूर्ति",
+          "metaDescription": "जानें कि SAM Group पेशेवर खरीदारों के लिए पेट्रोलियम उत्पादों और लुब्रिकेंट के चयन, तकनीकी जानकारी और आपूर्ति की ज़रूरतों को कैसे जोड़ता है।",
+          "ogTitle": "SAM Group के बारे में | पेट्रोलियम और लुब्रिकेंट आपूर्ति",
+          "ogDescription": "जानें कि SAM Group पेशेवर खरीदारों के लिए पेट्रोलियम उत्पादों और लुब्रिकेंट के चयन, तकनीकी जानकारी और आपूर्ति की ज़रूरतों को कैसे जोड़ता है।",
+          "twitterTitle": "SAM Group के बारे में | पेट्रोलियम और लुब्रिकेंट आपूर्ति",
+          "twitterDescription": "जानें कि SAM Group पेशेवर खरीदारों के लिए पेट्रोलियम उत्पादों और लुब्रिकेंट के चयन, तकनीकी जानकारी और आपूर्ति की ज़रूरतों को कैसे जोड़ता है।"
+        },
+        "hero": {
+          "title": "लुब्रिकेंट और पेट्रोलियम उत्पादों की आपूर्ति तथा व्यापार"
+        }
+      }
+    },
+    {
+      "key": "about-us",
+      "locale": "fr",
+      "fields": {
+        "seo": {
+          "metaTitle": "À propos de SAM Group | Produits pétroliers",
+          "metaDescription": "Découvrez comment SAM Group associe sélection de produits, informations techniques et besoins d’approvisionnement pour les acheteurs professionnels.",
+          "ogTitle": "À propos de SAM Group | Produits pétroliers",
+          "ogDescription": "Découvrez comment SAM Group associe sélection de produits, informations techniques et besoins d’approvisionnement pour les acheteurs professionnels.",
+          "twitterTitle": "À propos de SAM Group | Produits pétroliers",
+          "twitterDescription": "Découvrez comment SAM Group associe sélection de produits, informations techniques et besoins d’approvisionnement pour les acheteurs professionnels."
+        },
+        "hero": {
+          "title": "Approvisionnement et négoce de lubrifiants et produits pétroliers"
+        }
+      }
+    },
+    {
+      "key": "customized-solutions",
+      "locale": "en",
+      "fields": {
+        "seo": {
+          "metaTitle": "Custom Lubricant Supply | SAM Group",
+          "metaDescription": "Share your application, technical specifications, quantity, packaging and destination with SAM Group to discuss a supply solution suited to your requirements.",
+          "ogTitle": "Custom Lubricant Supply | SAM Group",
+          "ogDescription": "Share your application, technical specifications, quantity, packaging and destination with SAM Group to discuss a supply solution suited to your requirements.",
+          "twitterTitle": "Custom Lubricant Supply | SAM Group",
+          "twitterDescription": "Share your application, technical specifications, quantity, packaging and destination with SAM Group to discuss a supply solution suited to your requirements."
+        },
+        "hero": {
+          "title": "Define your order's technical and operating requirements"
+        }
+      }
+    },
+    {
+      "key": "customized-solutions",
+      "locale": "fa",
+      "fields": {
+        "seo": {
+          "metaTitle": "تأمین سفارشی روغن و روانکار | گروه سام",
+          "metaDescription": "برای تأمین بر مبنای مشخصات فنی اختصاصی، کاربرد، حجم سفارش، بسته‌بندی و مقصد را با گروه سام در میان بگذارید تا مسیر تأمین متناسب با نیازتان بررسی شود.",
+          "ogTitle": "تأمین سفارشی روغن و روانکار | گروه سام",
+          "ogDescription": "برای تأمین بر مبنای مشخصات فنی اختصاصی، کاربرد، حجم سفارش، بسته‌بندی و مقصد را با گروه سام در میان بگذارید تا مسیر تأمین متناسب با نیازتان بررسی شود.",
+          "twitterTitle": "تأمین سفارشی روغن و روانکار | گروه سام",
+          "twitterDescription": "برای تأمین بر مبنای مشخصات فنی اختصاصی، کاربرد، حجم سفارش، بسته‌بندی و مقصد را با گروه سام در میان بگذارید تا مسیر تأمین متناسب با نیازتان بررسی شود."
+        },
+        "hero": {
+          "title": "ثبت الزامات فنی و شرایط عملیاتی سفارش"
+        }
+      }
+    },
+    {
+      "key": "customized-solutions",
+      "locale": "ar",
+      "fields": {
+        "seo": {
+          "metaTitle": "توريد الزيوت ومواد التشحيم حسب الطلب | SAM Group",
+          "metaDescription": "شارك SAM Group التطبيق والمواصفات الفنية والكمية والتعبئة والوجهة، لمناقشة مسار توريد يناسب متطلباتك.",
+          "ogTitle": "توريد الزيوت ومواد التشحيم حسب الطلب | SAM Group",
+          "ogDescription": "شارك SAM Group التطبيق والمواصفات الفنية والكمية والتعبئة والوجهة، لمناقشة مسار توريد يناسب متطلباتك.",
+          "twitterTitle": "توريد الزيوت ومواد التشحيم حسب الطلب | SAM Group",
+          "twitterDescription": "شارك SAM Group التطبيق والمواصفات الفنية والكمية والتعبئة والوجهة، لمناقشة مسار توريد يناسب متطلباتك."
+        },
+        "hero": {
+          "title": "حدّد المتطلبات الفنية وظروف تشغيل المنتج المطلوب"
+        }
+      }
+    },
+    {
+      "key": "customized-solutions",
+      "locale": "hi",
+      "fields": {
+        "seo": {
+          "metaTitle": "ज़रूरत के अनुसार लुब्रिकेंट आपूर्ति | SAM Group",
+          "metaDescription": "अपनी ज़रूरत के अनुरूप आपूर्ति पर चर्चा के लिए SAM Group को उपयोग, तकनीकी विनिर्देश, मात्रा, पैकेजिंग और गंतव्य की जानकारी दें।",
+          "ogTitle": "ज़रूरत के अनुसार लुब्रिकेंट आपूर्ति | SAM Group",
+          "ogDescription": "अपनी ज़रूरत के अनुरूप आपूर्ति पर चर्चा के लिए SAM Group को उपयोग, तकनीकी विनिर्देश, मात्रा, पैकेजिंग और गंतव्य की जानकारी दें।",
+          "twitterTitle": "ज़रूरत के अनुसार लुब्रिकेंट आपूर्ति | SAM Group",
+          "twitterDescription": "अपनी ज़रूरत के अनुरूप आपूर्ति पर चर्चा के लिए SAM Group को उपयोग, तकनीकी विनिर्देश, मात्रा, पैकेजिंग और गंतव्य की जानकारी दें।"
+        },
+        "hero": {
+          "title": "अपने ऑर्डर की तकनीकी और परिचालन आवश्यकताएँ बताएँ"
+        }
+      }
+    },
+    {
+      "key": "customized-solutions",
+      "locale": "fr",
+      "fields": {
+        "seo": {
+          "metaTitle": "Approvisionnement en lubrifiants sur mesure | SAM Group",
+          "metaDescription": "Précisez l’application, les spécifications techniques, la quantité, le conditionnement et la destination pour étudier un approvisionnement adapté avec SAM Group.",
+          "ogTitle": "Approvisionnement en lubrifiants sur mesure | SAM Group",
+          "ogDescription": "Précisez l’application, les spécifications techniques, la quantité, le conditionnement et la destination pour étudier un approvisionnement adapté avec SAM Group.",
+          "twitterTitle": "Approvisionnement en lubrifiants sur mesure | SAM Group",
+          "twitterDescription": "Précisez l’application, les spécifications techniques, la quantité, le conditionnement et la destination pour étudier un approvisionnement adapté avec SAM Group."
+        },
+        "hero": {
+          "title": "Précisez les exigences techniques et les conditions d’utilisation de votre commande"
+        }
+      }
+    },
+    {
+      "key": "export-logistics",
+      "locale": "en",
+      "fields": {
+        "seo": {
+          "metaTitle": "Petroleum Export & Logistics | SAM Group",
+          "metaDescription": "Discuss petroleum and lubricant export requirements with SAM Group, including order volume, packaging, transport route, destination and documentation.",
+          "ogTitle": "Petroleum Export & Logistics | SAM Group",
+          "ogDescription": "Discuss petroleum and lubricant export requirements with SAM Group, including order volume, packaging, transport route, destination and documentation.",
+          "twitterTitle": "Petroleum Export & Logistics | SAM Group",
+          "twitterDescription": "Discuss petroleum and lubricant export requirements with SAM Group, including order volume, packaging, transport route, destination and documentation."
+        }
+      }
+    },
+    {
+      "key": "export-logistics",
+      "locale": "fa",
+      "fields": {
+        "seo": {
+          "metaTitle": "صادرات و لجستیک محصولات نفتی | گروه سام",
+          "metaDescription": "نیاز صادراتی خود را با گروه سام بررسی کنید؛ حجم سفارش، بسته‌بندی، مسیر حمل، مقصد و مدارک مورد نیاز برای تأمین محصولات نفتی و روانکار.",
+          "ogTitle": "صادرات و لجستیک محصولات نفتی | گروه سام",
+          "ogDescription": "نیاز صادراتی خود را با گروه سام بررسی کنید؛ حجم سفارش، بسته‌بندی، مسیر حمل، مقصد و مدارک مورد نیاز برای تأمین محصولات نفتی و روانکار.",
+          "twitterTitle": "صادرات و لجستیک محصولات نفتی | گروه سام",
+          "twitterDescription": "نیاز صادراتی خود را با گروه سام بررسی کنید؛ حجم سفارش، بسته‌بندی، مسیر حمل، مقصد و مدارک مورد نیاز برای تأمین محصولات نفتی و روانکار."
+        }
+      }
+    },
+    {
+      "key": "export-logistics",
+      "locale": "ar",
+      "fields": {
+        "seo": {
+          "metaTitle": "تصدير المنتجات النفطية والخدمات اللوجستية | SAM Group",
+          "metaDescription": "ناقش مع SAM Group متطلبات تصدير المنتجات النفطية ومواد التشحيم، بما يشمل حجم الطلب والتعبئة ومسار النقل والوجهة والمستندات المطلوبة.",
+          "ogTitle": "تصدير المنتجات النفطية والخدمات اللوجستية | SAM Group",
+          "ogDescription": "ناقش مع SAM Group متطلبات تصدير المنتجات النفطية ومواد التشحيم، بما يشمل حجم الطلب والتعبئة ومسار النقل والوجهة والمستندات المطلوبة.",
+          "twitterTitle": "تصدير المنتجات النفطية والخدمات اللوجستية | SAM Group",
+          "twitterDescription": "ناقش مع SAM Group متطلبات تصدير المنتجات النفطية ومواد التشحيم، بما يشمل حجم الطلب والتعبئة ومسار النقل والوجهة والمستندات المطلوبة."
+        }
+      }
+    },
+    {
+      "key": "export-logistics",
+      "locale": "hi",
+      "fields": {
+        "seo": {
+          "metaTitle": "पेट्रोलियम निर्यात और लॉजिस्टिक्स | SAM Group",
+          "metaDescription": "पेट्रोलियम और लुब्रिकेंट के निर्यात के लिए ऑर्डर की मात्रा, पैकेजिंग, परिवहन मार्ग, गंतव्य और दस्तावेज़ों की ज़रूरतों पर SAM Group से चर्चा करें।",
+          "ogTitle": "पेट्रोलियम निर्यात और लॉजिस्टिक्स | SAM Group",
+          "ogDescription": "पेट्रोलियम और लुब्रिकेंट के निर्यात के लिए ऑर्डर की मात्रा, पैकेजिंग, परिवहन मार्ग, गंतव्य और दस्तावेज़ों की ज़रूरतों पर SAM Group से चर्चा करें।",
+          "twitterTitle": "पेट्रोलियम निर्यात और लॉजिस्टिक्स | SAM Group",
+          "twitterDescription": "पेट्रोलियम और लुब्रिकेंट के निर्यात के लिए ऑर्डर की मात्रा, पैकेजिंग, परिवहन मार्ग, गंतव्य और दस्तावेज़ों की ज़रूरतों पर SAM Group से चर्चा करें।"
+        }
+      }
+    },
+    {
+      "key": "export-logistics",
+      "locale": "fr",
+      "fields": {
+        "seo": {
+          "metaTitle": "Export et logistique de produits pétroliers | SAM Group",
+          "metaDescription": "Étudiez vos besoins à l’export avec SAM Group : volume, conditionnement, itinéraire, destination et documents pour les produits pétroliers et lubrifiants.",
+          "ogTitle": "Export et logistique de produits pétroliers | SAM Group",
+          "ogDescription": "Étudiez vos besoins à l’export avec SAM Group : volume, conditionnement, itinéraire, destination et documents pour les produits pétroliers et lubrifiants.",
+          "twitterTitle": "Export et logistique de produits pétroliers | SAM Group",
+          "twitterDescription": "Étudiez vos besoins à l’export avec SAM Group : volume, conditionnement, itinéraire, destination et documents pour les produits pétroliers et lubrifiants."
+        }
+      }
+    },
+    {
+      "key": "quality-certifications",
+      "locale": "en",
+      "fields": {
+        "seo": {
+          "metaTitle": "Product Quality & Documentation | SAM Group",
+          "metaDescription": "Review SAM Group’s approach to product specifications, batch documentation, TDS, SDS, COA and sampling when discussing your supply requirements.",
+          "ogTitle": "Product Quality & Documentation | SAM Group",
+          "ogDescription": "Review SAM Group’s approach to product specifications, batch documentation, TDS, SDS, COA and sampling when discussing your supply requirements.",
+          "twitterTitle": "Product Quality & Documentation | SAM Group",
+          "twitterDescription": "Review SAM Group’s approach to product specifications, batch documentation, TDS, SDS, COA and sampling when discussing your supply requirements."
+        },
+        "hero": {
+          "title": "The details behind an informed product choice."
+        }
+      }
+    },
+    {
+      "key": "quality-certifications",
+      "locale": "fa",
+      "fields": {
+        "seo": {
+          "metaTitle": "کیفیت و مدارک فنی محصول | گروه سام",
+          "metaDescription": "با رویکرد گروه سام در بررسی مشخصات فنی محصول، مدارک بچ، TDS، SDS، COA و نمونه‌گیری در مسیر بررسی و تأمین سفارش آشنا شوید.",
+          "ogTitle": "کیفیت و مدارک فنی محصول | گروه سام",
+          "ogDescription": "با رویکرد گروه سام در بررسی مشخصات فنی محصول، مدارک بچ، TDS، SDS، COA و نمونه‌گیری در مسیر بررسی و تأمین سفارش آشنا شوید.",
+          "twitterTitle": "کیفیت و مدارک فنی محصول | گروه سام",
+          "twitterDescription": "با رویکرد گروه سام در بررسی مشخصات فنی محصول، مدارک بچ، TDS، SDS، COA و نمونه‌گیری در مسیر بررسی و تأمین سفارش آشنا شوید."
+        },
+        "hero": {
+          "title": "The detail behind your product decision."
+        }
+      }
+    },
+    {
+      "key": "quality-certifications",
+      "locale": "ar",
+      "fields": {
+        "seo": {
+          "metaTitle": "جودة المنتجات والمستندات الفنية | SAM Group",
+          "metaDescription": "تعرّف على نهج SAM Group في مراجعة المواصفات الفنية ومستندات الدفعات وTDS وSDS وCOA وأخذ العينات عند مناقشة متطلبات التوريد.",
+          "ogTitle": "جودة المنتجات والمستندات الفنية | SAM Group",
+          "ogDescription": "تعرّف على نهج SAM Group في مراجعة المواصفات الفنية ومستندات الدفعات وTDS وSDS وCOA وأخذ العينات عند مناقشة متطلبات التوريد.",
+          "twitterTitle": "جودة المنتجات والمستندات الفنية | SAM Group",
+          "twitterDescription": "تعرّف على نهج SAM Group في مراجعة المواصفات الفنية ومستندات الدفعات وTDS وSDS وCOA وأخذ العينات عند مناقشة متطلبات التوريد."
+        },
+        "hero": {
+          "title": "التفاصيل التي تدعم اختيار المنتج."
+        }
+      }
+    },
+    {
+      "key": "quality-certifications",
+      "locale": "hi",
+      "fields": {
+        "seo": {
+          "metaTitle": "उत्पाद गुणवत्ता और तकनीकी दस्तावेज़ | SAM Group",
+          "metaDescription": "आपूर्ति की ज़रूरतों पर चर्चा करते समय उत्पाद विनिर्देश, बैच दस्तावेज़, TDS, SDS, COA और सैंपलिंग की समीक्षा के प्रति SAM Group का तरीका जानें।",
+          "ogTitle": "उत्पाद गुणवत्ता और तकनीकी दस्तावेज़ | SAM Group",
+          "ogDescription": "आपूर्ति की ज़रूरतों पर चर्चा करते समय उत्पाद विनिर्देश, बैच दस्तावेज़, TDS, SDS, COA और सैंपलिंग की समीक्षा के प्रति SAM Group का तरीका जानें।",
+          "twitterTitle": "उत्पाद गुणवत्ता और तकनीकी दस्तावेज़ | SAM Group",
+          "twitterDescription": "आपूर्ति की ज़रूरतों पर चर्चा करते समय उत्पाद विनिर्देश, बैच दस्तावेज़, TDS, SDS, COA और सैंपलिंग की समीक्षा के प्रति SAM Group का तरीका जानें।"
+        },
+        "hero": {
+          "title": "सही उत्पाद चुनने के लिए ज़रूरी विवरण।"
+        }
+      }
+    },
+    {
+      "key": "quality-certifications",
+      "locale": "fr",
+      "fields": {
+        "seo": {
+          "metaTitle": "Qualité et documentation des produits | SAM Group",
+          "metaDescription": "Découvrez l’approche SAM Group pour examiner spécifications, documents de lot, TDS, SDS, COA et échantillons selon les besoins d’approvisionnement.",
+          "ogTitle": "Qualité et documentation des produits | SAM Group",
+          "ogDescription": "Découvrez l’approche SAM Group pour examiner spécifications, documents de lot, TDS, SDS, COA et échantillons selon les besoins d’approvisionnement.",
+          "twitterTitle": "Qualité et documentation des produits | SAM Group",
+          "twitterDescription": "Découvrez l’approche SAM Group pour examiner spécifications, documents de lot, TDS, SDS, COA et échantillons selon les besoins d’approvisionnement."
+        },
+        "hero": {
+          "title": "Les détails pour un choix de produit éclairé."
+        }
+      }
+    },
+    {
+      "key": "contact-page",
+      "locale": "en",
+      "fields": {
+        "seo": {
+          "metaTitle": "Contact SAM Group | Product & Supply Enquiries",
+          "metaDescription": "Contact SAM Group about petroleum products and lubricants. Share your application, specifications, quantity and destination so our team can review your enquiry.",
+          "ogTitle": "Contact SAM Group | Product & Supply Enquiries",
+          "ogDescription": "Contact SAM Group about petroleum products and lubricants. Share your application, specifications, quantity and destination so our team can review your enquiry.",
+          "twitterTitle": "Contact SAM Group | Product & Supply Enquiries",
+          "twitterDescription": "Contact SAM Group about petroleum products and lubricants. Share your application, specifications, quantity and destination so our team can review your enquiry."
+        }
+      }
+    },
+    {
+      "key": "contact-page",
+      "locale": "fa",
+      "fields": {
+        "seo": {
+          "metaTitle": "تماس با گروه سام | مشاوره و استعلام تأمین",
+          "metaDescription": "برای مشاوره و استعلام محصولات نفتی و روانکار با گروه سام در ارتباط باشید. کاربرد، مشخصات فنی، مقدار و مقصد را برای بررسی درخواست خود ارسال کنید.",
+          "ogTitle": "تماس با گروه سام | مشاوره و استعلام تأمین",
+          "ogDescription": "برای مشاوره و استعلام محصولات نفتی و روانکار با گروه سام در ارتباط باشید. کاربرد، مشخصات فنی، مقدار و مقصد را برای بررسی درخواست خود ارسال کنید.",
+          "twitterTitle": "تماس با گروه سام | مشاوره و استعلام تأمین",
+          "twitterDescription": "برای مشاوره و استعلام محصولات نفتی و روانکار با گروه سام در ارتباط باشید. کاربرد، مشخصات فنی، مقدار و مقصد را برای بررسی درخواست خود ارسال کنید."
+        }
+      }
+    },
+    {
+      "key": "contact-page",
+      "locale": "ar",
+      "fields": {
+        "seo": {
+          "metaTitle": "تواصل مع SAM Group | استفسارات المنتجات والتوريد",
+          "metaDescription": "تواصل مع SAM Group بشأن المنتجات النفطية ومواد التشحيم، وأرسل التطبيق والمواصفات والكمية والوجهة لمراجعة استفسارك.",
+          "ogTitle": "تواصل مع SAM Group | استفسارات المنتجات والتوريد",
+          "ogDescription": "تواصل مع SAM Group بشأن المنتجات النفطية ومواد التشحيم، وأرسل التطبيق والمواصفات والكمية والوجهة لمراجعة استفسارك.",
+          "twitterTitle": "تواصل مع SAM Group | استفسارات المنتجات والتوريد",
+          "twitterDescription": "تواصل مع SAM Group بشأن المنتجات النفطية ومواد التشحيم، وأرسل التطبيق والمواصفات والكمية والوجهة لمراجعة استفسارك."
+        }
+      }
+    },
+    {
+      "key": "contact-page",
+      "locale": "hi",
+      "fields": {
+        "seo": {
+          "metaTitle": "SAM Group से संपर्क करें | उत्पाद और आपूर्ति संबंधी पूछताछ",
+          "metaDescription": "पेट्रोलियम उत्पादों और लुब्रिकेंट के लिए SAM Group से संपर्क करें। पूछताछ की समीक्षा के लिए उपयोग, विनिर्देश, मात्रा और गंतव्य साझा करें।",
+          "ogTitle": "SAM Group से संपर्क करें | उत्पाद और आपूर्ति संबंधी पूछताछ",
+          "ogDescription": "पेट्रोलियम उत्पादों और लुब्रिकेंट के लिए SAM Group से संपर्क करें। पूछताछ की समीक्षा के लिए उपयोग, विनिर्देश, मात्रा और गंतव्य साझा करें।",
+          "twitterTitle": "SAM Group से संपर्क करें | उत्पाद और आपूर्ति संबंधी पूछताछ",
+          "twitterDescription": "पेट्रोलियम उत्पादों और लुब्रिकेंट के लिए SAM Group से संपर्क करें। पूछताछ की समीक्षा के लिए उपयोग, विनिर्देश, मात्रा और गंतव्य साझा करें।"
+        }
+      }
+    },
+    {
+      "key": "contact-page",
+      "locale": "fr",
+      "fields": {
+        "seo": {
+          "metaTitle": "Contacter SAM Group | Produits et approvisionnement",
+          "metaDescription": "Contactez SAM Group pour vos produits pétroliers et lubrifiants. Précisez l’application, les spécifications, la quantité et la destination de votre demande.",
+          "ogTitle": "Contacter SAM Group | Produits et approvisionnement",
+          "ogDescription": "Contactez SAM Group pour vos produits pétroliers et lubrifiants. Précisez l’application, les spécifications, la quantité et la destination de votre demande.",
+          "twitterTitle": "Contacter SAM Group | Produits et approvisionnement",
+          "twitterDescription": "Contactez SAM Group pour vos produits pétroliers et lubrifiants. Précisez l’application, les spécifications, la quantité et la destination de votre demande."
+        }
+      }
+    },
+    {
+      "key": "faq-page",
+      "locale": "en",
+      "fields": {
+        "seo": {
+          "metaTitle": "Frequently Asked Questions | SAM Group",
+          "metaDescription": "Find answers to common questions about SAM Group products, technical specifications, samples, ordering, custom supply and export enquiries.",
+          "ogTitle": "Frequently Asked Questions | SAM Group",
+          "ogDescription": "Find answers to common questions about SAM Group products, technical specifications, samples, ordering, custom supply and export enquiries.",
+          "twitterTitle": "Frequently Asked Questions | SAM Group",
+          "twitterDescription": "Find answers to common questions about SAM Group products, technical specifications, samples, ordering, custom supply and export enquiries."
+        }
+      }
+    },
+    {
+      "key": "faq-page",
+      "locale": "fa",
+      "fields": {
+        "seo": {
+          "metaTitle": "پرسش‌های متداول | گروه سام",
+          "metaDescription": "پاسخ به پرتکرارترین سؤال‌های شما درباره محصولات گروه سام، مشخصات فنی، نمونه، ثبت سفارش، تأمین سفارشی و درخواست‌های صادراتی.",
+          "ogTitle": "پرسش‌های متداول | گروه سام",
+          "ogDescription": "پاسخ به پرتکرارترین سؤال‌های شما درباره محصولات گروه سام، مشخصات فنی، نمونه، ثبت سفارش، تأمین سفارشی و درخواست‌های صادراتی.",
+          "twitterTitle": "پرسش‌های متداول | گروه سام",
+          "twitterDescription": "پاسخ به پرتکرارترین سؤال‌های شما درباره محصولات گروه سام، مشخصات فنی، نمونه، ثبت سفارش، تأمین سفارشی و درخواست‌های صادراتی."
+        }
+      }
+    },
+    {
+      "key": "faq-page",
+      "locale": "ar",
+      "fields": {
+        "seo": {
+          "metaTitle": "الأسئلة الشائعة | SAM Group",
+          "metaDescription": "إجابات عن الأسئلة الشائعة حول منتجات SAM Group والمواصفات الفنية والعينات والطلبات والتوريد حسب الطلب واستفسارات التصدير.",
+          "ogTitle": "الأسئلة الشائعة | SAM Group",
+          "ogDescription": "إجابات عن الأسئلة الشائعة حول منتجات SAM Group والمواصفات الفنية والعينات والطلبات والتوريد حسب الطلب واستفسارات التصدير.",
+          "twitterTitle": "الأسئلة الشائعة | SAM Group",
+          "twitterDescription": "إجابات عن الأسئلة الشائعة حول منتجات SAM Group والمواصفات الفنية والعينات والطلبات والتوريد حسب الطلب واستفسارات التصدير."
+        }
+      }
+    },
+    {
+      "key": "faq-page",
+      "locale": "hi",
+      "fields": {
+        "seo": {
+          "metaTitle": "अक्सर पूछे जाने वाले सवाल | SAM Group",
+          "metaDescription": "SAM Group के उत्पादों, तकनीकी विनिर्देशों, सैंपल, ऑर्डर, ज़रूरत के अनुसार आपूर्ति और निर्यात संबंधी आम सवालों के जवाब पाएँ।",
+          "ogTitle": "अक्सर पूछे जाने वाले सवाल | SAM Group",
+          "ogDescription": "SAM Group के उत्पादों, तकनीकी विनिर्देशों, सैंपल, ऑर्डर, ज़रूरत के अनुसार आपूर्ति और निर्यात संबंधी आम सवालों के जवाब पाएँ।",
+          "twitterTitle": "अक्सर पूछे जाने वाले सवाल | SAM Group",
+          "twitterDescription": "SAM Group के उत्पादों, तकनीकी विनिर्देशों, सैंपल, ऑर्डर, ज़रूरत के अनुसार आपूर्ति और निर्यात संबंधी आम सवालों के जवाब पाएँ।"
+        }
+      }
+    },
+    {
+      "key": "faq-page",
+      "locale": "fr",
+      "fields": {
+        "seo": {
+          "metaTitle": "Questions fréquentes | SAM Group",
+          "metaDescription": "Retrouvez les réponses aux questions sur les produits SAM Group, les spécifications, les échantillons, les commandes, l’approvisionnement sur mesure et l’export.",
+          "ogTitle": "Questions fréquentes | SAM Group",
+          "ogDescription": "Retrouvez les réponses aux questions sur les produits SAM Group, les spécifications, les échantillons, les commandes, l’approvisionnement sur mesure et l’export.",
+          "twitterTitle": "Questions fréquentes | SAM Group",
+          "twitterDescription": "Retrouvez les réponses aux questions sur les produits SAM Group, les spécifications, les échantillons, les commandes, l’approvisionnement sur mesure et l’export."
+        }
+      }
+    },
+    {
+      "key": "category-base-oils",
+      "locale": "en",
+      "fields": {
+        "seo": {
+          "metaTitle": "Base Oils | SAM Group",
+          "metaDescription": "Review base oils by group and grade, then share your viscosity requirements, quantity, packaging and destination with SAM Group for a supply enquiry.",
+          "ogTitle": "Base Oils | SAM Group",
+          "ogDescription": "Review base oils by group and grade, then share your viscosity requirements, quantity, packaging and destination with SAM Group for a supply enquiry.",
+          "twitterTitle": "Base Oils | SAM Group",
+          "twitterDescription": "Review base oils by group and grade, then share your viscosity requirements, quantity, packaging and destination with SAM Group for a supply enquiry."
+        }
+      }
+    },
+    {
+      "key": "category-base-oils",
+      "locale": "fa",
+      "fields": {
+        "seo": {
+          "metaTitle": "روغن پایه | گروه سام",
+          "metaDescription": "روغن‌های پایه را بر اساس گروه و گرید بررسی کنید و برای استعلام تأمین، گرانروی مورد نیاز، حجم سفارش، بسته‌بندی و مقصد را با گروه سام در میان بگذارید.",
+          "ogTitle": "روغن پایه | گروه سام",
+          "ogDescription": "روغن‌های پایه را بر اساس گروه و گرید بررسی کنید و برای استعلام تأمین، گرانروی مورد نیاز، حجم سفارش، بسته‌بندی و مقصد را با گروه سام در میان بگذارید.",
+          "twitterTitle": "روغن پایه | گروه سام",
+          "twitterDescription": "روغن‌های پایه را بر اساس گروه و گرید بررسی کنید و برای استعلام تأمین، گرانروی مورد نیاز، حجم سفارش، بسته‌بندی و مقصد را با گروه سام در میان بگذارید."
+        }
+      }
+    },
+    {
+      "key": "category-base-oils",
+      "locale": "ar",
+      "fields": {
+        "seo": {
+          "metaTitle": "الزيوت الأساسية | SAM Group",
+          "metaDescription": "استعرض الزيوت الأساسية حسب المجموعة والدرجة، وشارك SAM Group متطلبات اللزوجة والكمية والتعبئة والوجهة للاستفسار عن التوريد.",
+          "ogTitle": "الزيوت الأساسية | SAM Group",
+          "ogDescription": "استعرض الزيوت الأساسية حسب المجموعة والدرجة، وشارك SAM Group متطلبات اللزوجة والكمية والتعبئة والوجهة للاستفسار عن التوريد.",
+          "twitterTitle": "الزيوت الأساسية | SAM Group",
+          "twitterDescription": "استعرض الزيوت الأساسية حسب المجموعة والدرجة، وشارك SAM Group متطلبات اللزوجة والكمية والتعبئة والوجهة للاستفسار عن التوريد."
+        }
+      }
+    },
+    {
+      "key": "category-base-oils",
+      "locale": "hi",
+      "fields": {
+        "seo": {
+          "metaTitle": "बेस ऑयल | SAM Group",
+          "metaDescription": "समूह और ग्रेड के अनुसार बेस ऑयल देखें। आपूर्ति की पूछताछ के लिए SAM Group को विस्कोसिटी, मात्रा, पैकेजिंग और गंतव्य की ज़रूरतें बताएँ।",
+          "ogTitle": "बेस ऑयल | SAM Group",
+          "ogDescription": "समूह और ग्रेड के अनुसार बेस ऑयल देखें। आपूर्ति की पूछताछ के लिए SAM Group को विस्कोसिटी, मात्रा, पैकेजिंग और गंतव्य की ज़रूरतें बताएँ।",
+          "twitterTitle": "बेस ऑयल | SAM Group",
+          "twitterDescription": "समूह और ग्रेड के अनुसार बेस ऑयल देखें। आपूर्ति की पूछताछ के लिए SAM Group को विस्कोसिटी, मात्रा, पैकेजिंग और गंतव्य की ज़रूरतें बताएँ।"
+        }
+      }
+    },
+    {
+      "key": "category-base-oils",
+      "locale": "fr",
+      "fields": {
+        "seo": {
+          "metaTitle": "Huiles de base | SAM Group",
+          "metaDescription": "Consultez les huiles de base par groupe et grade, puis précisez la viscosité, la quantité, le conditionnement et la destination pour votre demande à SAM Group.",
+          "ogTitle": "Huiles de base | SAM Group",
+          "ogDescription": "Consultez les huiles de base par groupe et grade, puis précisez la viscosité, la quantité, le conditionnement et la destination pour votre demande à SAM Group.",
+          "twitterTitle": "Huiles de base | SAM Group",
+          "twitterDescription": "Consultez les huiles de base par groupe et grade, puis précisez la viscosité, la quantité, le conditionnement et la destination pour votre demande à SAM Group."
+        }
+      }
+    },
+    {
+      "key": "category-lubricant-additives",
+      "locale": "en",
+      "fields": {
+        "seo": {
+          "metaTitle": "Lubricant Additives | SAM Group",
+          "metaDescription": "Review lubricant additive packages and components by application. Share your formulation requirements, specifications and order volume with SAM Group.",
+          "ogTitle": "Lubricant Additives | SAM Group",
+          "ogDescription": "Review lubricant additive packages and components by application. Share your formulation requirements, specifications and order volume with SAM Group.",
+          "twitterTitle": "Lubricant Additives | SAM Group",
+          "twitterDescription": "Review lubricant additive packages and components by application. Share your formulation requirements, specifications and order volume with SAM Group."
+        }
+      }
+    },
+    {
+      "key": "category-lubricant-additives",
+      "locale": "fa",
+      "fields": {
+        "seo": {
+          "metaTitle": "افزودنی‌های روانکار | گروه سام",
+          "metaDescription": "پکیج‌ها و اجزای افزودنی روانکار را بر اساس کاربرد بررسی کنید و نیاز فرمولاسیون، مشخصات فنی و حجم سفارش خود را با گروه سام در میان بگذارید.",
+          "ogTitle": "افزودنی‌های روانکار | گروه سام",
+          "ogDescription": "پکیج‌ها و اجزای افزودنی روانکار را بر اساس کاربرد بررسی کنید و نیاز فرمولاسیون، مشخصات فنی و حجم سفارش خود را با گروه سام در میان بگذارید.",
+          "twitterTitle": "افزودنی‌های روانکار | گروه سام",
+          "twitterDescription": "پکیج‌ها و اجزای افزودنی روانکار را بر اساس کاربرد بررسی کنید و نیاز فرمولاسیون، مشخصات فنی و حجم سفارش خود را با گروه سام در میان بگذارید."
+        }
+      }
+    },
+    {
+      "key": "category-lubricant-additives",
+      "locale": "ar",
+      "fields": {
+        "seo": {
+          "metaTitle": "إضافات مواد التشحيم | SAM Group",
+          "metaDescription": "استعرض حزم ومكونات إضافات التشحيم حسب التطبيق، وشارك SAM Group متطلبات التركيبة والمواصفات الفنية وحجم الطلب.",
+          "ogTitle": "إضافات مواد التشحيم | SAM Group",
+          "ogDescription": "استعرض حزم ومكونات إضافات التشحيم حسب التطبيق، وشارك SAM Group متطلبات التركيبة والمواصفات الفنية وحجم الطلب.",
+          "twitterTitle": "إضافات مواد التشحيم | SAM Group",
+          "twitterDescription": "استعرض حزم ومكونات إضافات التشحيم حسب التطبيق، وشارك SAM Group متطلبات التركيبة والمواصفات الفنية وحجم الطلب."
+        }
+      }
+    },
+    {
+      "key": "category-lubricant-additives",
+      "locale": "hi",
+      "fields": {
+        "seo": {
+          "metaTitle": "लुब्रिकेंट एडिटिव | SAM Group",
+          "metaDescription": "उपयोग के अनुसार लुब्रिकेंट एडिटिव पैकेज और घटक देखें। SAM Group के साथ फ़ॉर्म्युलेशन की ज़रूरतें, विनिर्देश और ऑर्डर की मात्रा साझा करें।",
+          "ogTitle": "लुब्रिकेंट एडिटिव | SAM Group",
+          "ogDescription": "उपयोग के अनुसार लुब्रिकेंट एडिटिव पैकेज और घटक देखें। SAM Group के साथ फ़ॉर्म्युलेशन की ज़रूरतें, विनिर्देश और ऑर्डर की मात्रा साझा करें।",
+          "twitterTitle": "लुब्रिकेंट एडिटिव | SAM Group",
+          "twitterDescription": "उपयोग के अनुसार लुब्रिकेंट एडिटिव पैकेज और घटक देखें। SAM Group के साथ फ़ॉर्म्युलेशन की ज़रूरतें, विनिर्देश और ऑर्डर की मात्रा साझा करें।"
+        }
+      }
+    },
+    {
+      "key": "category-lubricant-additives",
+      "locale": "fr",
+      "fields": {
+        "seo": {
+          "metaTitle": "Additifs pour lubrifiants | SAM Group",
+          "metaDescription": "Consultez les mélanges et composants d’additifs par application, puis partagez avec SAM Group vos besoins de formulation, spécifications et volumes.",
+          "ogTitle": "Additifs pour lubrifiants | SAM Group",
+          "ogDescription": "Consultez les mélanges et composants d’additifs par application, puis partagez avec SAM Group vos besoins de formulation, spécifications et volumes.",
+          "twitterTitle": "Additifs pour lubrifiants | SAM Group",
+          "twitterDescription": "Consultez les mélanges et composants d’additifs par application, puis partagez avec SAM Group vos besoins de formulation, spécifications et volumes."
+        }
+      }
+    },
+    {
+      "key": "category-engine-oils-automotive-lubricants",
+      "locale": "en",
+      "fields": {
+        "seo": {
+          "metaTitle": "Engine Oils & Automotive Lubricants | SAM Group",
+          "metaDescription": "Explore engine oils and automotive lubricants, then specify the application, grade, technical requirements, quantity and destination for your SAM Group enquiry.",
+          "ogTitle": "Engine Oils & Automotive Lubricants | SAM Group",
+          "ogDescription": "Explore engine oils and automotive lubricants, then specify the application, grade, technical requirements, quantity and destination for your SAM Group enquiry.",
+          "twitterTitle": "Engine Oils & Automotive Lubricants | SAM Group",
+          "twitterDescription": "Explore engine oils and automotive lubricants, then specify the application, grade, technical requirements, quantity and destination for your SAM Group enquiry."
+        }
+      }
+    },
+    {
+      "key": "category-engine-oils-automotive-lubricants",
+      "locale": "fa",
+      "fields": {
+        "seo": {
+          "metaTitle": "روغن موتور و روانکارهای خودرویی | گروه سام",
+          "metaDescription": "روغن موتور و روانکارهای خودرویی را بررسی کنید و برای استعلام از گروه سام، کاربرد، گرید، مشخصات فنی، مقدار و مقصد سفارش را مشخص کنید.",
+          "ogTitle": "روغن موتور و روانکارهای خودرویی | گروه سام",
+          "ogDescription": "روغن موتور و روانکارهای خودرویی را بررسی کنید و برای استعلام از گروه سام، کاربرد، گرید، مشخصات فنی، مقدار و مقصد سفارش را مشخص کنید.",
+          "twitterTitle": "روغن موتور و روانکارهای خودرویی | گروه سام",
+          "twitterDescription": "روغن موتور و روانکارهای خودرویی را بررسی کنید و برای استعلام از گروه سام، کاربرد، گرید، مشخصات فنی، مقدار و مقصد سفارش را مشخص کنید."
+        }
+      }
+    },
+    {
+      "key": "category-engine-oils-automotive-lubricants",
+      "locale": "ar",
+      "fields": {
+        "seo": {
+          "metaTitle": "زيوت المحركات ومواد تشحيم السيارات | SAM Group",
+          "metaDescription": "استعرض زيوت المحركات ومواد تشحيم السيارات، وحدد التطبيق والدرجة والمواصفات الفنية والكمية والوجهة لاستفسارك لدى SAM Group.",
+          "ogTitle": "زيوت المحركات ومواد تشحيم السيارات | SAM Group",
+          "ogDescription": "استعرض زيوت المحركات ومواد تشحيم السيارات، وحدد التطبيق والدرجة والمواصفات الفنية والكمية والوجهة لاستفسارك لدى SAM Group.",
+          "twitterTitle": "زيوت المحركات ومواد تشحيم السيارات | SAM Group",
+          "twitterDescription": "استعرض زيوت المحركات ومواد تشحيم السيارات، وحدد التطبيق والدرجة والمواصفات الفنية والكمية والوجهة لاستفسارك لدى SAM Group."
+        }
+      }
+    },
+    {
+      "key": "category-engine-oils-automotive-lubricants",
+      "locale": "hi",
+      "fields": {
+        "seo": {
+          "metaTitle": "इंजन ऑयल और वाहन लुब्रिकेंट | SAM Group",
+          "metaDescription": "इंजन ऑयल और वाहन लुब्रिकेंट देखें। SAM Group को पूछताछ भेजते समय उपयोग, ग्रेड, तकनीकी ज़रूरतें, मात्रा और गंतव्य बताएँ।",
+          "ogTitle": "इंजन ऑयल और वाहन लुब्रिकेंट | SAM Group",
+          "ogDescription": "इंजन ऑयल और वाहन लुब्रिकेंट देखें। SAM Group को पूछताछ भेजते समय उपयोग, ग्रेड, तकनीकी ज़रूरतें, मात्रा और गंतव्य बताएँ।",
+          "twitterTitle": "इंजन ऑयल और वाहन लुब्रिकेंट | SAM Group",
+          "twitterDescription": "इंजन ऑयल और वाहन लुब्रिकेंट देखें। SAM Group को पूछताछ भेजते समय उपयोग, ग्रेड, तकनीकी ज़रूरतें, मात्रा और गंतव्य बताएँ।"
+        }
+      }
+    },
+    {
+      "key": "category-engine-oils-automotive-lubricants",
+      "locale": "fr",
+      "fields": {
+        "seo": {
+          "metaTitle": "Huiles moteur et lubrifiants automobiles | SAM Group",
+          "metaDescription": "Découvrez les huiles moteur et lubrifiants automobiles. Précisez l’usage, le grade, les spécifications, la quantité et la destination pour votre demande.",
+          "ogTitle": "Huiles moteur et lubrifiants automobiles | SAM Group",
+          "ogDescription": "Découvrez les huiles moteur et lubrifiants automobiles. Précisez l’usage, le grade, les spécifications, la quantité et la destination pour votre demande.",
+          "twitterTitle": "Huiles moteur et lubrifiants automobiles | SAM Group",
+          "twitterDescription": "Découvrez les huiles moteur et lubrifiants automobiles. Précisez l’usage, le grade, les spécifications, la quantité et la destination pour votre demande."
+        }
+      }
+    },
+    {
+      "key": "category-industrial-oils-lubricants",
+      "locale": "en",
+      "fields": {
+        "seo": {
+          "metaTitle": "Industrial Oils & Lubricants | SAM Group",
+          "metaDescription": "Review industrial oils and lubricants by equipment and application. Discuss your operating conditions, specifications and supply requirements with SAM Group.",
+          "ogTitle": "Industrial Oils & Lubricants | SAM Group",
+          "ogDescription": "Review industrial oils and lubricants by equipment and application. Discuss your operating conditions, specifications and supply requirements with SAM Group.",
+          "twitterTitle": "Industrial Oils & Lubricants | SAM Group",
+          "twitterDescription": "Review industrial oils and lubricants by equipment and application. Discuss your operating conditions, specifications and supply requirements with SAM Group."
+        }
+      }
+    },
+    {
+      "key": "category-industrial-oils-lubricants",
+      "locale": "fa",
+      "fields": {
+        "seo": {
+          "metaTitle": "روغن‌ها و روانکارهای صنعتی | گروه سام",
+          "metaDescription": "روغن‌ها و روانکارهای صنعتی را بر اساس تجهیزات و کاربرد بررسی کنید و شرایط کارکرد، مشخصات فنی و نیاز تأمین خود را با گروه سام در میان بگذارید.",
+          "ogTitle": "روغن‌ها و روانکارهای صنعتی | گروه سام",
+          "ogDescription": "روغن‌ها و روانکارهای صنعتی را بر اساس تجهیزات و کاربرد بررسی کنید و شرایط کارکرد، مشخصات فنی و نیاز تأمین خود را با گروه سام در میان بگذارید.",
+          "twitterTitle": "روغن‌ها و روانکارهای صنعتی | گروه سام",
+          "twitterDescription": "روغن‌ها و روانکارهای صنعتی را بر اساس تجهیزات و کاربرد بررسی کنید و شرایط کارکرد، مشخصات فنی و نیاز تأمین خود را با گروه سام در میان بگذارید."
+        }
+      }
+    },
+    {
+      "key": "category-industrial-oils-lubricants",
+      "locale": "ar",
+      "fields": {
+        "seo": {
+          "metaTitle": "الزيوت ومواد التشحيم الصناعية | SAM Group",
+          "metaDescription": "استعرض الزيوت ومواد التشحيم الصناعية حسب المعدات والتطبيق، وناقش ظروف التشغيل والمواصفات الفنية ومتطلبات التوريد مع SAM Group.",
+          "ogTitle": "الزيوت ومواد التشحيم الصناعية | SAM Group",
+          "ogDescription": "استعرض الزيوت ومواد التشحيم الصناعية حسب المعدات والتطبيق، وناقش ظروف التشغيل والمواصفات الفنية ومتطلبات التوريد مع SAM Group.",
+          "twitterTitle": "الزيوت ومواد التشحيم الصناعية | SAM Group",
+          "twitterDescription": "استعرض الزيوت ومواد التشحيم الصناعية حسب المعدات والتطبيق، وناقش ظروف التشغيل والمواصفات الفنية ومتطلبات التوريد مع SAM Group."
+        }
+      }
+    },
+    {
+      "key": "category-industrial-oils-lubricants",
+      "locale": "hi",
+      "fields": {
+        "seo": {
+          "metaTitle": "औद्योगिक ऑयल और लुब्रिकेंट | SAM Group",
+          "metaDescription": "उपकरण और उपयोग के अनुसार औद्योगिक ऑयल और लुब्रिकेंट देखें। संचालन की स्थितियों, विनिर्देशों और आपूर्ति की ज़रूरतों पर SAM Group से चर्चा करें।",
+          "ogTitle": "औद्योगिक ऑयल और लुब्रिकेंट | SAM Group",
+          "ogDescription": "उपकरण और उपयोग के अनुसार औद्योगिक ऑयल और लुब्रिकेंट देखें। संचालन की स्थितियों, विनिर्देशों और आपूर्ति की ज़रूरतों पर SAM Group से चर्चा करें।",
+          "twitterTitle": "औद्योगिक ऑयल और लुब्रिकेंट | SAM Group",
+          "twitterDescription": "उपकरण और उपयोग के अनुसार औद्योगिक ऑयल और लुब्रिकेंट देखें। संचालन की स्थितियों, विनिर्देशों और आपूर्ति की ज़रूरतों पर SAM Group से चर्चा करें।"
+        }
+      }
+    },
+    {
+      "key": "category-industrial-oils-lubricants",
+      "locale": "fr",
+      "fields": {
+        "seo": {
+          "metaTitle": "Huiles et lubrifiants industriels | SAM Group",
+          "metaDescription": "Consultez les huiles et lubrifiants selon l’équipement et l’application, puis échangez avec SAM Group sur les conditions de service et les spécifications.",
+          "ogTitle": "Huiles et lubrifiants industriels | SAM Group",
+          "ogDescription": "Consultez les huiles et lubrifiants selon l’équipement et l’application, puis échangez avec SAM Group sur les conditions de service et les spécifications.",
+          "twitterTitle": "Huiles et lubrifiants industriels | SAM Group",
+          "twitterDescription": "Consultez les huiles et lubrifiants selon l’équipement et l’application, puis échangez avec SAM Group sur les conditions de service et les spécifications."
+        }
+      }
+    },
+    {
+      "key": "category-marine-oils-lubricants",
+      "locale": "en",
+      "fields": {
+        "seo": {
+          "metaTitle": "Marine Oils & Lubricants | SAM Group",
+          "metaDescription": "Review marine oils and lubricants by vessel application. Share your equipment, technical specifications, quantity and delivery destination with SAM Group.",
+          "ogTitle": "Marine Oils & Lubricants | SAM Group",
+          "ogDescription": "Review marine oils and lubricants by vessel application. Share your equipment, technical specifications, quantity and delivery destination with SAM Group.",
+          "twitterTitle": "Marine Oils & Lubricants | SAM Group",
+          "twitterDescription": "Review marine oils and lubricants by vessel application. Share your equipment, technical specifications, quantity and delivery destination with SAM Group."
+        }
+      }
+    },
+    {
+      "key": "category-marine-oils-lubricants",
+      "locale": "fa",
+      "fields": {
+        "seo": {
+          "metaTitle": "روغن‌ها و روانکارهای دریایی | گروه سام",
+          "metaDescription": "روغن‌ها و روانکارهای دریایی را بر اساس کاربرد در شناور بررسی کنید و اطلاعات تجهیزات، مشخصات فنی، مقدار و مقصد تحویل را برای گروه سام بفرستید.",
+          "ogTitle": "روغن‌ها و روانکارهای دریایی | گروه سام",
+          "ogDescription": "روغن‌ها و روانکارهای دریایی را بر اساس کاربرد در شناور بررسی کنید و اطلاعات تجهیزات، مشخصات فنی، مقدار و مقصد تحویل را برای گروه سام بفرستید.",
+          "twitterTitle": "روغن‌ها و روانکارهای دریایی | گروه سام",
+          "twitterDescription": "روغن‌ها و روانکارهای دریایی را بر اساس کاربرد در شناور بررسی کنید و اطلاعات تجهیزات، مشخصات فنی، مقدار و مقصد تحویل را برای گروه سام بفرستید."
+        }
+      }
+    },
+    {
+      "key": "category-marine-oils-lubricants",
+      "locale": "ar",
+      "fields": {
+        "seo": {
+          "metaTitle": "الزيوت ومواد التشحيم البحرية | SAM Group",
+          "metaDescription": "استعرض الزيوت ومواد التشحيم البحرية حسب استخداماتها على السفن، وشارك SAM Group بيانات المعدات والمواصفات الفنية والكمية ووجهة التسليم.",
+          "ogTitle": "الزيوت ومواد التشحيم البحرية | SAM Group",
+          "ogDescription": "استعرض الزيوت ومواد التشحيم البحرية حسب استخداماتها على السفن، وشارك SAM Group بيانات المعدات والمواصفات الفنية والكمية ووجهة التسليم.",
+          "twitterTitle": "الزيوت ومواد التشحيم البحرية | SAM Group",
+          "twitterDescription": "استعرض الزيوت ومواد التشحيم البحرية حسب استخداماتها على السفن، وشارك SAM Group بيانات المعدات والمواصفات الفنية والكمية ووجهة التسليم."
+        }
+      }
+    },
+    {
+      "key": "category-marine-oils-lubricants",
+      "locale": "hi",
+      "fields": {
+        "seo": {
+          "metaTitle": "समुद्री ऑयल और लुब्रिकेंट | SAM Group",
+          "metaDescription": "पोत पर उपयोग के अनुसार समुद्री ऑयल और लुब्रिकेंट देखें। SAM Group को उपकरण, तकनीकी विनिर्देश, मात्रा और डिलीवरी गंतव्य की जानकारी दें।",
+          "ogTitle": "समुद्री ऑयल और लुब्रिकेंट | SAM Group",
+          "ogDescription": "पोत पर उपयोग के अनुसार समुद्री ऑयल और लुब्रिकेंट देखें। SAM Group को उपकरण, तकनीकी विनिर्देश, मात्रा और डिलीवरी गंतव्य की जानकारी दें।",
+          "twitterTitle": "समुद्री ऑयल और लुब्रिकेंट | SAM Group",
+          "twitterDescription": "पोत पर उपयोग के अनुसार समुद्री ऑयल और लुब्रिकेंट देखें। SAM Group को उपकरण, तकनीकी विनिर्देश, मात्रा और डिलीवरी गंतव्य की जानकारी दें।"
+        }
+      }
+    },
+    {
+      "key": "category-marine-oils-lubricants",
+      "locale": "fr",
+      "fields": {
+        "seo": {
+          "metaTitle": "Huiles et lubrifiants marins | SAM Group",
+          "metaDescription": "Consultez les huiles et lubrifiants selon leur application à bord. Indiquez à SAM Group l’équipement, les spécifications, la quantité et le lieu de livraison.",
+          "ogTitle": "Huiles et lubrifiants marins | SAM Group",
+          "ogDescription": "Consultez les huiles et lubrifiants selon leur application à bord. Indiquez à SAM Group l’équipement, les spécifications, la quantité et le lieu de livraison.",
+          "twitterTitle": "Huiles et lubrifiants marins | SAM Group",
+          "twitterDescription": "Consultez les huiles et lubrifiants selon leur application à bord. Indiquez à SAM Group l’équipement, les spécifications, la quantité et le lieu de livraison."
+        }
+      }
+    },
+    {
+      "key": "category-antifreeze-coolants",
+      "locale": "en",
+      "fields": {
+        "seo": {
+          "metaTitle": "Antifreeze & Coolants | SAM Group",
+          "metaDescription": "Review antifreeze and coolants for your application. Share your technical requirements, concentrate or ready-to-use preference, quantity and destination.",
+          "ogTitle": "Antifreeze & Coolants | SAM Group",
+          "ogDescription": "Review antifreeze and coolants for your application. Share your technical requirements, concentrate or ready-to-use preference, quantity and destination.",
+          "twitterTitle": "Antifreeze & Coolants | SAM Group",
+          "twitterDescription": "Review antifreeze and coolants for your application. Share your technical requirements, concentrate or ready-to-use preference, quantity and destination."
+        }
+      }
+    },
+    {
+      "key": "category-antifreeze-coolants",
+      "locale": "fa",
+      "fields": {
+        "seo": {
+          "metaTitle": "ضدیخ و مایعات خنک‌کننده | گروه سام",
+          "metaDescription": "ضدیخ و مایعات خنک‌کننده را متناسب با کاربرد بررسی کنید و مشخصات فنی، نوع کنسانتره یا آماده مصرف، مقدار و مقصد را برای استعلام اعلام کنید.",
+          "ogTitle": "ضدیخ و مایعات خنک‌کننده | گروه سام",
+          "ogDescription": "ضدیخ و مایعات خنک‌کننده را متناسب با کاربرد بررسی کنید و مشخصات فنی، نوع کنسانتره یا آماده مصرف، مقدار و مقصد را برای استعلام اعلام کنید.",
+          "twitterTitle": "ضدیخ و مایعات خنک‌کننده | گروه سام",
+          "twitterDescription": "ضدیخ و مایعات خنک‌کننده را متناسب با کاربرد بررسی کنید و مشخصات فنی، نوع کنسانتره یا آماده مصرف، مقدار و مقصد را برای استعلام اعلام کنید."
+        }
+      }
+    },
+    {
+      "key": "category-antifreeze-coolants",
+      "locale": "ar",
+      "fields": {
+        "seo": {
+          "metaTitle": "مضادات التجمد وسوائل التبريد | SAM Group",
+          "metaDescription": "استعرض مضادات التجمد وسوائل التبريد حسب التطبيق، وحدد المتطلبات الفنية والصيغة المركزة أو الجاهزة للاستخدام والكمية والوجهة.",
+          "ogTitle": "مضادات التجمد وسوائل التبريد | SAM Group",
+          "ogDescription": "استعرض مضادات التجمد وسوائل التبريد حسب التطبيق، وحدد المتطلبات الفنية والصيغة المركزة أو الجاهزة للاستخدام والكمية والوجهة.",
+          "twitterTitle": "مضادات التجمد وسوائل التبريد | SAM Group",
+          "twitterDescription": "استعرض مضادات التجمد وسوائل التبريد حسب التطبيق، وحدد المتطلبات الفنية والصيغة المركزة أو الجاهزة للاستخدام والكمية والوجهة."
+        }
+      }
+    },
+    {
+      "key": "category-antifreeze-coolants",
+      "locale": "hi",
+      "fields": {
+        "seo": {
+          "metaTitle": "एंटीफ्रीज़ और कूलेंट | SAM Group",
+          "metaDescription": "अपने उपयोग के लिए एंटीफ्रीज़ और कूलेंट देखें। तकनीकी ज़रूरतें, कॉन्सन्ट्रेट या रेडी-टू-यूज़ विकल्प, मात्रा और गंतव्य साझा करें।",
+          "ogTitle": "एंटीफ्रीज़ और कूलेंट | SAM Group",
+          "ogDescription": "अपने उपयोग के लिए एंटीफ्रीज़ और कूलेंट देखें। तकनीकी ज़रूरतें, कॉन्सन्ट्रेट या रेडी-टू-यूज़ विकल्प, मात्रा और गंतव्य साझा करें।",
+          "twitterTitle": "एंटीफ्रीज़ और कूलेंट | SAM Group",
+          "twitterDescription": "अपने उपयोग के लिए एंटीफ्रीज़ और कूलेंट देखें। तकनीकी ज़रूरतें, कॉन्सन्ट्रेट या रेडी-टू-यूज़ विकल्प, मात्रा और गंतव्य साझा करें।"
+        }
+      }
+    },
+    {
+      "key": "category-antifreeze-coolants",
+      "locale": "fr",
+      "fields": {
+        "seo": {
+          "metaTitle": "Antigels et liquides de refroidissement | SAM Group",
+          "metaDescription": "Étudiez les antigels et liquides de refroidissement selon l’usage. Précisez les besoins techniques, la forme concentrée ou prête à l’emploi, le volume et la destination.",
+          "ogTitle": "Antigels et liquides de refroidissement | SAM Group",
+          "ogDescription": "Étudiez les antigels et liquides de refroidissement selon l’usage. Précisez les besoins techniques, la forme concentrée ou prête à l’emploi, le volume et la destination.",
+          "twitterTitle": "Antigels et liquides de refroidissement | SAM Group",
+          "twitterDescription": "Étudiez les antigels et liquides de refroidissement selon l’usage. Précisez les besoins techniques, la forme concentrée ou prête à l’emploi, le volume et la destination."
+        }
+      }
+    }
+  ]
+}

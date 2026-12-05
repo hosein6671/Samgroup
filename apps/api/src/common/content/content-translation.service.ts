@@ -50,6 +50,7 @@ export class ContentTranslationService {
     rows: T[],
     fields: readonly (keyof T & string)[],
     locale: ResolvedLocale,
+    fallbackFields: readonly (keyof T & string)[] = fields,
   ): Promise<LocalizedRows<T>> {
     // The default locale's values are the rows themselves, so there is nothing to look up and
     // nothing that can fall back.
@@ -86,7 +87,7 @@ export class ContentTranslationService {
         const value = values?.get(field);
 
         if (value === undefined) {
-          if (row[field] !== null && row[field] !== undefined) {
+          if (fallbackFields.includes(field) && row[field] !== null && row[field] !== undefined) {
             localeFallback = true;
           }
 
@@ -143,6 +144,34 @@ export class ContentTranslationService {
    * own column, not a `content_translations` row. The caller supplies it, because only the
    * module that owns the entity can read that column.
    */
+  /** Reviewed, nonblank description locales: evidence for same-slug Product alternates. */
+  async findReviewedDescriptionLocales(
+    entityType: ContentEntityType,
+    entityId: string,
+  ): Promise<string[]> {
+    return (await this.findReviewedDescriptions(entityType, [entityId])).map((row) => row.locale);
+  }
+
+  async findReviewedDescriptions(
+    entityType: ContentEntityType,
+    entityIds: string[],
+  ): Promise<{ entityId: string; locale: string }[]> {
+    if (!entityIds.length) return [];
+    const rows = await this.prisma.contentTranslation.findMany({
+      where: {
+        entityType,
+        entityId: { in: entityIds },
+        field: "description",
+        translationStatus: "HUMAN_REVIEWED",
+        localeRef: { isActive: true },
+      },
+      select: { entityId: true, locale: true, value: true },
+    });
+    return rows
+      .filter((row) => row.value.trim())
+      .map(({ entityId, locale }) => ({ entityId, locale }));
+  }
+
   async findTranslatedSlugs(
     entityType: ContentEntityType,
     entityId: string,

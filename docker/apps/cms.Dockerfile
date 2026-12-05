@@ -1,12 +1,13 @@
-FROM node:24-bookworm-slim AS build
+FROM node:24.23.0-bookworm-slim AS build
 
 ENV PNPM_HOME=/pnpm
 ENV PATH=$PNPM_HOME:$PATH
 WORKDIR /workspace
 
-RUN corepack enable && corepack prepare pnpm@11.20.0 --activate
+RUN corepack enable && corepack prepare pnpm@11.29.0 --activate
 
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml turbo.json ./
+COPY patches patches
 COPY apps/api/package.json apps/api/package.json
 COPY apps/web/package.json apps/web/package.json
 COPY apps/cms/package.json apps/cms/package.json
@@ -34,7 +35,7 @@ RUN --mount=type=cache,id=pnpm-api,target=/pnpm/store \
     && pnpm --prefer-offline --network-concurrency 8 --fetch-timeout 180000 --filter @sam-group/cms deploy --legacy /release/cms-cli \
     && node docker/apps/prepare-shared-runtime.cjs cms /release/cms-cli
 
-FROM node:24-bookworm-slim AS runtime
+FROM node:24.23.0-bookworm-slim AS runtime
 
 ENV NODE_ENV=production
 ENV HOSTNAME=0.0.0.0

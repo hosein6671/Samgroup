@@ -37,6 +37,34 @@ export const categoryTextFields: Field[] = [
     typeof value === "string" && value.trim().length > 0 ? true : "Enter non-empty text.",
 }));
 
+export const categoryActionFields: Field[] = [
+  ["heroPrimaryLabel", "Primary action label", 300],
+  ["heroSecondaryLabel", "Secondary action label", 300],
+  ["closingEyebrow", "Closing section eyebrow", 300],
+  ["closingHeading", "Closing section heading", 300],
+  ["closingDescription", "Closing section description", 5000],
+  ["closingActionLabel", "Closing action label", 300],
+].map(([name, label, maxLength]) => ({
+  name: String(name),
+  label: String(label),
+  type: "textarea",
+  localized: true,
+  maxLength: Number(maxLength),
+  admin: { description: "Empty keeps the existing copy. The action destination is fixed." },
+}));
+
+export function validCategoryActions(fields: Record<string, unknown>): boolean {
+  return categoryActionFields.every((field) => {
+    if (!("name" in field)) return false;
+    const value = fields[field.name];
+    return (
+      value === undefined ||
+      value === null ||
+      (typeof value === "string" && "maxLength" in field && value.length <= Number(field.maxLength))
+    );
+  });
+}
+
 export const ProductCategoryContent: CollectionConfig = {
   slug: "product-category-content",
   access: {
@@ -62,6 +90,7 @@ export const ProductCategoryContent: CollectionConfig = {
       index: true,
     },
     ...categoryTextFields,
+    ...categoryActionFields,
     ...categorySeoFields,
     ...categoryApplicationsFields,
   ],

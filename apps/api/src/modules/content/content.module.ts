@@ -14,6 +14,7 @@ import { CustomizedSolutionsService } from "./customized-solutions.service";
 import { ContactUsService } from "./contact-us.service";
 import { PayloadClient } from "./payload.client";
 import { QualityCertificationsService } from "./quality-certifications.service";
+import { RequestAQuoteService } from "./request-a-quote.service";
 
 /**
  * The Content module — ARCHITECTURE.md §Modules, "proxies/aggregates Payload CMS data".
@@ -47,6 +48,7 @@ import { QualityCertificationsService } from "./quality-certifications.service";
     ContactUsService,
     PayloadClient,
     QualityCertificationsService,
+    RequestAQuoteService,
   ],
 })
 export class ContentModule {}

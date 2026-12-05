@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "status": "authored_draft",
+  "sourceLocale": "fa",
+  "authoring": "Direct translation by the assistant in SAM Group's voice; no translation service",
+  "uniqueSources": 1620,
+  "translatedSources": 1620,
+  "remainingSources": 0,
+  "catalogs": {
+    "en": {
+      "ui": 520,
+      "builtInCopy": 879,
+      "cmsResources": 44
+    },
+    "ar": {
+      "ui": 520,
+      "builtInCopy": 879,
+      "cmsResources": 44
+    },
+    "hi": {
+      "ui": 520,
+      "builtInCopy": 879,
+      "cmsResources": 44
+    },
+    "fr": {
+      "ui": 520,
+      "builtInCopy": 879,
+      "cmsResources": 44
+    }
+  },
+  "imagesIncluded": false,
+  "productIdentityChanged": false,
+  "requiresHumanReview": true,
+  "readyToPublish": false,
+  "seo": {
+    "metadataSnapshot": "output/seo/cms-seo-drafts.json",
+    "review": "output/seo/metadata-review.html",
+    "draftSets": 70,
+    "codeOwnedQuoteSets": 5,
+    "published": false
+  }
+}

@@ -44,10 +44,10 @@ describe("getAboutUsContent", () => {
     expect(apiGet).toHaveBeenCalledWith("/content/globals/about-us", { locale: "fa" });
   });
 
-  it("reports a locale fallback from the response meta", async () => {
+  it("reports a locale fallback when the requested language has no catalog", async () => {
     apiGet.mockResolvedValue({ ok: true, data: AVAILABLE, meta: { localeFallback: true } });
 
-    await expect(getAboutUsContent("ar")).resolves.toMatchObject({
+    await expect(getAboutUsContent("de")).resolves.toMatchObject({
       ok: true,
       localeFallback: true,
     });
@@ -202,10 +202,10 @@ describe("getCustomizedSolutionsContent", () => {
     });
   });
 
-  it("reports a locale fallback from the response meta", async () => {
+  it("reports a locale fallback when the requested language has no catalog", async () => {
     apiGet.mockResolvedValue({ ok: true, data: AVAILABLE, meta: { localeFallback: true } });
 
-    await expect(getCustomizedSolutionsContent("ar")).resolves.toMatchObject({
+    await expect(getCustomizedSolutionsContent("de")).resolves.toMatchObject({
       ok: true,
       localeFallback: true,
     });
@@ -265,10 +265,10 @@ describe("getQualityCertificationsContent", () => {
     });
   });
 
-  it("reports a locale fallback from the response meta", async () => {
+  it("reports a locale fallback when the requested language has no catalog", async () => {
     apiGet.mockResolvedValue({ ok: true, data: AVAILABLE, meta: { localeFallback: true } });
 
-    await expect(getQualityCertificationsContent("ar")).resolves.toMatchObject({
+    await expect(getQualityCertificationsContent("de")).resolves.toMatchObject({
       ok: true,
       localeFallback: true,
     });

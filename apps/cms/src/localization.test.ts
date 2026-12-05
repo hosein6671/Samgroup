@@ -22,10 +22,10 @@ import {
 } from "./localization";
 
 describe("frozen locale configuration", () => {
-  test("is exactly en, fa, ar with en as the default and fallback on", () => {
-    assert.deepEqual([...CMS_LOCALE_CODES], ["en", "fa", "ar"]);
+  test("is exactly en, fa, ar, hi, fr with en as the default and fallback on", () => {
+    assert.deepEqual([...CMS_LOCALE_CODES], ["en", "fa", "ar", "hi", "fr"]);
     assert.equal(CMS_DEFAULT_LOCALE, "en");
-    assert.deepEqual([...CMS_LOCALIZATION.locales], ["en", "fa", "ar"]);
+    assert.deepEqual([...CMS_LOCALIZATION.locales], ["en", "fa", "ar", "hi", "fr"]);
     assert.equal(CMS_LOCALIZATION.defaultLocale, "en");
     // Not a switch: INTERNATIONALIZATION_STRATEGY.md §3 and API_CONTRACT_FINAL.md §3 both depend on
     // an untranslated field serving the default locale rather than rendering empty.
@@ -50,7 +50,7 @@ describe("frozen locale configuration", () => {
     try {
       const reloaded = await import(`./localization.ts?drift=${Date.now()}`);
 
-      assert.deepEqual([...reloaded.CMS_LOCALE_CODES], ["en", "fa", "ar"]);
+      assert.deepEqual([...reloaded.CMS_LOCALE_CODES], ["en", "fa", "ar", "hi", "fr"]);
       assert.equal(reloaded.CMS_DEFAULT_LOCALE, "en");
       assert.doesNotThrow(() => {
         reloaded.assertFrozenLocalization();

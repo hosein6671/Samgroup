@@ -7,18 +7,22 @@ export function ProductEditorialPoints({
   id,
   title,
   locale = "en",
+  contentLocale,
+  contentDirection,
 }: {
   items: ProductEditorialSections["applications"];
   id: "applications" | "features";
   title: string;
   locale?: string;
+  contentLocale?: string;
+  contentDirection?: "ltr" | "rtl";
 }): ReactNode {
   if (!items.length) return null;
   return (
     <section className="fs-sec pd-editorial" id={id} data-surface="light">
       <div className="fs-wrap">
         <h2 className="fs-d2">{title}</h2>
-        <ol className="pd-criteria">
+        <ol className="pd-criteria" lang={contentLocale ?? locale} dir={contentDirection}>
           {items.map((item, index) => (
             <li key={index}>
               <span aria-hidden="true">{ordinal(locale, index + 1)}</span>
@@ -37,16 +41,20 @@ export function ProductEditorialPoints({
 export function ProductEditorialFaq({
   items,
   locale = "en",
+  contentLocale,
+  contentDirection,
 }: {
   items: ProductEditorialSections["faq"];
   locale?: string;
+  contentLocale?: string;
+  contentDirection?: "ltr" | "rtl";
 }): ReactNode {
   if (!items.length) return null;
   return (
     <section className="fs-sec pd-editorial" id="faq" data-surface="light">
       <div className="fs-wrap">
         <h2 className="fs-d2">{translator(locale)("Frequently asked questions")}</h2>
-        <div className="pd-editorial-faq">
+        <div className="pd-editorial-faq" lang={contentLocale ?? locale} dir={contentDirection}>
           {items.map((item, index) => (
             <details key={index}>
               <summary>{item.question}</summary>

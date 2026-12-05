@@ -1,3 +1,7 @@
+import enUi from "./messages/en.json";
+import arUi from "./messages/ar.json";
+import hiUi from "./messages/hi.json";
+import frUi from "./messages/fr.json";
 import faUi from "./messages/fa.json";
 
 /**
@@ -13,14 +17,18 @@ import faUi from "./messages/fa.json";
  * unavailable states, accessible names. This module is imported by client components, so it must
  * stay small; the layouts' built-in copy lives in `content-catalogs.ts`, which is server-only.
  *
- * English has no catalog: it is the source text. A locale in the `Locale` table with no entry
+ * English accepts explicit overrides; absent entries retain the source text. A locale in the `Locale` table with no entry
  * here renders the English source unchanged, so adding a language still needs no code change to
  * render; translating its chrome adds one catalog file and one line below.
  */
 export type Catalog = Readonly<Record<string, string>>;
 
 export const UI_CATALOGS: Readonly<Record<string, Catalog>> = {
+  en: enUi,
   fa: faUi,
+  ar: arUi,
+  hi: hiUi,
+  fr: frUi,
 };
 
 const EMPTY: Catalog = {};

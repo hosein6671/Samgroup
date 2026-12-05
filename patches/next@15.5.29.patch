@@ -1,0 +1,82 @@
+diff --git a/dist/esm/server/dev/next-dev-server.js b/dist/esm/server/dev/next-dev-server.js
+index ac6fee65d48e3a7fc861b928cf3c405ea7c15d85..a47ddfb0be991c71cf6d4734f31b33befe49114e 100644
+--- a/dist/esm/server/dev/next-dev-server.js
++++ b/dist/esm/server/dev/next-dev-server.js
+@@ -586,7 +586,7 @@ export default class DevServer extends Server {
+             (!isAppPath || prerenderedRoutes && prerenderedRoutes.length > 0)) {
+                 // we write the static paths to partial manifest for
+                 // fallback handling inside of entry handler's
+-                const rawExistingManifest = await fs.promises.readFile(pathJoin(this.distDir, PRERENDER_MANIFEST), 'utf8');
++                const rawExistingManifest = fs.readFileSync(pathJoin(this.distDir, PRERENDER_MANIFEST), 'utf8');
+                 const existingManifest = JSON.parse(rawExistingManifest);
+                 for (const staticPath of value.staticPaths || []){
+                     existingManifest.routes[staticPath] = {};
+@@ -608,9 +608,9 @@ export default class DevServer extends Server {
+                     renderingMode: undefined,
+                     allowHeader: []
+                 };
+-                const updatedManifest = JSON.stringify(existingManifest);
++                const updatedManifest = JSON.stringify(existingManifest, null, 2);
+                 if (updatedManifest !== rawExistingManifest) {
+-                    await fs.promises.writeFile(pathJoin(this.distDir, PRERENDER_MANIFEST), updatedManifest);
++                    fs.writeFileSync(pathJoin(this.distDir, PRERENDER_MANIFEST), updatedManifest);
+                 }
+             }
+             this.staticPathsCache.set(pathname, value);
+diff --git a/dist/esm/server/lib/router-utils/setup-dev-bundler.js b/dist/esm/server/lib/router-utils/setup-dev-bundler.js
+index 120053fc49474f31a39c8f63ee65ad8a53095128..0b219bd1f775c2e69976a74f2e469075ed814bb2 100644
+--- a/dist/esm/server/lib/router-utils/setup-dev-bundler.js
++++ b/dist/esm/server/lib/router-utils/setup-dev-bundler.js
+@@ -129,9 +129,9 @@ async function startWatcher(opts) {
+         i18n: nextConfig.i18n || undefined,
+         skipMiddlewareUrlNormalize: nextConfig.skipMiddlewareUrlNormalize
+     };
+-    await fs.promises.writeFile(routesManifestPath, JSON.stringify(routesManifest));
++    fs.writeFileSync(routesManifestPath, JSON.stringify(routesManifest));
+     const prerenderManifestPath = path.join(distDir, PRERENDER_MANIFEST);
+-    await fs.promises.writeFile(prerenderManifestPath, JSON.stringify(opts.fsChecker.prerenderManifest, null, 2));
++    fs.writeFileSync(prerenderManifestPath, JSON.stringify(opts.fsChecker.prerenderManifest, null, 2));
+     if (opts.nextConfig.experimental.nextScriptWorkers) {
+         await verifyPartytownSetup(opts.dir, path.join(distDir, CLIENT_STATIC_FILES_PATH));
+     }
+diff --git a/dist/server/dev/next-dev-server.js b/dist/server/dev/next-dev-server.js
+index 839c836563c52dd2515c03bc0325bcf95e3d540d..a34a7b690b3936934fee9eb0ba26dda83f698e0e 100644
+--- a/dist/server/dev/next-dev-server.js
++++ b/dist/server/dev/next-dev-server.js
+@@ -642,7 +642,7 @@ class DevServer extends _nextserver.default {
+             (!isAppPath || prerenderedRoutes && prerenderedRoutes.length > 0)) {
+                 // we write the static paths to partial manifest for
+                 // fallback handling inside of entry handler's
+-                const rawExistingManifest = await _fs.default.promises.readFile((0, _path.join)(this.distDir, _constants1.PRERENDER_MANIFEST), 'utf8');
++                const rawExistingManifest = _fs.default.readFileSync((0, _path.join)(this.distDir, _constants1.PRERENDER_MANIFEST), 'utf8');
+                 const existingManifest = JSON.parse(rawExistingManifest);
+                 for (const staticPath of value.staticPaths || []){
+                     existingManifest.routes[staticPath] = {};
+@@ -664,9 +664,9 @@ class DevServer extends _nextserver.default {
+                     renderingMode: undefined,
+                     allowHeader: []
+                 };
+-                const updatedManifest = JSON.stringify(existingManifest);
++                const updatedManifest = JSON.stringify(existingManifest, null, 2);
+                 if (updatedManifest !== rawExistingManifest) {
+-                    await _fs.default.promises.writeFile((0, _path.join)(this.distDir, _constants1.PRERENDER_MANIFEST), updatedManifest);
++                    _fs.default.writeFileSync((0, _path.join)(this.distDir, _constants1.PRERENDER_MANIFEST), updatedManifest);
+                 }
+             }
+             this.staticPathsCache.set(pathname, value);
+diff --git a/dist/server/lib/router-utils/setup-dev-bundler.js b/dist/server/lib/router-utils/setup-dev-bundler.js
+index 6c205ba1472b904c50e28f451b30fccb9a92bcfc..e28760fe12b6ce67ea88d094a23d4b09c87dde94 100644
+--- a/dist/server/lib/router-utils/setup-dev-bundler.js
++++ b/dist/server/lib/router-utils/setup-dev-bundler.js
+@@ -197,9 +197,9 @@ async function startWatcher(opts) {
+         i18n: nextConfig.i18n || undefined,
+         skipMiddlewareUrlNormalize: nextConfig.skipMiddlewareUrlNormalize
+     };
+-    await _fs.default.promises.writeFile(routesManifestPath, JSON.stringify(routesManifest));
++    _fs.default.writeFileSync(routesManifestPath, JSON.stringify(routesManifest));
+     const prerenderManifestPath = _path.default.join(distDir, _constants.PRERENDER_MANIFEST);
+-    await _fs.default.promises.writeFile(prerenderManifestPath, JSON.stringify(opts.fsChecker.prerenderManifest, null, 2));
++    _fs.default.writeFileSync(prerenderManifestPath, JSON.stringify(opts.fsChecker.prerenderManifest, null, 2));
+     if (opts.nextConfig.experimental.nextScriptWorkers) {
+         await (0, _verifypartytownsetup.verifyPartytownSetup)(opts.dir, _path.default.join(distDir, _constants.CLIENT_STATIC_FILES_PATH));
+     }

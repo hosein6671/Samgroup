@@ -143,3 +143,23 @@ describe("the Persian built-in copy", () => {
     expect([...left]).toEqual([]);
   });
 });
+
+describe("the four additional language catalogs", () => {
+  it.each(["en", "ar", "hi", "fr"])(
+    "keeps complete keys and template parameters in %s",
+    (locale) => {
+      const names = (text: string): string[] =>
+        [...text.matchAll(/\{(\w+)\}/g)].map((match) => match[1] ?? "").sort();
+      for (const [source, target] of [
+        [uiCatalog("fa"), uiCatalog(locale)],
+        [contentCatalog("fa"), contentCatalog(locale)],
+      ] as const) {
+        expect(Object.keys(target).sort()).toEqual(Object.keys(source).sort());
+        for (const [key, value] of Object.entries(target)) {
+          expect(value.trim(), key).not.toBe("");
+          expect(names(value), key).toEqual(names(key));
+        }
+      }
+    },
+  );
+});

@@ -89,7 +89,12 @@ export async function saveContent(previous: EditState, form: FormData): Promise<
   const result = await apiPatch<{ revision: string; slug?: string }>(
     `/admin/${product ? "products" : blog ? "blog/posts" : "content"}/${encodeURIComponent(key)}`,
     product || blog
-      ? { content: fields, action, revision: Number(previous.revision) }
+      ? {
+          content: fields,
+          action,
+          revision: Number(previous.revision),
+          ...(locale !== undefined ? { locale } : {}),
+        }
       : {
           fields,
           action,
@@ -137,12 +142,13 @@ export async function saveContent(previous: EditState, form: FormData): Promise<
     }
     if (key.startsWith("category-")) revalidatePath("/sitemap.xml");
     if (product && result.data.slug) {
-      revalidatePath(`/en/products/${result.data.slug}`);
-      revalidatePath("/en/products", "layout");
+      revalidatePath(`/${locale ?? "en"}/products/${result.data.slug}`);
+      revalidatePath(`/${locale ?? "en"}/products`, "layout");
+      revalidatePath("/sitemap.xml");
       revalidatePath("/admin/catalog/products");
     } else if (blog && result.data.slug) {
-      revalidatePath(`/en/insights/${result.data.slug}`);
-      revalidatePath("/en/insights");
+      revalidatePath(`/${locale ?? "en"}/insights/${result.data.slug}`);
+      revalidatePath(`/${locale ?? "en"}/insights`);
       revalidatePath("/admin/blog/posts");
       revalidatePath("/sitemap.xml");
     } else if (!product && !blog && !key.startsWith("faq-"))

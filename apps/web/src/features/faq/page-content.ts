@@ -1,10 +1,11 @@
+import { hasCompleteCatalogs } from "@/features/seo/page-translations";
 import { cache } from "react";
 import type { SeoFields } from "@sam-group/types";
 import type { Metadata } from "next";
 import { apiGet } from "@/lib/api-client";
 import { absoluteUrl } from "@/features/seo/site";
 import { isIndexingEnabled } from "@/features/seo/indexing";
-import { contentText } from "@/i18n/localize-content";
+import { localizeContent, contentText } from "@/i18n/localize-content";
 
 export const FAQ_PAGE_DEFAULTS = {
   eyebrow: "SAM Group · Questions & answers",
@@ -47,7 +48,7 @@ export function faqPageMetadata(
   hasAnswers: boolean,
   filtered: boolean,
 ): Metadata {
-  const seo = content?.seo;
+  const seo = content?.seo ? localizeContent(locale, content.seo) : undefined;
   const title = seo?.metaTitle || contentText(locale, FAQ_PAGE_DEFAULTS.seo.metaTitle);
   const description =
     seo?.metaDescription || contentText(locale, FAQ_PAGE_DEFAULTS.seo.metaDescription);
@@ -59,7 +60,12 @@ export function faqPageMetadata(
     keywords: seo?.keywords,
     alternates: { canonical },
     robots: {
-      index: enabled && locale === "en" && !filtered && hasAnswers && (seo?.robotsIndex ?? true),
+      index:
+        enabled &&
+        (locale === "en" || (hasCompleteCatalogs(locale) && !!content?.fields.title)) &&
+        !filtered &&
+        hasAnswers &&
+        (seo?.robotsIndex ?? true),
       follow: enabled && (seo?.robotsFollow ?? true),
     },
     openGraph: {
@@ -76,7 +82,12 @@ export function faqPageMetadata(
   };
 }
 export function faqInSitemap(locale: string, content: FaqPageData | null): boolean {
-  if (content === null || locale !== "en" || content.seo?.robotsIndex === false) return false;
+  if (
+    content === null ||
+    (locale !== "en" && (!hasCompleteCatalogs(locale) || !content.fields.title)) ||
+    content.seo?.robotsIndex === false
+  )
+    return false;
   const canonical = content.seo?.canonicalUrl;
   return !canonical || canonical === absoluteUrl(`/${locale}/faq`);
 }

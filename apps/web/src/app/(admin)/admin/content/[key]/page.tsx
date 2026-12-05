@@ -16,6 +16,7 @@ import type { EditorialMedia, EditorField } from "@/features/admin/content/conte
 import type { ReactNode } from "react";
 import { getActiveLocales } from "@/lib/locales";
 import { localeHref, ROUTES } from "@/features/site/site-routes";
+import { contentLanguageHref } from "@/features/admin/content/content-language";
 
 /**
  * Where an editor sees this content on the public site, in the default language (the one this
@@ -30,6 +31,8 @@ const VIEW_PATHS: Record<string, string> = {
   "customized-solutions": ROUTES.customizedSolutions,
   "quality-certifications": ROUTES.qualityCertifications,
   "contact-us": ROUTES.contactUs,
+  "contact-page": ROUTES.contactUs,
+  "product-finder": ROUTES.productFinder,
   "export-logistics": ROUTES.exportLogistics,
   "products-landing": ROUTES.products,
   "faq-page": ROUTES.faq,
@@ -156,7 +159,7 @@ export default async function Page({
             : (data?.fields ?? {});
   return (
     <AdminShell title="Edit website content" user={access.user} current="content">
-      <Link href="/admin/content">All content pages</Link>
+      <Link href={contentLanguageHref("/admin/content", locale)}>All content pages</Link>
       <h2>
         {key === "faq-page"
           ? "FAQ page & SEO"
@@ -164,13 +167,15 @@ export default async function Page({
             ? "Edit shared answer"
             : key.replaceAll("-", " ")}
       </h2>
-      {key.startsWith("faq-") && <Link href="/admin/faqs">All shared questions</Link>}
+      {key.startsWith("faq-") && (
+        <Link href={contentLanguageHref("/admin/faqs", locale)}>All shared questions</Link>
+      )}
       {locales.length > 1 && (
         <nav className="ad-content-locales" aria-label="Content language">
           <ul>
             {locales.map((item) => (
               <li key={item.code}>
-                <Link
+                <a
                   href={
                     item.code === defaultLocale
                       ? `/admin/content/${encodeURIComponent(key)}`
@@ -181,7 +186,7 @@ export default async function Page({
                 >
                   {item.nativeName}
                   <span>{item.code.toUpperCase()}</span>
-                </Link>
+                </a>
               </li>
             ))}
           </ul>
@@ -193,7 +198,9 @@ export default async function Page({
         {!isDefaultLocale &&
           " Fields not yet translated start from the page's built-in copy in this language, or empty where the page has none; publishing makes this language's version public."}
       </p>
-      {category && <Link href="/admin/faqs">Manage shared FAQ answers</Link>}
+      {category && (
+        <Link href={contentLanguageHref("/admin/faqs", locale)}>Manage shared FAQ answers</Link>
+      )}
       {category && (
         <p className="ad-note">
           Edit the page narrative and applications here. Choose the shared FAQ switch to show
@@ -206,6 +213,7 @@ export default async function Page({
       data.fields &&
       typeof data.fields === "object" ? (
         <ContentForm
+          key={`${key}:${locale}`}
           pageKey={key}
           revision={data.revision}
           operationId={randomUUID()}

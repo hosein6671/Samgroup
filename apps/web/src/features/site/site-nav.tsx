@@ -105,9 +105,10 @@ export type SiteNavProps = {
    * that would then have to be changed in seventeen places.
    */
   readonly locales: readonly LocaleResponse[];
+  readonly localeTargets?: Readonly<Record<string, string>>;
 };
 
-export function SiteNav({ locale, locales }: SiteNavProps): ReactNode {
+export function SiteNav({ locale, locales, localeTargets }: SiteNavProps): ReactNode {
   const t = useT();
   const editorial = useHeaderContent();
   const copy = structuralSection("header", "brand", editorial);
@@ -371,8 +372,8 @@ export function SiteNav({ locale, locales }: SiteNavProps): ReactNode {
               onClick={() => setLang((v) => !v)}
             >
               <svg
-                width="14"
-                height="14"
+                width="18"
+                height="18"
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
@@ -398,6 +399,7 @@ export function SiteNav({ locale, locales }: SiteNavProps): ReactNode {
                 locale={locale}
                 locales={locales}
                 pathname={pathname}
+                localeTargets={localeTargets}
                 onChoose={() => setLang(false)}
               />
             </Suspense>
@@ -539,6 +541,7 @@ function LanguageMenu({
   locale,
   locales,
   pathname,
+  localeTargets,
   onChoose,
 }: {
   readonly id: string;
@@ -546,6 +549,7 @@ function LanguageMenu({
   readonly locale: string;
   readonly locales: readonly LocaleResponse[];
   readonly pathname: string;
+  readonly localeTargets?: Readonly<Record<string, string>>;
   readonly onChoose: () => void;
 }): ReactNode {
   const search = useSearchParams().toString();
@@ -585,7 +589,11 @@ function LanguageMenu({
       {choices.map((choice) => (
         <a
           key={choice.code}
-          href={choice.href}
+          href={
+            localeTargets?.[choice.code]
+              ? `${localeTargets[choice.code]}${localeTargets[choice.code]?.split("/").length === 4 ? `${search ? `?${search}` : ""}${hash}` : ""}`
+              : choice.href
+          }
           hrefLang={choice.code}
           lang={choice.code}
           aria-current={choice.current ? "true" : undefined}
@@ -606,9 +614,7 @@ function LanguageMenu({
           }}
         >
           {choice.nativeName}
-          <span>
-            {choice.code.toUpperCase()} · {choice.direction.toUpperCase()}
-          </span>
+          <span>{choice.code.toUpperCase()}</span>
         </a>
       ))}
     </div>

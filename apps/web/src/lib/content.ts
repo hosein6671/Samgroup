@@ -31,6 +31,7 @@ import type {
   ContentPageResponse,
   CustomizedSolutionsContent,
   QualityCertificationsContent,
+  RequestAQuoteContent,
 } from "@sam-group/types";
 
 export type ContentPageResult =
@@ -223,6 +224,21 @@ function isContactUsContent(value: unknown): value is ContactUsContent {
   return keys.every((key) => record[key] === null || typeof record[key] === "string");
 }
 
+function isRequestAQuoteContent(value: unknown): value is RequestAQuoteContent {
+  if (typeof value !== "object" || value === null) return false;
+
+  const record = value as Record<string, unknown>;
+
+  return (
+    typeof record.eyebrow === "string" &&
+    record.eyebrow !== "" &&
+    typeof record.heading === "string" &&
+    record.heading !== "" &&
+    typeof record.lead === "string" &&
+    record.lead !== ""
+  );
+}
+
 /**
  * One company Global, read through NestJS and narrowed to the page's own shape.
  *
@@ -317,4 +333,18 @@ export function getQualityCertificationsContent(
   locale: string,
 ): Promise<ContentGlobalResult<QualityCertificationsContent>> {
   return getContentGlobal("quality-certifications", locale, isQualityCertificationsContent);
+}
+
+/**
+ * The "Request a Quote" route's heading-section copy, from
+ * `GET /api/v1/content/globals/request-a-quote`.
+ *
+ * **The form itself is not in here and never will be** — same rule as
+ * `getCustomizedSolutionsContent` above: fields, validation and consent text are code-owned, and
+ * the page renders the form whatever this call returns, including nothing.
+ */
+export function getRequestAQuoteContent(
+  locale: string,
+): Promise<ContentGlobalResult<RequestAQuoteContent>> {
+  return getContentGlobal("request-a-quote", locale, isRequestAQuoteContent);
 }

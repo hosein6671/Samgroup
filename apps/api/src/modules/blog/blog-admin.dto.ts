@@ -1,4 +1,5 @@
-import { Type } from "class-transformer";
+import { BadRequestException } from "@nestjs/common";
+import { plainToInstance, Type } from "class-transformer";
 import {
   ArrayMaxSize,
   IsArray,
@@ -17,6 +18,7 @@ import {
   MinLength,
   Matches,
   ValidateNested,
+  validate,
 } from "class-validator";
 
 export class BlogSeoEdit {
@@ -50,7 +52,46 @@ export class BlogEditorialContent {
   @IsDefined() @IsObject() @ValidateNested() @Type(() => BlogSeoEdit) seo!: BlogSeoEdit;
 }
 
+export class BlogEditRequest {
+  @IsOptional() @IsString() @MaxLength(10) locale?: string;
+  @IsInt() @Min(0) revision!: number;
+  @IsIn(["save-draft", "publish"]) action!: "save-draft" | "publish";
+  @IsDefined() @IsObject() content!: unknown;
+}
+
+export class BlogLocalizedContent {
+  @IsString() @MaxLength(200) title!: string;
+  @IsString() @MaxLength(100000) content!: string;
+  @IsDefined() @IsObject() @ValidateNested() @Type(() => BlogSeoEdit) seo!: BlogSeoEdit;
+  @IsOptional() @IsIn(["machine_draft", "human_reviewed"]) translationStatus?:
+    "machine_draft" | "human_reviewed";
+}
+export class BlogLocalizedEdit extends BlogEditRequest {
+  @ValidateNested() @Type(() => BlogLocalizedContent) declare content: BlogLocalizedContent;
+}
+
+export async function parseBlogEdit(
+  input: BlogEditRequest,
+  isDefault: boolean,
+): Promise<BlogEditorialEdit | BlogLocalizedEdit> {
+  const result = isDefault
+    ? plainToInstance(BlogEditorialEdit, input)
+    : plainToInstance(BlogLocalizedEdit, input);
+  if (
+    (
+      await validate(result, {
+        whitelist: true,
+        forbidNonWhitelisted: true,
+        forbidUnknownValues: true,
+      })
+    ).length
+  )
+    throw new BadRequestException("Invalid article fields for the selected locale.");
+  return result;
+}
+
 export class BlogEditorialEdit {
+  @IsOptional() @IsString() @MaxLength(10) locale?: string;
   @IsInt() @Min(0) revision!: number;
   @IsIn(["save-draft", "publish"]) action!: "save-draft" | "publish";
   @IsDefined()

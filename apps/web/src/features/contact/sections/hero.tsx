@@ -1,10 +1,10 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
+import { structuralTranslator, type StructuralFields } from "@/features/content/structural-copy";
 
 import { Arrow, LogoMark } from "@/features/site/logo-mark";
 
 import { ANCHORS, INTRO as SOURCE_INTRO } from "../contact-data";
-import { translator } from "@/i18n/translate";
 
 /**
  * 1 · Contact hero.
@@ -16,8 +16,11 @@ import { translator } from "@/i18n/translate";
  *
  * A Server Component. No state, no JavaScript.
  */
-export function ContactHero({ locale = "en" }: { readonly locale?: string } = {}): ReactNode {
-  const t = translator(locale);
+export function ContactHero({
+  locale = "en",
+  editorial,
+}: { readonly locale?: string; readonly editorial?: StructuralFields } = {}): ReactNode {
+  const t = structuralTranslator("contact-page", locale, editorial);
   const INTRO = {
     eyebrow: t(SOURCE_INTRO.eyebrow),
     heading: t(SOURCE_INTRO.heading),

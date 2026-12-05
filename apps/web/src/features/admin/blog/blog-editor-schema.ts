@@ -2,8 +2,12 @@ import type { EditorField } from "../content/content-form";
 
 type Reference = { id: string; name: string };
 
-export function blogEditorSchema(categories: Reference[], tags: Reference[]): EditorField[] {
-  return [
+export function blogEditorSchema(
+  categories: Reference[],
+  tags: Reference[],
+  localized = false,
+): EditorField[] {
+  const fields: EditorField[] = [
     { name: "title", label: "Article title", type: "text" },
     { name: "slug", label: "URL slug", type: "text" },
     { name: "content", label: "Article content", type: "markdown" },
@@ -47,4 +51,18 @@ export function blogEditorSchema(categories: Reference[], tags: Reference[]): Ed
       ],
     },
   ];
+  return localized
+    ? [
+        ...fields.filter((field) => ["title", "content", "seo"].includes(field.name)),
+        {
+          name: "translationStatus",
+          label: "Translation review",
+          type: "select",
+          options: [
+            { label: "Machine draft / awaiting review", value: "machine_draft" },
+            { label: "Human reviewed", value: "human_reviewed" },
+          ],
+        },
+      ]
+    : fields;
 }

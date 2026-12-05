@@ -34,7 +34,7 @@ function validSource(): Record<string, unknown> {
     slug: "privacy-policy",
     lastUpdatedDate: "2026-08-30",
     revision: "2026-08-30",
-    locales: { en: locale("en"), fa: locale("fa"), ar: locale("ar") },
+    locales: Object.fromEntries(CMS_LOCALE_CODES.map((code) => [code, locale(code)])),
   };
 }
 
@@ -244,6 +244,7 @@ describe("the example source file", () => {
       "utf8",
     );
 
-    rejects(JSON.parse(raw), /is empty/);
+    // Older templates can also lack newly supported locales; neither case may publish.
+    rejects(JSON.parse(raw), /is empty|Reviewed text is missing for:/);
   });
 });

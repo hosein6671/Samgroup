@@ -159,6 +159,17 @@ export function toCustomizedSolutionsContent(
     hero,
     introduction: introductionOf(doc),
     capabilities: capabilitiesOf(doc),
+    ...Object.fromEntries(
+      ["scope"].flatMap((key) => {
+        const source = group(doc[key]);
+        const copy = {
+          eyebrow: text(source.eyebrow),
+          heading: text(source.heading),
+          lead: text(source.lead),
+        };
+        return Object.values(copy).some((value) => value !== null) ? [[key, copy]] : [];
+      }),
+    ),
     process: processOf(doc),
     /*
      * `alternates` is empty by decision: `/customized-solutions` is a structural route whose URL is

@@ -22,6 +22,7 @@ import type { ContentEntityType } from "../../../common/content/content-entity-t
  * so it is not a cross-runtime contract.
  */
 export type SitemapEntryResponse = {
+  lastModified?: string;
   entityType: ContentEntityType;
   entityId: string;
   /** An active locale code the entity is genuinely reachable in — the default, or a translated one. */

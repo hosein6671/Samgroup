@@ -1,3 +1,6 @@
+import { publishedPageRobots } from "@/features/seo/page-translations";
+import { localizeContent } from "@/i18n/localize-content";
+import { translatedGlobalAlternates } from "@/features/seo/page-translations";
 import { cache } from "react";
 
 import { SolutionsExperience } from "@/features/customized-solutions/solutions-experience";
@@ -52,9 +55,10 @@ export async function generateMetadata({
   const { locale } = await params;
   const result = await resolveSolutions(locale);
 
-  if (!result.ok) return {};
+  if (!result.ok) return { robots: { index: false, follow: false } };
 
-  const { hero, seo } = result.content;
+  const { hero } = result.content;
+  const seo = localizeContent(locale, result.content.seo);
   const canonical = seo.canonicalUrl ?? `/${locale}/customized-solutions`;
 
   const ogImage = seo.socialImage
@@ -74,9 +78,13 @@ export async function generateMetadata({
     : undefined;
 
   return {
+    robots: await publishedPageRobots("customized-solutions", locale, seo),
     title: seo.metaTitle ?? hero.title,
     ...(seo.metaDescription !== null && { description: seo.metaDescription }),
-    alternates: { canonical },
+    alternates: {
+      ...(await translatedGlobalAlternates("customized-solutions", locale, canonical)),
+      canonical,
+    },
     openGraph: {
       type: "website",
       siteName: "SAM Group",

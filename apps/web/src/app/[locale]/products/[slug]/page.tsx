@@ -1,3 +1,6 @@
+import { isIndexingEnabled } from "@/features/seo/indexing";
+import { pageAlternates } from "@/features/seo/alternates";
+import { defaultLocale } from "@/lib/locale-contract";
 import { categoryMetadata } from "@/features/products/category/category-metadata";
 import { getPublishedCategoryData } from "@/features/products/category/published-category-content";
 import { notFound } from "next/navigation";
@@ -183,16 +186,18 @@ export async function generateMetadata({
     title,
     description,
     keywords: seo.keywords,
-    alternates: {
-      canonical,
-      languages: Object.fromEntries(
-        seo.alternates.map((alternate) => [
-          alternate.locale,
-          `/${alternate.locale}/products/${alternate.slug}`,
-        ]),
-      ),
+    alternates: pageAlternates({
+      canonicalPath: canonical,
+      translations: seo.alternates.some((alternate) => alternate.locale === locale)
+        ? seo.alternates
+        : [],
+      defaultLocaleCode: defaultLocale(await getActiveLocales()).code,
+      pathForLocale: (code, productSlug) => `/${code}/products/${encodeURIComponent(productSlug)}`,
+    }),
+    robots: {
+      index: isIndexingEnabled() && seo.robotsIndex,
+      follow: isIndexingEnabled() && seo.robotsFollow,
     },
-    robots: { index: seo.robotsIndex, follow: seo.robotsFollow },
     openGraph: {
       type: "website",
       siteName: "SAM Group",

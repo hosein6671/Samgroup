@@ -303,7 +303,7 @@ describe("locale fallback annotation", () => {
     });
 
     expect(elementsOf(tree).some((element) => element.props.role === "note")).toBe(true);
-    expect(textOf(tree)).toContain("has not been translated into this language");
+    expect(textOf(tree)).toContain("لم تُترجَم هذه الصفحة إلى العربية بعد");
   });
 
   it("annotates nothing when the requested locale is translated", () => {

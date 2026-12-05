@@ -115,7 +115,16 @@ export function ClosingCta({
   locale,
   productSlug,
   editorial,
-}: ClosingCtaProps & { readonly editorial?: StructuralFields }): ReactNode {
+  copyOverride,
+}: ClosingCtaProps & {
+  readonly editorial?: StructuralFields;
+  readonly copyOverride?: {
+    eyebrow?: string;
+    heading?: string;
+    description?: string;
+    label?: string;
+  };
+}): ReactNode {
   // The Family and Product Detail pages render this block without the landing page's published
   // copy; they get the built-in copy in the reader's language rather than the English source.
   const fields = editorial ?? builtInCopy("products-landing", locale);
@@ -125,16 +134,20 @@ export function ClosingCta({
     <section className="fs-sec pr-close" data-surface="light">
       <div className="fs-wrap pr-close-grid">
         <div className="pr-close-copy reveal-fade-rise">
-          <p className="fs-eyebrow">{copy.text("next_step")}</p>
-          <h2 className="fs-d2">{copy.text("cant_find_exactly_what_you")}</h2>
-          <p className="fs-lead">{copy.rich("the_range_above_is_what")}</p>
+          <p className="fs-eyebrow">{copyOverride?.eyebrow ?? copy.text("next_step")}</p>
+          <h2 className="fs-d2">
+            {copyOverride?.heading ?? copy.text("cant_find_exactly_what_you")}
+          </h2>
+          <p className="fs-lead">
+            {copyOverride?.description ?? copy.rich("the_range_above_is_what")}
+          </p>
 
           <p className="pr-close-primary">
             <a
               href={localeHref(locale, ROUTES.customizedSolutions)}
               className="fs-btn fs-btn--gold"
             >
-              {copy.text("request_a_custom_solution")}
+              {copyOverride?.label ?? copy.text("request_a_custom_solution")}
               <Arrow size={15} />
             </a>
           </p>

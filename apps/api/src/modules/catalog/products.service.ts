@@ -239,6 +239,16 @@ function toGradeSummaryResponse(
 
 const PRODUCT_DETAIL_SELECT = {
   editorialDraft: { select: { publishedSections: true } },
+  editorialLocalizations: {
+    where: { localeRef: { isActive: true } },
+    orderBy: { locale: "asc" },
+    select: {
+      locale: true,
+      publishedSections: true,
+      translationStatus: true,
+      localeRef: { select: { direction: true } },
+    },
+  },
   id: true,
   name: true,
   slug: true,
@@ -440,7 +450,37 @@ export class ProductsService {
     // `segments` and `productType` are pulled out of the rest spread deliberately: what follows
     // hands `product` to localize as a Product row, and a nested relation riding along in it
     // would be a shape the translation overlay never asked for.
-    const { category, specifications, segments, productType, grades, ...product } = row;
+    const {
+      category,
+      specifications,
+      segments,
+      productType,
+      grades,
+      editorialLocalizations = [],
+      ...product
+    } = row;
+    const localizedEditorial = editorialLocalizations.find(
+      (item) => item.locale === locale.code && item.publishedSections !== null,
+    );
+    const publishedEditorial =
+      localizedEditorial?.publishedSections ?? product.editorialDraft?.publishedSections;
+    const editorialLocale = localizedEditorial ? locale.code : locale.defaultCode;
+    const editorialDirection =
+      localizedEditorial?.localeRef.direction === "RTL" ? ("rtl" as const) : ("ltr" as const);
+    const reviewedDescriptions = editorialLocalizations.length
+      ? await this.translations.findReviewedDescriptionLocales(
+          ContentEntityType.Product,
+          product.id,
+        )
+      : [];
+    const translatedAlternates = editorialLocalizations
+      .filter(
+        (item) =>
+          item.publishedSections !== null &&
+          item.translationStatus === "HUMAN_REVIEWED" &&
+          reviewedDescriptions.includes(item.locale),
+      )
+      .map((item) => ({ locale: item.locale, slug: product.slug }));
 
     const [localizedProduct, localizedCategory, localizedSegments, localizedProductType, images] =
       await Promise.all([
@@ -503,14 +543,19 @@ export class ProductsService {
         defaultSlug: product.slug,
         fallbackTitle: translated.name,
         fallbackDescription: description,
+        translatedAlternates,
       },
       locale,
     );
 
     return {
       product: {
-        ...(locale.code === "en" && product.editorialDraft?.publishedSections
-          ? { editorial: productEditorialSections(product.editorialDraft.publishedSections) }
+        ...(publishedEditorial
+          ? {
+              editorial: productEditorialSections(publishedEditorial),
+              editorialLocale,
+              editorialDirection,
+            }
           : {}),
         id: translated.id,
         name: translated.name,
@@ -544,7 +589,8 @@ export class ProductsService {
         localizedProduct.localeFallback ||
         localizedCategory.localeFallback ||
         localizedSegments.localeFallback ||
-        localizedProductType.localeFallback,
+        localizedProductType.localeFallback ||
+        Boolean(publishedEditorial && editorialLocale !== locale.code),
     };
   }
 
@@ -592,6 +638,44 @@ export class ProductsService {
     const product = await this.prisma.product.findUnique({ where: { id }, select: { id: true } });
 
     return product !== null;
+  }
+
+  /** Content-backed candidates only; SEO policy remains owned by the SEO module. */
+  async findEditorialSitemapCandidates(
+    defaultCode: string,
+  ): Promise<{ id: string; slug: string; locales: string[] }[]> {
+    const rows = await this.prisma.product.findMany({
+      orderBy: { id: "asc" },
+      select: {
+        id: true,
+        slug: true,
+        description: true,
+        editorialLocalizations: {
+          where: { localeRef: { isActive: true }, translationStatus: "HUMAN_REVIEWED" },
+          orderBy: { locale: "asc" },
+          select: { locale: true, publishedSections: true },
+        },
+      },
+    });
+    const translated = await this.translations.findReviewedDescriptions(
+      ContentEntityType.Product,
+      rows.map((row) => row.id),
+    );
+    const reviewed = new Set(translated.map((row) => `${row.entityId}:${row.locale}`));
+    return rows
+      .map((row) => ({
+        id: row.id,
+        slug: row.slug,
+        locales: [
+          ...(row.description?.trim() ? [defaultCode] : []),
+          ...row.editorialLocalizations
+            .filter(
+              (item) => item.publishedSections !== null && reviewed.has(`${row.id}:${item.locale}`),
+            )
+            .map((item) => item.locale),
+        ],
+      }))
+      .filter((row) => row.locales.length > 0);
   }
 
   /**

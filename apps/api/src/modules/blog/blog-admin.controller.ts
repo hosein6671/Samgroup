@@ -25,17 +25,23 @@ import { JwtAuthGuard } from "../identity/guards/jwt-auth.guard";
 import { RolesGuard } from "../identity/guards/roles.guard";
 import {
   BlogAdminQuery,
-  BlogEditorialEdit,
+  BlogEditRequest,
+  parseBlogEdit,
   BlogPostCreate,
   BlogReferenceCreate,
 } from "./blog-admin.dto";
+import { LocaleQuery } from "../../common/locale/locale.query";
+import { LocaleResolutionService } from "../../common/locale/locale-resolution.service";
 import { BlogAdminService } from "./blog-admin.service";
 
 @Controller("admin/blog")
 @UseGuards(JwtAuthGuard, RolesGuard)
 @Roles(UserRole.ADMIN, UserRole.CONTENT_MANAGER)
 export class BlogAdminController {
-  constructor(private readonly editor: BlogAdminService) {}
+  constructor(
+    private readonly editor: BlogAdminService,
+    private readonly locales: LocaleResolutionService,
+  ) {}
 
   @Get("categories") @Header("Cache-Control", "no-store") categories(): Promise<unknown[]> {
     return this.editor.categories();
@@ -74,8 +80,11 @@ export class BlogAdminController {
 
   @Get("posts/:id")
   @Header("Cache-Control", "no-store")
-  get(@Param("id", ParseUUIDPipe) id: string): Promise<Record<string, unknown>> {
-    return this.editor.get(id);
+  async get(
+    @Param("id", ParseUUIDPipe) id: string,
+    @Query() query: LocaleQuery,
+  ): Promise<Record<string, unknown>> {
+    return this.editor.get(id, await this.locales.resolve(query.locale));
   }
 
   @Get("posts/:id/images")
@@ -120,11 +129,18 @@ export class BlogAdminController {
 
   @Patch("posts/:id")
   @Header("Cache-Control", "no-store")
-  save(
+  async save(
     @Param("id", ParseUUIDPipe) id: string,
     @CurrentUser() actor: AuthenticatedUser,
-    @Body() body: BlogEditorialEdit,
+    @Body() body: BlogEditRequest,
   ): Promise<{ revision: string; slug: string }> {
-    return this.editor.save(id, actor.id, body);
+    const locale = await this.locales.resolve(body.locale);
+    return this.editor.save(
+      id,
+      actor.id,
+      await parseBlogEdit(body, locale.isDefault),
+      locale,
+      actor.email,
+    );
   }
 }

@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import type { StructuralFields } from "@sam-group/types";
 
 /*
  * The same two-stylesheet arrangement the other feature templates use: `flagship.css` declares the
@@ -37,6 +38,7 @@ import type { ProductContext } from "@/features/forms/inquiry-form";
  */
 export function ContactTemplate({
   copy,
+  editorial,
   directory = null,
   faq = null,
   inquiryType,
@@ -47,6 +49,7 @@ export function ContactTemplate({
   product = null,
 }: {
   readonly copy: FormHeading;
+  readonly editorial?: StructuralFields;
   /**
    * The contact-channel directory, supplied by the route as a node rather than as data.
    *
@@ -72,8 +75,8 @@ export function ContactTemplate({
       <SiteNav locale={locale} locales={locales} />
 
       <main id="main-content">
-        <ContactHero locale={locale} />
-        <ContactPathways locale={locale} />
+        <ContactHero locale={locale} editorial={editorial} />
+        <ContactPathways locale={locale} editorial={editorial} />
         {directory}
 
         <InquirySection

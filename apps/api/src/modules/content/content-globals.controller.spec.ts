@@ -10,6 +10,7 @@ import { ContentGlobalsController } from "./content-globals.controller";
 import { CustomizedSolutionsService } from "./customized-solutions.service";
 import { ContactUsService } from "./contact-us.service";
 import { QualityCertificationsService } from "./quality-certifications.service";
+import { RequestAQuoteService } from "./request-a-quote.service";
 
 import type { ResolvedLocale } from "../../common/locale/resolved-locale";
 import type {
@@ -94,6 +95,7 @@ type Harness = {
   findSolutions: jest.Mock;
   findQuality: jest.Mock;
   findContact: jest.Mock;
+  findQuote: jest.Mock;
   resolve: jest.Mock;
 };
 
@@ -111,6 +113,10 @@ async function createHarness(): Promise<Harness> {
   });
   const findContact = jest.fn().mockResolvedValue({
     response: { available: true, content: { mainPhone: "+1 555 0100" } },
+    localeFallback: false,
+  });
+  const findQuote = jest.fn().mockResolvedValue({
+    response: { available: false, content: null },
     localeFallback: false,
   });
   const resolve = jest.fn().mockResolvedValue(EN);
@@ -140,6 +146,7 @@ async function createHarness(): Promise<Harness> {
       { provide: CustomizedSolutionsService, useValue: { find: findSolutions } },
       { provide: QualityCertificationsService, useValue: { find: findQuality } },
       { provide: ContactUsService, useValue: { find: findContact } },
+      { provide: RequestAQuoteService, useValue: { find: findQuote } },
       { provide: LocaleResolutionService, useValue: { resolve } },
     ],
   }).compile();
@@ -150,6 +157,7 @@ async function createHarness(): Promise<Harness> {
     findSolutions,
     findQuality,
     findContact,
+    findQuote,
     resolve,
   };
 }
@@ -254,6 +262,33 @@ describe("ContentGlobalsController", () => {
       const response = await controller.findOne("quality-certifications", {});
 
       expect(response.data).toEqual({ available: true, content: QUALITY });
+    });
+
+    it("dispatches Request a Quote for the resolved locale and returns published copy", async () => {
+      const { controller, resolve, findQuote } = await createHarness();
+      const content = { eyebrow: "Quote", heading: "Request terms", lead: "Share the details." };
+      resolve.mockResolvedValue(FA);
+      findQuote.mockResolvedValue({
+        response: { available: true, content },
+        localeFallback: true,
+      });
+
+      const response = await controller.findOne("request-a-quote", { locale: "fa" });
+
+      expect(resolve).toHaveBeenCalledWith("fa");
+      expect(findQuote).toHaveBeenCalledWith(FA);
+      expect(response.data).toEqual({ available: true, content });
+      expect(response.meta).toEqual({ localeFallback: true });
+    });
+
+    it("returns unavailable for Request a Quote when nothing is published", async () => {
+      const { controller, findQuote } = await createHarness();
+
+      const response = await controller.findOne("request-a-quote", {});
+
+      expect(findQuote).toHaveBeenCalledWith(EN);
+      expect(response.data).toEqual({ available: false, content: null });
+      expect(response.meta).toEqual({});
     });
 
     it("sends each name to its own service and to no other", async () => {

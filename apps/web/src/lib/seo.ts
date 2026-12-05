@@ -26,6 +26,7 @@ export type SitemapEntry = {
   readonly locale: string;
   readonly slug: string;
   readonly canonicalUrl?: string;
+  readonly lastModified?: string;
 };
 
 /** The `Category` entity type as the API spells it. Compared case-insensitively by the consumer. */
@@ -43,7 +44,9 @@ function isSitemapEntry(value: unknown): value is SitemapEntry {
     record.locale !== "" &&
     typeof record.slug === "string" &&
     record.slug !== "" &&
-    (record.canonicalUrl === undefined || typeof record.canonicalUrl === "string")
+    (record.canonicalUrl === undefined || typeof record.canonicalUrl === "string") &&
+    (record.lastModified === undefined ||
+      (typeof record.lastModified === "string" && Number.isFinite(Date.parse(record.lastModified))))
   );
 }
 

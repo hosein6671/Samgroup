@@ -135,6 +135,16 @@ export const CustomizedSolutions: GlobalConfig = {
         },
       ],
     },
+    ...["scope"].map((name) => ({
+      name,
+      type: "group" as const,
+      label: "Requirement scope",
+      fields: [
+        { name: "eyebrow", type: "text" as const, localized: true, maxLength: 150 },
+        { name: "heading", type: "text" as const, localized: true, maxLength: 300 },
+        { name: "lead", type: "textarea" as const, localized: true, maxLength: 4000 },
+      ],
+    })),
     {
       name: "whatCanWeCustomize",
       type: "array",

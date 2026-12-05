@@ -587,6 +587,12 @@ export type ProductCategoryContent = {
    * The page's own `<title>` and description. Read by `generateMetadata` straight from this
    * registry — no fetch, no resolver, so a category's metadata cannot depend on the network.
    */
+  readonly closingCta?: {
+    eyebrow?: string;
+    heading?: string;
+    description?: string;
+    label?: string;
+  };
   readonly meta: CategoryPageMeta;
   readonly hero: CategoryHero;
   readonly overview: CategoryOverview;

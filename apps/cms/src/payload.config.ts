@@ -1,5 +1,6 @@
 import { StructuralPages } from "./globals/structural-pages";
 import { FaqPage } from "./globals/faq-page";
+import { RequestAQuote } from "./globals/request-a-quote";
 import { FaqEntries } from "./collections/faq-entries";
 import { faqList } from "./editor/faq-list";
 import path from "node:path";
@@ -89,6 +90,7 @@ export default buildConfig({
     QualityCertifications,
     ContactUs,
     FaqPage,
+    RequestAQuote,
     ...StructuralPages,
   ],
   /*

@@ -296,8 +296,8 @@ describe("sampling resolves CMS family keys against the canonical product table"
       "/ar/products/base-oils",
       "/ar/products/engine-oils-automotive-lubricants",
     ]);
-    expect(textOf(tree)).toContain("Base Oils");
-    expect(textOf(tree)).toContain("Engine Oils & Automotive Lubricants");
+    expect(textOf(tree)).toContain("الزيوت الأساسية");
+    expect(textOf(tree)).toContain("زيوت المحركات ومواد تشحيم السيارات");
   });
 
   it("names each link by the family, with the decorative arrow hidden", () => {
@@ -462,7 +462,7 @@ describe("the locale fallback annotation", () => {
 
     expect(main?.props.lang).toBe("en");
     expect(main?.props.dir).toBe("ltr");
-    expect(textOf(tree)).toContain("has not been translated into this language");
+    expect(textOf(tree)).toContain("لم تُترجَم هذه الصفحة إلى العربية بعد");
   });
 
   it("adds nothing when the requested locale is translated", () => {
@@ -489,7 +489,7 @@ describe("the unavailable states", () => {
       QualityUnavailable({ locale: "ar", locales: ACTIVE_LOCALES, reason: "service" }),
     );
 
-    expect(text).toContain("temporary service condition");
+    expect(text).toContain("هذه حالة مؤقتة");
   });
 
   /**

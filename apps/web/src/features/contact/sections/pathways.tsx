@@ -3,7 +3,9 @@ import { Arrow } from "@/features/site/logo-mark";
 import { ANCHORS } from "../contact-data";
 
 import type { ReactNode } from "react";
-import { translator } from "@/i18n/translate";
+import { structuralTranslator, type StructuralFields } from "@/features/content/structural-copy";
+import { structuralList } from "@/features/content/structural-copy";
+import { localizeContent } from "@/i18n/localize-content";
 
 const PATHWAYS = [
   {
@@ -32,8 +34,15 @@ const PATHWAYS = [
   },
 ] as const;
 
-export function ContactPathways({ locale }: { readonly locale: string }): ReactNode {
-  const t = translator(locale);
+export function ContactPathways({
+  locale,
+  editorial,
+}: {
+  readonly locale: string;
+  readonly editorial?: StructuralFields;
+}): ReactNode {
+  const t = structuralTranslator("contact-page", locale, editorial);
+  const pathways = structuralList(editorial, "pathways", localizeContent(locale, PATHWAYS));
   return (
     <section className="ct-pathways" data-surface="midnight" aria-labelledby="ct-pathways-title">
       <div className="fs-wrap ct-pathways-inner">
@@ -45,13 +54,13 @@ export function ContactPathways({ locale }: { readonly locale: string }): ReactN
         </header>
 
         <ol className="ct-pathways-list reveal-stagger">
-          {PATHWAYS.map((pathway) => (
+          {pathways.map((pathway) => (
             <li key={pathway.type}>
               <a href={`/${locale}/contact-us?type=${pathway.type}#${ANCHORS.form}`}>
                 <span className="ct-pathway-code fs-tnum">{pathway.code}</span>
                 <span className="ct-pathway-copy">
-                  <strong>{t(pathway.title)}</strong>
-                  <small>{t(pathway.detail)}</small>
+                  <strong>{pathway.title}</strong>
+                  <small>{pathway.detail}</small>
                 </span>
                 <Arrow size={15} />
               </a>

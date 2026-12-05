@@ -115,6 +115,8 @@ export type {
   QualitySampling,
   QualityStage,
   QualityUnpublishedAttribute,
+  RequestAQuoteContent,
+  RequestAQuoteResponse,
 } from "./content";
 export type { LocaleDirection, LocaleResponse } from "./locale";
 export type { SeoAlternate, SeoFields, SeoImage, TwitterCardType } from "./seo";

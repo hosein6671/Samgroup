@@ -3,7 +3,7 @@
  *
  * ── Why this is code and not environment ────────────────────────────────────
  *
- * The Phase 1 locale set is already frozen: `en` (default), `fa` and `ar`, all three shipping
+ * ADR-029 expands the supported set to `en` (default), `fa`, `ar`, `hi`, `fr`. The original three shipped
  * together rather than phased ([AI_CONTEXT.md](../../../AI_CONTEXT.md) i18n thread,
  * [ROADMAP.md](../../../docs/ROADMAP.md) M1). An earlier revision of this scaffold read the set from
  * `CMS_LOCALES`/`CMS_DEFAULT_LOCALE`, which made a frozen decision silently overridable per
@@ -14,8 +14,8 @@
  * `sam_platform`, which ADR-002 forbids Payload from opening. This file does not attempt to reach
  * it, and by decision the alternatives were rejected as well: **no `sam_platform` connection from
  * Payload, no boot-time `cms` → `api` dependency** (today `api` calls `cms` and never the reverse),
- * **and no reconciliation service**. For Phase 1 the two lists agree because both are frozen to the
- * same three codes, and that agreement is asserted below rather than assumed.
+ * **and no reconciliation service**. The assertions below protect the supported
+ * set. The platform may keep newly provisioned languages inactive until their content is ready.
  *
  * **Adding a locale is deliberately a code change**, and an intentional architecture/config step —
  * it is a change here, a `Locale` row, a `sam_cms` schema change (Payload's Postgres adapter stores
@@ -26,13 +26,13 @@
  */
 
 /**
- * The frozen Phase 1 locale codes, in the order the platform lists them.
+ * The ADR-029 supported locale codes, in the order the platform lists them.
  *
  * `as const` is load-bearing: it makes the tuple's contents part of the type, which is what lets the
  * assertions at the bottom of this file fail `pnpm type-check` — not merely a runtime check — if
  * anyone edits this list without doing the rest of the work above.
  */
-export const CMS_LOCALE_CODES = ["en", "fa", "ar"] as const;
+export const CMS_LOCALE_CODES = ["en", "fa", "ar", "hi", "fr"] as const;
 
 export type CmsLocaleCode = (typeof CMS_LOCALE_CODES)[number];
 
@@ -62,8 +62,8 @@ type Assert<T extends true> = T;
 type Equals<A, B> =
   (<G>() => G extends A ? 1 : 2) extends <G>() => G extends B ? 1 : 2 ? true : false;
 
-/** The locale set is exactly `en`, `fa`, `ar` — no more, no fewer, in this order. */
-type _FrozenSet = Assert<Equals<typeof CMS_LOCALE_CODES, readonly ["en", "fa", "ar"]>>;
+/** The locale set is exactly `en`, `fa`, `ar`, `hi`, `fr` — no more, no fewer, in this order. */
+type _FrozenSet = Assert<Equals<typeof CMS_LOCALE_CODES, readonly ["en", "fa", "ar", "hi", "fr"]>>;
 
 /** The default is `en`, and is a member of the set. */
 type _FrozenDefault = Assert<Equals<typeof CMS_DEFAULT_LOCALE, "en">>;
@@ -78,12 +78,12 @@ type _FallbackOn = Assert<Equals<(typeof CMS_LOCALIZATION)["fallback"], true>>;
  * silently serving the wrong locale set.
  */
 export function assertFrozenLocalization(): void {
-  const expected = ["en", "fa", "ar"];
+  const expected = ["en", "fa", "ar", "hi", "fr"];
   const actual = CMS_LOCALIZATION.locales;
 
   if (actual.length !== expected.length || expected.some((code, i) => actual[i] !== code)) {
     throw new Error(
-      `Payload locale set is frozen to ${expected.join(", ")} for Phase 1 but resolved to ${actual.join(", ")}.`,
+      `Payload locale set is frozen to ${expected.join(", ")} under ADR-029 but resolved to ${actual.join(", ")}.`,
     );
   }
 

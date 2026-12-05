@@ -300,7 +300,7 @@ describe("the unavailable states", () => {
       AboutUnavailable({ locale: "ar", locales: ACTIVE_LOCALES, reason: "service" }),
     );
 
-    expect(text).toContain("temporary service condition");
+    expect(text).toContain("هذه حالة مؤقتة");
   });
 
   it("keeps one h1 and a route out of the page", () => {
@@ -355,7 +355,7 @@ describe("locale fallback annotation", () => {
     const note = elementsOf(tree).find((element) => element.props.role === "note");
 
     expect(note).toBeDefined();
-    expect(textOf(tree)).toContain("has not been translated into this language");
+    expect(textOf(tree)).toContain("لم تُترجَم هذه الصفحة إلى العربية بعد");
   });
 
   it("annotates nothing when the requested locale is translated", () => {

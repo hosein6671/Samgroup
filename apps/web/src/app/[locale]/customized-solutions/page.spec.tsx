@@ -242,10 +242,12 @@ describe("/{locale}/customized-solutions", () => {
       );
     });
 
-    it("is empty rather than invented when there is no content", async () => {
+    it("keeps unavailable content out of the index", async () => {
       getCustomizedSolutionsContent.mockResolvedValue({ ok: false, reason: "not-configured" });
 
-      await expect(generateMetadata({ params: params() })).resolves.toEqual({});
+      await expect(generateMetadata({ params: params() })).resolves.toEqual({
+        robots: { index: false, follow: false },
+      });
     });
   });
 });

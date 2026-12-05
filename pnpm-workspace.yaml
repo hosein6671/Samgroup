@@ -1,11 +1,30 @@
 packages:
   - "apps/*"
   - "packages/*"
+# Next 15 pins an older PostCSS; retain its compatible 8.x API with the security fixes.
+overrides:
+  "next@15.5.29>postcss": "8.5.34"
+  # Upstream editor/CLI/test packages still pin vulnerable transitive releases.
+  "dompurify@>=3 <3.5.0": "3.5.1"
+  "js-yaml@3.15.1": "3.15.2"
+  "brace-expansion@2.1.4": "2.1.8"
+  "source-map-js@1.2.1": "1.3.0"
+  "vite@8.2.1": "8.4.1"
+  "effect@3.20.0": "3.22.6"
+  "ws@>=8 <8.23.0": "8.23.1"
+  # These retain the exports used by Lexical, Jest, Nest CLI and the Drizzle loader;
+  # exercise those consumers when raising these security compatibility overrides.
+  "happy-dom@20": "21.0.4"
+  "glob@>=10 <14.0.6": "14.0.6"
+  "minimatch@>=9 <11.0.10": "11.0.10"
+  esbuild: "0.28.2"
 # Build scripts pnpm blocks by default. All three are required:
 #   prisma / @prisma/engines — place the schema engine binary `prisma migrate`
 #     needs; while blocked, every pnpm-invoked command exits 1.
 #   esbuild — tsx depends on it; its postinstall installs the platform binary.
 allowBuilds:
+  # Ships platform prebuilds; the install script only handles explicit source builds.
+  "@parcel/watcher": false
   "@prisma/engines": true
   # Denied: argon2's install script is node-gyp-build, which compiles the native addon only when
   # no prebuild matches. Verified rather than assumed — the published package ships prebuilds for
@@ -25,6 +44,6 @@ allowBuilds:
   # Denied: a transitive native dependency of jest-resolve. Verified that the full
   # apps/api test suite passes without its build script ever running.
   unrs-resolver: false
-# Added by pnpm: tsx 4.23.11 is newer than the configured minimum release age.
-minimumReleaseAgeExclude:
-  - tsx@4.23.11
+patchedDependencies:
+  # Backport https://github.com/vercel/next.js/pull/100521 for concurrent dev locale routes.
+  next@15.5.29: patches/next@15.5.29.patch

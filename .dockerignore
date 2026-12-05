@@ -18,3 +18,4 @@
 apps/api/src/prisma/generated
 deploy/backups
 deploy/state
+tmp/security-upgrade

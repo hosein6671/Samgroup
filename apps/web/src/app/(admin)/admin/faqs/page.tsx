@@ -5,12 +5,18 @@ import { AdminShell } from "@/features/admin/admin-shell";
 import { requireAdminAccess } from "@/features/admin/session/require-admin";
 import { getAdminAccessToken } from "@/features/admin/session/session";
 import { apiGet } from "@/lib/api-client";
+import { getActiveLocales } from "@/lib/locales";
+import {
+  ContentLanguages,
+  contentLanguage,
+  contentLanguageHref,
+} from "@/features/admin/content/content-language";
 
 export const dynamic = "force-dynamic";
 export default async function Page({
   searchParams,
 }: {
-  searchParams: Promise<{ page?: string }>;
+  searchParams: Promise<{ page?: string; locale?: string | string[] }>;
 }): Promise<ReactNode> {
   const access = await requireAdminAccess("content");
   if (access.state !== "authorized")
@@ -24,24 +30,30 @@ export default async function Page({
       </AdminShell>
     );
   const query = await searchParams;
+  const locales = await getActiveLocales().catch(() => []);
+  const locale = contentLanguage(locales, query.locale);
   const candidate = Number(query.page ?? 1);
   const page = Number.isInteger(candidate) && candidate > 0 && candidate <= 100000 ? candidate : 1;
   const accessToken = await getAdminAccessToken();
   const result = accessToken
     ? await apiGet<{ entryKey: string; question: string; revision: string; status: string }[]>(
         "/admin/faqs",
-        { page: String(page) },
+        { page: String(page), locale },
         { accessToken },
       )
     : null;
   return (
     <AdminShell title="Shared FAQ" current="content" user={access.user}>
-      <Link href="/admin/content">All content pages</Link>
+      <Link href={contentLanguageHref("/admin/content", locale)}>All content pages</Link>
+      <ContentLanguages locales={locales} locale={locale} path="/admin/faqs" />
       <p className="ad-note">
         Write an answer once and select the product categories where it belongs. Enable the shared
         FAQ library in each category editor before publishing that category.
       </p>
-      <Link className="ad-module-card" href={`/admin/content/faq-${randomUUID()}`}>
+      <Link
+        className="ad-module-card"
+        href={contentLanguageHref(`/admin/content/faq-${randomUUID()}`, locale)}
+      >
         Create a question
       </Link>
       {!result?.ok ? (
@@ -54,16 +66,26 @@ export default async function Page({
             <ul>
               {result.data.map((item) => (
                 <li key={item.entryKey}>
-                  <Link href={`/admin/content/faq-${item.entryKey}`}>{item.question}</Link> —{" "}
-                  {item.status === "published" ? "Published" : "Draft"}
+                  <Link href={contentLanguageHref(`/admin/content/faq-${item.entryKey}`, locale)}>
+                    <bdi dir="auto">
+                      {item.question?.trim() || "Not translated in this language"}
+                    </bdi>
+                  </Link>{" "}
+                  — {item.status === "published" ? "Published" : "Draft"}
                 </li>
               ))}
             </ul>
           )}
           <nav aria-label="FAQ list pages">
-            {page > 1 && <Link href={`/admin/faqs?page=${page - 1}`}>Previous page</Link>}{" "}
+            {page > 1 && (
+              <Link href={contentLanguageHref(`/admin/faqs?page=${page - 1}`, locale)}>
+                Previous page
+              </Link>
+            )}{" "}
             {page * 20 < (result.meta.total ?? 0) && (
-              <Link href={`/admin/faqs?page=${page + 1}`}>Next page</Link>
+              <Link href={contentLanguageHref(`/admin/faqs?page=${page + 1}`, locale)}>
+                Next page
+              </Link>
             )}
           </nav>
         </>

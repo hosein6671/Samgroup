@@ -126,7 +126,7 @@ These two fill it in the shape §2.3 already fixes: same envelope, same `?locale
 
 **No `?tag=` and no `?q=`.** `blog_post_tags` exists, but no blog tag vocabulary is approved; a tag filter would fix semantics ahead of the decision that defines them. Free-text blog search is outside §2.7's Phase 1 scope. Both are rejected by the `forbidNonWhitelisted` validation pipe rather than silently ignored.
 
-**No `author` and no `seo` on the wire.** `BlogPost.authorId` exists and is null on every row — a byline is a claim about a person. `SeoMeta` is polymorphic and [SEO_ARCHITECTURE.md §5](./seo/SEO_ARCHITECTURE.md) does name Prisma as the blog's SEO home, so `SeoFields` can be attached; it is deliberately deferred to the gate that renders it.
+**Historical deferral, superseded for SEO by ADR-030:** no `author` and originally no `seo` on the wire. `BlogPost.authorId` exists and is null on every row — a byline is a claim about a person. `SeoMeta` is polymorphic and [SEO_ARCHITECTURE.md §5](./seo/SEO_ARCHITECTURE.md) does name Prisma as the blog's SEO home, so `SeoFields` can be attached; it is deliberately deferred to the gate that renders it.
 
 **Write endpoints are out of scope.** Blog CRUD is an Admin surface (§5) and no write path exists here.
 
@@ -797,3 +797,11 @@ Category PATCH additionally permits useSharedFaq/useEditorialApplications boolea
 GET /content/globals/:name additionally serves home, products-landing, export-logistics, header and footer. Response uses the existing available/content envelope. Published English content projects { fields, seo? }; fields contains the named text groups and validated lists. Known unpublished globals return available:false; unknown names remain 404; upstream failures retain error semantics. No draft or internal CMS field is returned.
 
 The same five keys are accepted by the existing authenticated /admin/content/:key editor (Admin/ContentManager). Existing revision, operationId, draft/publish and audit-receipt contracts are unchanged. Text is bounded to 4000 characters per field. Lists select existing source identities; duplicate identities, unknown fields and unsafe SEO canonicals are rejected. Header/footer carry no page SEO.
+
+### ADR-030 — localized Blog editorial publication
+
+English/default editorial requests keep their existing fields. Protected `GET /admin/blog/posts/:id?locale=` and `PATCH /admin/blog/posts/:id` accept an active locale (PATCH body `locale`); omission selects the platform default. A non-default PATCH accepts only `revision`, `action`, `locale` and `content: { title, content, seo, translationStatus? }`. Shared slug/category/tag/media fields are rejected. Draft text may be incomplete; publication requires nonblank title and Markdown body. The localized GET returns editable fields separately from read-only shared identity and bounded translation warnings.
+
+Publication atomically writes both ContentTranslation fields, field review statuses/history, requested-locale SEO, locale revision/publication timestamps and audit. An unpublished/scheduled base cannot publish a translation. Stale revision/serialization is 409; invalid/shared fields are 400. No draft save changes public content or freshness. Existing Admin/Content Manager authorization and no-store headers apply.
+
+Public Blog detail adds `titleLocale`, `contentLocale` and `seo: SeoFields`. Legacy clients may ignore them; new Web validates them when present and tolerates older responses without them. `meta.localeFallback` describes missing title/body translation, not intentional reuse of the base slug. Original `publishedAt` is preserved; `updatedAt` uses the selected translation's latest publication, with the base timestamp retained for legacy translations without recorded publication times. Review status and locale activity must be real before advertising an alternate; shadowed URLs are omitted. Sitemap entries now include eligible `BlogPost` records with optional `lastModified` from publication evidence and locale-specific noindex/canonical policy.

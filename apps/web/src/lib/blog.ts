@@ -222,6 +222,52 @@ export type BlogPostResult =
  * `tags` is checked for being an array and nothing deeper: its contents are rendered through `.map`,
  * so a malformed member would surface as a missing string rather than as a thrown render.
  */
+function isBlogSeo(value: unknown): boolean {
+  if (!value || typeof value !== "object" || Array.isArray(value)) return false;
+  const seo = value as Record<string, unknown>;
+  const nullableText = (item: unknown): boolean => item === null || typeof item === "string";
+  const image = (item: unknown): boolean =>
+    item === null ||
+    (!!item &&
+      typeof item === "object" &&
+      !Array.isArray(item) &&
+      typeof (item as Record<string, unknown>).url === "string" &&
+      nullableText((item as Record<string, unknown>).alt));
+  return (
+    typeof seo.locale === "string" &&
+    [
+      "metaTitle",
+      "metaDescription",
+      "canonicalUrl",
+      "ogTitle",
+      "ogDescription",
+      "twitterTitle",
+      "twitterDescription",
+    ].every((key) => nullableText(seo[key])) &&
+    typeof seo.robotsIndex === "boolean" &&
+    typeof seo.robotsFollow === "boolean" &&
+    ["summary", "summary_large_image"].includes(String(seo.twitterCardType)) &&
+    Array.isArray(seo.keywords) &&
+    seo.keywords.every((item) => typeof item === "string") &&
+    image(seo.socialImage) &&
+    image(seo.twitterImage) &&
+    (seo.structuredDataOverride === null ||
+      (!!seo.structuredDataOverride &&
+        typeof seo.structuredDataOverride === "object" &&
+        !Array.isArray(seo.structuredDataOverride))) &&
+    Array.isArray(seo.alternates) &&
+    seo.alternates.every(
+      (row) =>
+        row &&
+        typeof row === "object" &&
+        typeof row.locale === "string" &&
+        !!row.locale.trim() &&
+        typeof row.slug === "string" &&
+        !!row.slug.trim(),
+    )
+  );
+}
+
 function isBlogPostDetail(value: unknown): value is BlogPostDetailResponse {
   if (typeof value !== "object" || value === null) {
     return false;
@@ -232,6 +278,11 @@ function isBlogPostDetail(value: unknown): value is BlogPostDetailResponse {
   const image = record.featuredImage as Record<string, unknown> | null | undefined;
 
   return (
+    (record.titleLocale === undefined ||
+      (typeof record.titleLocale === "string" && !!record.titleLocale.trim())) &&
+    (record.contentLocale === undefined ||
+      (typeof record.contentLocale === "string" && !!record.contentLocale.trim())) &&
+    (record.seo === undefined || isBlogSeo(record.seo)) &&
     typeof record.id === "string" &&
     typeof record.title === "string" &&
     typeof record.slug === "string" &&
@@ -290,6 +341,10 @@ export async function getBlogPostBySlug(slug: string, locale: string): Promise<B
     // a broken contract must not be able to delete a page.
     return { ok: false, reason: "api-error", status: 200 };
   }
+
+  // New API fields describe actual publication language; do not replace business content from catalogs.
+  if (result.data.titleLocale !== undefined || result.data.contentLocale !== undefined)
+    return { ok: true, record: result.data, localeFallback: result.meta.localeFallback === true };
 
   if (result.meta.localeFallback === true && hasContentCatalog(locale)) {
     const record = localizeContent(locale, result.data);

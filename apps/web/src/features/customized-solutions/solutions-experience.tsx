@@ -115,7 +115,11 @@ export function SolutionsExperience({
           <SolutionsIntroduction introduction={content.introduction} locale={locale} />
         )}
         {content.capabilities.length > 0 && (
-          <CustomizationScope capabilities={content.capabilities} locale={locale} />
+          <CustomizationScope
+            capabilities={content.capabilities}
+            locale={locale}
+            copy={content.scope}
+          />
         )}
         {content.process !== null && (
           <CustomizationProcess process={content.process} locale={locale} />

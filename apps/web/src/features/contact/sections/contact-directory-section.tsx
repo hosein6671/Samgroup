@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import type { StructuralFields } from "@sam-group/types";
 
 import { JsonLd, type JsonLdObject } from "@/features/seo/json-ld";
 import { ORGANIZATION_NAME, organizationId, siteOrigin } from "@/features/seo/site";
@@ -43,8 +44,10 @@ import { translator } from "@/i18n/translate";
  */
 export async function ContactDirectorySection({
   locale,
+  editorial,
 }: {
   readonly locale: string;
+  readonly editorial?: StructuralFields;
 }): Promise<ReactNode> {
   const result = await getContactUsContent(locale);
 
@@ -69,7 +72,7 @@ export async function ContactDirectorySection({
             : `the platform API answered, but not with contact channels (HTTP ${String(result.status)})`),
     );
 
-    return <ContactDirectory content={null} unavailable locale={locale} />;
+    return <ContactDirectory content={null} unavailable locale={locale} editorial={editorial} />;
   }
 
   const content = result.content;
@@ -103,7 +106,7 @@ export async function ContactDirectorySection({
   return (
     <>
       <JsonLd data={organization} />
-      <ContactDirectory content={content} locale={locale} />
+      <ContactDirectory content={content} locale={locale} editorial={editorial} />
     </>
   );
 }

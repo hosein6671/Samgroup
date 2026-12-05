@@ -50,6 +50,8 @@ export class ProductEditorialQuestion {
   @IsString() @MaxLength(4000) @Matches(/\S/) answer!: string;
 }
 export class ProductEditorialContent {
+  @IsOptional() @IsIn(["machine_draft", "human_reviewed"]) translationStatus?:
+    "machine_draft" | "human_reviewed";
   @ValidateIf((_object, value) => value !== undefined)
   @IsArray()
   @ArrayMaxSize(20)
@@ -76,6 +78,11 @@ export class ProductEditorialContent {
   @IsDefined() @IsObject() @ValidateNested() @Type(() => ProductSeoEdit) seo!: ProductSeoEdit;
 }
 export class ProductEditorialEdit {
+  @IsOptional()
+  @IsString()
+  @MaxLength(10)
+  @Matches(/^[a-z]{2,3}(?:-[A-Za-z0-9]{2,8})?$/)
+  locale?: string;
   @IsInt() @Min(0) revision!: number;
   @IsIn(["save-draft", "publish"]) action!: "save-draft" | "publish";
   @IsDefined()

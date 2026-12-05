@@ -13,6 +13,7 @@ import "./product-detail.css";
 import { SiteFooter } from "@/features/site/site-footer";
 import { SiteNav, type SiteNavProps } from "@/features/site/site-nav";
 import { translator } from "@/i18n/translate";
+import { entityLocaleTargets } from "@/features/site/entity-locale-targets";
 
 import { ClosingCta } from "../sections/closing-cta";
 
@@ -96,7 +97,17 @@ export function ProductDetailTemplate({
 
   return (
     <div data-brand="flagship">
-      <SiteNav locale={locale} locales={locales} />
+      <SiteNav
+        locale={locale}
+        locales={locales}
+        localeTargets={entityLocaleTargets(
+          locales,
+          locale,
+          product.slug,
+          "products",
+          product.seo.alternates,
+        )}
+      />
 
       <main id="main-content">
         <ProductHero
@@ -111,7 +122,9 @@ export function ProductDetailTemplate({
             <div className="fs-wrap">
               <header className="pd-section-head reveal-fade-rise">
                 <p className="fs-eyebrow">{t("Overview")}</p>
-                <h2 className="fs-d2">{product.name}</h2>
+                <h2 className="fs-d2">
+                  <bdi dir="auto">{product.name}</bdi>
+                </h2>
               </header>
               <p className="fs-lead pd-overview-body reveal-fade-rise" dir="auto">
                 {product.description}
@@ -120,16 +133,20 @@ export function ProductDetailTemplate({
           </section>
         )}
 
-        {locale === "en" && product.editorial && (
+        {product.editorial && (
           <>
             <ProductEditorialPoints
               locale={locale}
+              contentLocale={product.editorialLocale ?? locale}
+              contentDirection={product.editorialDirection}
               items={product.editorial.applications}
               id="applications"
               title={t("Applications")}
             />
             <ProductEditorialPoints
               locale={locale}
+              contentLocale={product.editorialLocale ?? locale}
+              contentDirection={product.editorialDirection}
               items={product.editorial.features}
               id="features"
               title={t("Features")}
@@ -156,8 +173,13 @@ export function ProductDetailTemplate({
         <ProductPackaging locale={locale} />
 
         <ProductTechnicalDocuments locale={locale} productSlug={product.slug} />
-        {locale === "en" && product.editorial && (
-          <ProductEditorialFaq items={product.editorial.faq} locale={locale} />
+        {product.editorial && (
+          <ProductEditorialFaq
+            items={product.editorial.faq}
+            locale={locale}
+            contentLocale={product.editorialLocale ?? locale}
+            contentDirection={product.editorialDirection}
+          />
         )}
 
         <ClosingCta locale={locale} productSlug={product.slug} />

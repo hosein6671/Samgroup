@@ -1,9 +1,9 @@
-FROM node:24-bookworm-slim AS build
+FROM node:24.23.0-bookworm-slim AS build
 
 ENV PNPM_HOME=/pnpm
 ENV PATH=$PNPM_HOME:$PATH
 WORKDIR /workspace
-RUN corepack enable && corepack prepare pnpm@11.20.0 --activate
+RUN corepack enable && corepack prepare pnpm@11.29.0 --activate
 
 ARG API_INTERNAL_URL
 ARG SITE_PUBLIC_URL=https://samgp.com
@@ -16,6 +16,7 @@ ENV NEXT_PUBLIC_TURNSTILE_SITE_KEY=$NEXT_PUBLIC_TURNSTILE_SITE_KEY
 RUN test -n "$API_INTERNAL_URL"
 
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml turbo.json ./
+COPY patches patches
 COPY apps/api/package.json apps/api/package.json
 COPY apps/web/package.json apps/web/package.json
 COPY apps/cms/package.json apps/cms/package.json
@@ -34,7 +35,7 @@ COPY packages/ui packages/ui
 COPY packages/tsconfig packages/tsconfig
 RUN pnpm --filter @sam-group/web build
 
-FROM node:24-bookworm-slim AS runtime
+FROM node:24.23.0-bookworm-slim AS runtime
 
 ENV NODE_ENV=production
 ENV HOSTNAME=0.0.0.0

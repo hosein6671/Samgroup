@@ -1,3 +1,5 @@
+import { BlogTranslationsService } from "./blog-translations.service";
+import { SeoService } from "../seo/seo.service";
 import { HttpStatus, Injectable } from "@nestjs/common";
 
 import { ContentEntityType } from "../../common/content/content-entity-type";
@@ -26,7 +28,6 @@ const UNKNOWN_CATEGORY_ISSUE = "must be the slug of an existing blog category";
  * `BlogPost` is one of the entity types ContentEntityType covers (DATA_MODEL.md §Notes names
  * `Product`, `Category` and `BlogPost` as the Prisma-owned localized content).
  */
-const BLOG_POST_TRANSLATED_FIELDS = ["title", "slug", "content"] as const;
 
 /**
  * The subset the LIST overlays, which is the subset the list actually selects. Asking for a
@@ -129,6 +130,8 @@ export class BlogPostsService {
   constructor(
     private readonly prisma: PrismaService,
     private readonly translations: ContentTranslationService,
+    private readonly seo: SeoService,
+    private readonly localized: BlogTranslationsService,
     private readonly media?: MediaService,
   ) {}
 
@@ -164,18 +167,26 @@ export class BlogPostsService {
       rows,
       BLOG_POST_LIST_TRANSLATED_FIELDS,
       locale,
+      ["title"],
     );
 
+    // Legacy blank translation rows are missing content, not an empty public title or URL.
+    const listed = localized.map((row, index) => ({
+      ...row,
+      title: row.title.trim() ? row.title : rows[index]!.title,
+      slug: row.slug.trim() ? row.slug : rows[index]!.slug,
+    }));
+    const blankTitleFallback = !locale.isDefault && localized.some((row) => !row.title.trim());
     const images = this.media
       ? await this.media.findPrimaryBlogImages(localized.map((row) => row.id))
       : new Map();
 
     return {
-      posts: localized.map((row) => toListItem(row, images.get(row.id))),
+      posts: listed.map((row) => toListItem(row, images.get(row.id))),
       total,
       page,
       limit,
-      localeFallback,
+      localeFallback: localeFallback || blankTitleFallback,
     };
   }
 
@@ -212,16 +223,34 @@ export class BlogPostsService {
     // shape the translation overlay never asked for.
     const { category, tags, ...post } = row;
 
-    const { rows, localeFallback } = await this.translations.localize(
-      ContentEntityType.BlogPost,
-      [post],
-      BLOG_POST_TRANSLATED_FIELDS,
+    const evidence = await this.localized.load([post]);
+    const fields = locale.isDefault ? {} : this.localized.fields(evidence, post.id, locale.code);
+    const titleLocale = fields.title ? locale.code : locale.defaultCode;
+    const contentLocale = fields.content ? locale.code : locale.defaultCode;
+    const translated = {
+      ...post,
+      title: fields.title?.value ?? post.title,
+      content: fields.content?.value ?? post.content,
+      slug: fields.slug?.value ?? post.slug,
+    };
+    const localeFallback = titleLocale !== locale.code || contentLocale !== locale.code;
+    const modified =
+      !locale.isDefault && (fields.title || fields.content)
+        ? (this.localized.publicationTime(evidence, post.id, locale.code) ?? post.updatedAt)
+        : post.updatedAt;
+    const seo = await this.seo.buildFor(
+      {
+        entityType: ContentEntityType.BlogPost,
+        entityId: post.id,
+        defaultSlug: post.slug,
+        fallbackTitle: translated.title,
+        fallbackDescription: null,
+        translatedAlternates: this.localized.alternates(post, locale.defaultCode, evidence),
+        alternatePath: (code, articleSlug) =>
+          "/" + code + "/insights/" + encodeURIComponent(articleSlug),
+      },
       locale,
     );
-
-    // `?? post` is the untranslated row, not a placeholder: localize returns its input one-for-one,
-    // so this only satisfies noUncheckedIndexedAccess.
-    const translated = rows[0] ?? post;
 
     const image = this.media
       ? (await this.media.findPrimaryBlogImages([translated.id])).get(translated.id)
@@ -229,18 +258,48 @@ export class BlogPostsService {
 
     return {
       post: {
+        titleLocale,
+        contentLocale,
+        seo,
         id: translated.id,
         title: translated.title,
         slug: translated.slug,
         content: translated.content,
         publishedAt: requirePublishedAt(translated.publishedAt),
-        updatedAt: translated.updatedAt.toISOString(),
+        updatedAt: modified.toISOString(),
         category,
         tags: tags.map((membership) => membership.blogTag),
         featuredImage: image ? { url: image.url, altText: image.altText } : null,
       },
       localeFallback,
     };
+  }
+
+  /** Publication evidence for the SEO module; draft content is not selected. */
+  async findSitemapCandidates(
+    defaultCode: string,
+  ): Promise<{ id: string; locale: string; slug: string; lastModified: string }[]> {
+    const posts = await this.prisma.blogPost.findMany({
+      where: publishedWhere(),
+      orderBy: { id: "asc" },
+      select: { id: true, slug: true, title: true, content: true, updatedAt: true },
+    });
+    const evidence = await this.localized.load(posts);
+    return posts.flatMap((post) => {
+      if (!post.title.trim() || !post.content.trim()) return [];
+      return [
+        { locale: defaultCode, slug: post.slug },
+        ...this.localized.alternates(post, defaultCode, evidence),
+      ].map((entry) => ({
+        id: post.id,
+        locale: entry.locale,
+        slug: entry.slug,
+        lastModified: (entry.locale === defaultCode
+          ? post.updatedAt
+          : (this.localized.publicationTime(evidence, post.id, entry.locale) ?? post.updatedAt)
+        ).toISOString(),
+      }));
+    });
   }
 
   private async buildWhere(query: BlogPostListQuery): Promise<Prisma.BlogPostWhereInput> {
@@ -259,7 +318,7 @@ export class BlogPostsService {
    * there is no subtree question to answer here.
    *
    * **Not locale-aware**, unlike `GET /products?category=`. `BlogCategory` carries no translation
-   * rows — see the note above BLOG_POST_TRANSLATED_FIELDS — so there is no localized slug that
+   * rows, so there is no localized slug that
    * could resolve, and pretending to look one up would imply a localization that does not exist.
    *
    * An unresolvable slug is a 400, not an empty 200. A typo'd category that renders as "no posts in

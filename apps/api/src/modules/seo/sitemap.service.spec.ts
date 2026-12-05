@@ -6,7 +6,9 @@ import { LocaleResolutionService } from "../../common/locale/locale-resolution.s
 import { PrismaService } from "../../prisma/prisma.service";
 import { CategoriesService } from "../catalog/categories.service";
 
+import type { BlogPostsService } from "../blog/blog-posts.service";
 import { SitemapService } from "./sitemap.service";
+import type { ProductsService } from "../catalog/products.service";
 
 import type { ResolvedLocale } from "../../common/locale/resolved-locale";
 
@@ -36,7 +38,14 @@ type Overrides = {
   policies?: Map<string, SeoFields>;
   candidates?: { id: string; slug: string }[];
   translations?: { entityId: string; locale: string; value: string }[];
-  noindex?: { entityId: string; locale: string }[];
+  noindex?: {
+    entityId: string;
+    locale: string;
+    robotsIndex?: boolean;
+    canonicalUrl?: string | null;
+  }[];
+  blogCandidates?: { id: string; locale: string; slug: string; lastModified: string }[];
+  productCandidates?: { id: string; slug: string; locales: string[] }[];
   locale?: ResolvedLocale;
 };
 
@@ -69,12 +78,40 @@ function createService(overrides: Overrides = {}): Stubs {
     {
       sitemapPolicies: jest.fn().mockResolvedValue(overrides.policies ?? new Map()),
     } as unknown as CategoryContentService,
+    {
+      findEditorialSitemapCandidates: jest
+        .fn()
+        .mockResolvedValue(overrides.productCandidates ?? []),
+    } as unknown as ProductsService,
+    {
+      findSitemapCandidates: jest.fn().mockResolvedValue(overrides.blogCandidates ?? []),
+    } as unknown as BlogPostsService,
   );
 
   return { service, findSitemapCandidates, translationFindMany, seoMetaFindMany, resolve };
 }
 
 describe("SitemapService.findEntries", () => {
+  it("includes content-backed Products even when no Category candidates exist", async () => {
+    const { service } = createService({
+      candidates: [],
+      productCandidates: [{ id: "product-id", slug: "product", locales: ["en", "hi"] }],
+    });
+    expect(await service.findEntries()).toEqual([
+      { entityType: "Product", entityId: "product-id", locale: "en", slug: "product" },
+      { entityType: "Product", entityId: "product-id", locale: "hi", slug: "product" },
+    ]);
+  });
+  it("honors each Product locale's noindex policy", async () => {
+    const { service } = createService({
+      candidates: [],
+      productCandidates: [{ id: "product-id", slug: "product", locales: ["en", "hi"] }],
+      noindex: [{ entityId: "product-id", locale: "hi", robotsIndex: false }],
+    });
+    expect(await service.findEntries()).toEqual([
+      { entityType: "Product", entityId: "product-id", locale: "en", slug: "product" },
+    ]);
+  });
   it("emits the default locale's entry from the entity's own slug column", async () => {
     const { service } = createService({ candidates: [BASE_OILS, ANTIFREEZE] });
 
@@ -291,4 +328,19 @@ describe("published category page SEO authority", () => {
       }),
     ]);
   });
+});
+
+it("applies Blog locale noindex without reading Blog database models", async () => {
+  const lastModified = "2026-11-30T10:00:00.000Z";
+  const { service } = createService({
+    candidates: [],
+    blogCandidates: [
+      { id: "article", locale: "en", slug: "article", lastModified },
+      { id: "article", locale: "fr", slug: "article", lastModified },
+    ],
+    noindex: [{ entityId: "article", locale: "fr", robotsIndex: false }],
+  });
+  expect(await service.findEntries()).toEqual([
+    { entityType: "BlogPost", entityId: "article", locale: "en", slug: "article", lastModified },
+  ]);
 });

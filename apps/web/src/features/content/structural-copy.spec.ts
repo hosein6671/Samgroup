@@ -66,3 +66,18 @@ it("distinguishes never-saved empty CMS arrays from an intentional saved removal
     (structuralEditorDefaults("header", empty, true).lists as { navigation: unknown[] }).navigation,
   ).toEqual([]);
 });
+
+describe("optional page prose", () => {
+  it("keeps localized fallback for missing, blank and malformed overrides", async () => {
+    const { structuralTranslator } = await import("./structural-copy");
+    const { translator } = await import("@/i18n/translate");
+    const source = STRUCTURAL_DEFAULTS["product-finder"].hero.heading;
+    for (const fields of [{}, { hero: { heading: " " } }, { hero: { heading: [] } }])
+      expect(structuralTranslator("product-finder", "fa", fields)(source)).toBe(
+        translator("fa")(source),
+      );
+    expect(
+      structuralTranslator("product-finder", "fa", { hero: { heading: "جست‌وجوی محصول" } })(source),
+    ).toBe("جست‌وجوی محصول");
+  });
+});

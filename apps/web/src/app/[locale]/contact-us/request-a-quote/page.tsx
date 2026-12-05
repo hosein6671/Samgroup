@@ -1,3 +1,4 @@
+import { translatedGlobalAlternates } from "@/features/seo/page-translations";
 import type { Metadata } from "next";
 import { contentText, localizeContent } from "@/i18n/localize-content";
 import type { ReactNode } from "react";
@@ -7,11 +8,12 @@ import { ContactTemplate } from "@/features/contact/contact-template";
 import { resolveProductContext, single } from "@/features/contact/resolve-product-context";
 import { QUOTE_INQUIRY_TYPE } from "@/features/forms/inquiry-vocabulary";
 import { getPrivacyPolicyHref } from "@/features/legal/privacy-policy";
-import { structuralAlternates, localePath } from "@/features/seo/alternates";
+import { localePath } from "@/features/seo/alternates";
 import { JsonLd } from "@/features/seo/json-ld";
 import { absoluteUrl } from "@/features/seo/site";
 import { webPageJsonLd } from "@/features/seo/structured-data";
 import { ROUTES } from "@/features/site/site-routes";
+import { getRequestAQuoteContent } from "@/lib/content";
 import { getActiveLocales } from "@/lib/locales";
 
 /**
@@ -23,7 +25,7 @@ import { getActiveLocales } from "@/lib/locales";
  * Without a canonical each of those is a separate document to a crawler. The canonical points at
  * the clean, parameter-free URL, which is SEO_ARCHITECTURE.md §7's rule for exactly this shape.
  */
-const TITLE = "Request a Product Quote | SAM Group";
+const TITLE = "Request a Petroleum & Lubricant Quote | SAM Group";
 const DESCRIPTION =
   "Request commercial terms by sharing the product or grade, quantity, packaging, destination, and preferred Incoterm.";
 
@@ -38,7 +40,11 @@ export async function generateMetadata({
   return {
     title: contentText(locale, TITLE),
     description: contentText(locale, DESCRIPTION),
-    alternates: structuralAlternates(locale, ROUTES.requestQuote),
+    alternates: await translatedGlobalAlternates(
+      "request-a-quote",
+      locale,
+      localePath(locale, ROUTES.requestQuote),
+    ),
     openGraph: {
       type: "website",
       siteName: "SAM Group",
@@ -70,6 +76,16 @@ export async function generateMetadata({
  *
  * `?product=` behaves exactly as on the parent route, and the Product Detail page's "Request a
  * Quote" CTA is what sets it.
+ *
+ * ── The heading section's copy is Admin-editable ────────────────────────────
+ *
+ * `eyebrow`/`heading`/`lead` come from the `request-a-quote` Global (`admin/content/request-a-quote`
+ * in the Admin Dashboard, same mechanism as About Us / Quality & Certifications / Contact Us —
+ * `getRequestAQuoteContent`, `@sam-group/types`' `RequestAQuoteContent`). **The form itself stays
+ * code-owned**, same rule Customized Solutions' request form already follows: fields, validation
+ * and consent text never move to the CMS. Nothing published yet, or the CMS unreachable, falls
+ * back to `FORM_HEADINGS.quote` — the same hardcoded copy this route always rendered — so a CMS
+ * outage degrades to the old behaviour rather than an empty heading.
  */
 
 export default async function RequestAQuotePage({
@@ -80,14 +96,19 @@ export default async function RequestAQuotePage({
   readonly searchParams: Promise<Record<string, string | string[] | undefined>>;
 }): Promise<ReactNode> {
   const [{ locale }, query] = await Promise.all([params, searchParams]);
-  // Three independent reads — none consumes another's result — run together.
-  const [locales, privacyPolicyHref, product] = await Promise.all([
+  // Four independent reads — none consumes another's result — run together.
+  const [locales, privacyPolicyHref, product, quoteContent] = await Promise.all([
     getActiveLocales(),
     getPrivacyPolicyHref(locale),
     resolveProductContext(single(query.product), locale),
+    getRequestAQuoteContent(locale),
   ]);
-  // The built-in heading copy, in the reader's language.
-  const copy = localizeContent(locale, FORM_HEADINGS.quote);
+  // The CMS copy when it is published in this language; otherwise the built-in copy, translated.
+  // A default-language fallback from the CMS would put an English heading on a Persian page.
+  const copy =
+    quoteContent.ok && (locale === "en" || !quoteContent.localeFallback)
+      ? quoteContent.content
+      : localizeContent(locale, FORM_HEADINGS.quote);
 
   /*
    * No `directory` is passed, and that is unchanged behaviour: this route's subject is one focused

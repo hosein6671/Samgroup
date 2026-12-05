@@ -2,6 +2,10 @@
 
 Status: Accepted, 2026-09-11. The owner explicitly approved this recommendation and authorized implementation.
 
+**Accepted amendment, 30 November 2026:**
+[ADR-030](./ADR-030-localized-blog-editorial-content.md) adds a non-default-locale draft/publication
+path. The default-locale decision below remains unchanged; acceptance does not certify deployment.
+
 ## Context
 
 `BlogPost` is the public Prisma-owned article record. Public reads treat `publishedAt` as the visibility boundary, but an already-published article remains visible while editors work on its next revision. Writing edits directly to `BlogPost` would therefore expose incomplete copy before an explicit publish action.

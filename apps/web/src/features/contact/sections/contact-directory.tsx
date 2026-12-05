@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { structuralTranslator, type StructuralFields } from "@/features/content/structural-copy";
 import type { ContactUsContent } from "@sam-group/types";
 
 import {
@@ -7,7 +8,6 @@ import {
   PhoneChannelIcon,
   SocialChannelIcon,
 } from "@/features/site/icons";
-import { translator } from "@/i18n/translate";
 
 function phoneHref(value: string): string {
   return `tel:${value.replace(/[^+\d]/g, "")}`;
@@ -66,13 +66,15 @@ export function ContactDirectory({
   content,
   unavailable = false,
   locale = "en",
+  editorial,
 }: {
   readonly content: ContactUsContent | null;
   readonly locale?: string;
+  readonly editorial?: StructuralFields;
   /** True only when the API or the CMS failed to answer. Never true for an unpublished Global. */
   readonly unavailable?: boolean;
 }): ReactNode {
-  const t = translator(locale);
+  const t = structuralTranslator("contact-page", locale, editorial);
   if (content === null) {
     if (!unavailable) return null;
 

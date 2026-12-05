@@ -38,6 +38,8 @@ export type AuditEntry = {
   actorId?: string;
   subjectId?: string;
   httpStatus?: number;
+  /** Bounded publication metadata; arbitrary request bodies are never accepted. */
+  locale?: string;
 };
 
 export type AuditFilters = {
@@ -71,6 +73,7 @@ export class AuditService {
         actorId: entry.actorId,
         subjectId: entry.subjectId,
         httpStatus: entry.httpStatus,
+        ...(entry.locale ? { metadata: { locale: entry.locale } } : {}),
       },
     });
     this.alerts.observe(entry, context);

@@ -47,6 +47,8 @@ import { LocaleResolutionService } from "../../common/locale/locale-resolution.s
 const KEYS = [
   "home",
   "products-landing",
+  "contact-page",
+  "product-finder",
   "export-logistics",
   "header",
   "footer",
@@ -55,6 +57,7 @@ const KEYS = [
   "customized-solutions",
   "quality-certifications",
   "contact-us",
+  "request-a-quote",
 ];
 export class ContentEditDto {
   /**
@@ -90,8 +93,9 @@ export class CompanyEditorService {
       throw new ServiceUnavailableException("Invalid content response.");
     return result;
   }
-  async faqs(page: number): Promise<ReturnType<typeof withMeta>> {
-    const result = await this.send(`/api/editor/faqs?page=${page}`);
+  async faqs(page: number, locale = "en"): Promise<ReturnType<typeof withMeta>> {
+    const params = new URLSearchParams({ page: String(page), locale });
+    const result = await this.send(`/api/editor/faqs?${params}`);
     if (!Array.isArray(result.items) || typeof result.total !== "number")
       throw new ServiceUnavailableException("Invalid FAQ list.");
     return withMeta(result.items, { total: result.total, page, limit: 20 });
@@ -224,18 +228,22 @@ export class ContentEventsQuery {
   @IsOptional() @IsDateString({ strict: true }) from?: string;
   @IsOptional() @IsDateString({ strict: true }) to?: string;
 }
-export class FaqListQuery {
+export class FaqListQuery extends LocaleQuery {
   @Type(() => Number) @IsInt() @Min(1) @Max(100000) page = 1;
 }
 @Controller("admin/faqs")
 @UseGuards(JwtAuthGuard, RolesGuard)
 @Roles(UserRole.ADMIN, UserRole.CONTENT_MANAGER)
 export class FaqAdminController {
-  constructor(private readonly editor: CompanyEditorService) {}
+  constructor(
+    private readonly editor: CompanyEditorService,
+    private readonly locales: LocaleResolutionService,
+  ) {}
   @Get()
   @Header("Cache-Control", "no-store")
-  list(@Query() query: FaqListQuery): Promise<ReturnType<typeof withMeta>> {
-    return this.editor.faqs(query.page);
+  async list(@Query() query: FaqListQuery): Promise<ReturnType<typeof withMeta>> {
+    const locale = await this.locales.resolve(query.locale);
+    return this.editor.faqs(query.page, locale.code);
   }
 }
 @Controller("admin/content-events")

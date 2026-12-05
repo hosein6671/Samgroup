@@ -181,6 +181,34 @@ export const STRUCTURAL_DEFAULTS = {
       review_products: "Review products",
     },
   },
+  "contact-page": {
+    hero: {
+      eyebrow: "Contact",
+      heading: "Start with the details that shape the answer.",
+      lead: "Product questions, quotations, sample requests, and documentation requests use one enquiry route. Include as much of the requirement as you currently know.",
+      action: "Open the enquiry form",
+    },
+    pathways: {
+      eyebrow: "Choose an enquiry path",
+      heading: "Start with the decision you need to make.",
+    },
+    directory: {
+      eyebrow: "Direct contact",
+      heading: "Reach the right team.",
+      lead: "Use a direct channel for general or sales enquiries, or send the structured form below.",
+    },
+    faq: {
+      eyebrow: "Before you enquire",
+      heading: "A few useful answers.",
+      action: "Browse all questions →",
+    },
+  },
+  "product-finder": {
+    hero: {
+      heading: "Product Finder",
+      lead: "Search by product name, grade, or public specification value, then narrow the published range by product family, buyer segment, or product type. Every selection stays in the address, ready to share, bookmark, or reopen.",
+    },
+  },
   header: {
     brand: {
       name: "SAM GROUP",

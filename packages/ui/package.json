@@ -20,15 +20,15 @@
   },
   "dependencies": {
     "clsx": "2.1.1",
-    "tailwind-merge": "3.6.0"
+    "tailwind-merge": "3.7.3"
   },
   "peerDependencies": {
     "react": "^19.0.0"
   },
   "devDependencies": {
     "@sam-group/tsconfig": "workspace:*",
-    "@types/node": "24.13.3",
-    "@types/react": "19.2.18",
+    "@types/node": "24.19.4",
+    "@types/react": "19.3.3",
     "typescript": "6.0.3"
   }
 }

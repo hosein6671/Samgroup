@@ -124,7 +124,9 @@ function FamilyFallback({
   return (
     <div className="pd-gallery-fallback">
       {FamilyIcon && <FamilyIcon size="xl" />}
-      <p>{productName}</p>
+      <p>
+        <bdi dir="auto">{productName}</bdi>
+      </p>
       <span>{translator(locale)("Product image pending")}</span>
     </div>
   );

@@ -145,7 +145,7 @@ export function ProductCategoryTemplateV2({
           <CategoryFaq {...props} />
         </div>
 
-        <ClosingCta locale={locale} />
+        <ClosingCta locale={locale} copyOverride={content.closingCta} />
       </main>
 
       <SiteFooter locale={locale} />

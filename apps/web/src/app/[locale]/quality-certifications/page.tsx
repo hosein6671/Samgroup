@@ -1,9 +1,11 @@
+import { publishedPageRobots } from "@/features/seo/page-translations";
+import { translatedGlobalAlternates } from "@/features/seo/page-translations";
 import { cache } from "react";
-import { contentText } from "@/i18n/localize-content";
+import { localizeContent, contentText } from "@/i18n/localize-content";
 
 import { QualityExperience } from "@/features/quality/quality-experience";
 import { QualityUnavailable } from "@/features/quality/quality-unavailable";
-import { pageAlternates, structuralAlternates } from "@/features/seo/alternates";
+import { pageAlternates, localePath } from "@/features/seo/alternates";
 import { ROUTES } from "@/features/site/site-routes";
 import { getQualityCertificationsContent } from "@/lib/content";
 
@@ -98,11 +100,21 @@ export async function generateMetadata({
    * `SECONDARY_NAV` renders in the footer) rather than to nothing. It invents no claim: it names
    * the page, which is what a `<title>` is for.
    */
-  const alternates = structuralAlternates(locale, ROUTES.qualityCertifications);
+  const alternates = await translatedGlobalAlternates(
+    "quality-certifications",
+    locale,
+    localePath(locale, ROUTES.qualityCertifications),
+  );
 
-  if (!result.ok) return { title: contentText(locale, QUALITY_TITLE), alternates };
+  if (!result.ok)
+    return {
+      title: contentText(locale, QUALITY_TITLE),
+      alternates,
+      robots: { index: false, follow: false },
+    };
 
-  const { hero, seo } = result.content;
+  const { hero } = result.content;
+  const seo = localizeContent(locale, result.content.seo);
 
   const ogImage = seo.socialImage
     ? {
@@ -121,6 +133,7 @@ export async function generateMetadata({
     : undefined;
 
   return {
+    robots: await publishedPageRobots("quality-certifications", locale, seo),
     title: seo.metaTitle ?? hero.title,
     ...(seo.metaDescription !== null && { description: seo.metaDescription }),
     /*

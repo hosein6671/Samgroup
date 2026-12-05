@@ -1,10 +1,10 @@
 import type { ReactNode } from "react";
+import { structuralTranslator, type StructuralFields } from "@/features/content/structural-copy";
 import type { FaqEntry } from "../products/category/category-contract";
 import { JsonLd } from "../seo/json-ld";
 import { localeHref } from "../site/site-routes";
 import { publishedFaq } from "./published-faq";
 import "./faq.css";
-import { translator } from "@/i18n/translate";
 
 export function Answers({ entries }: { entries: FaqEntry[] }): ReactNode {
   return (
@@ -40,10 +40,16 @@ export function FaqSchema({ entries }: { entries: FaqEntry[] }): ReactNode {
   );
 }
 
-export async function ContactFaq({ locale }: { locale: string }): Promise<ReactNode> {
+export async function ContactFaq({
+  locale,
+  editorial,
+}: {
+  locale: string;
+  editorial?: StructuralFields;
+}): Promise<ReactNode> {
   const entries = await publishedFaq(locale, { contact: "true" });
   if (!entries?.length) return null;
-  const t = translator(locale);
+  const t = structuralTranslator("contact-page", locale, editorial);
   return (
     <section className="fs-sec fq-contact" data-surface="light" id="faq">
       <div className="fs-wrap">

@@ -33,9 +33,9 @@ import type { BlogPostListItemResponse } from "@sam-group/types";
  * rather than to the layout because they describe this page rather than the tree — the proof
  * homepage inherited them from the root layout only because it had no metadata of its own.
  */
-const HOME_TITLE = "Petroleum Products & Lubricants | SAM Group";
+const HOME_TITLE = "Base Oils & Lubricant Supply | SAM Group";
 const HOME_DESCRIPTION =
-  "Explore SAM Group petroleum products, lubricant components, finished lubricants, marine oils, coolants, technical information, and enquiry routes.";
+  "Source base oils, lubricant additives, automotive, industrial and marine lubricants, and coolants through SAM Group, with your technical and supply requirements in view.";
 
 /**
  * Locale-aware homepage metadata.
@@ -53,7 +53,7 @@ export async function generateMetadata({
   const { locale } = await params;
   const canonical = `/${locale}`;
 
-  return {
+  return structuralMetadata("home", locale, {
     title: contentText(locale, HOME_TITLE),
     description: contentText(locale, HOME_DESCRIPTION),
     alternates: { canonical },
@@ -79,7 +79,7 @@ export async function generateMetadata({
       description: contentText(locale, HOME_DESCRIPTION),
       images: ["/images/home/journey-requirement-to-supply.webp"],
     },
-  };
+  });
 }
 
 /* Kept as named constants above so visible copy and social metadata cannot drift independently. */

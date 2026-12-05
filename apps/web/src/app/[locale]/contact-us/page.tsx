@@ -1,4 +1,8 @@
+import { structuralMetadata } from "@/features/content/structural-seo";
+import { translatedGlobalAlternates } from "@/features/seo/page-translations";
 import { Suspense } from "react";
+import type { ComponentProps } from "react";
+import { publishedStructural } from "@/features/content/published-structural";
 import { contentText, localizeContent } from "@/i18n/localize-content";
 import { ContactFaq } from "@/features/faq/answers";
 
@@ -19,7 +23,7 @@ import {
   isInquiryType,
 } from "@/features/forms/inquiry-vocabulary";
 import { getPrivacyPolicyHref } from "@/features/legal/privacy-policy";
-import { structuralAlternates, localePath } from "@/features/seo/alternates";
+import { localePath } from "@/features/seo/alternates";
 import { absoluteUrl, organizationId } from "@/features/seo/site";
 import { ROUTES } from "@/features/site/site-routes";
 import { getActiveLocales } from "@/lib/locales";
@@ -69,10 +73,14 @@ export async function generateMetadata({
   const { locale } = await params;
   const canonical = absoluteUrl(localePath(locale, ROUTES.contactUs));
 
-  return {
+  return structuralMetadata("contact-page", locale, {
     title: contentText(locale, TITLE),
     description: contentText(locale, DESCRIPTION),
-    alternates: structuralAlternates(locale, ROUTES.contactUs),
+    alternates: await translatedGlobalAlternates(
+      "contact-us",
+      locale,
+      localePath(locale, ROUTES.contactUs),
+    ),
     openGraph: {
       type: "website",
       siteName: "SAM Group",
@@ -98,7 +106,7 @@ export async function generateMetadata({
       description: contentText(locale, DESCRIPTION),
       images: ["/images/home/cta-technical-conversation.webp"],
     },
-  };
+  });
 }
 
 export default async function ContactUsPage({
@@ -148,27 +156,77 @@ export default async function ContactUsPage({
   return (
     <>
       <JsonLd data={schema} />
-      <ContactTemplate
-        faq={
-          <Suspense fallback={null}>
-            <ContactFaq locale={locale} />
-          </Suspense>
+      <Suspense
+        fallback={
+          <ContactTemplate
+            faq={
+              <Suspense fallback={null}>
+                <ContactFaq locale={locale} />
+              </Suspense>
+            }
+            locales={locales}
+            locale={locale}
+            copy={localizeContent(
+              locale,
+              inquiryType === SAMPLE_INQUIRY_TYPE ? FORM_HEADINGS.sample : FORM_HEADINGS.general,
+            )}
+            inquiryType={inquiryType}
+            privacyPolicyHref={privacyPolicyHref}
+            product={product}
+            directory={
+              <Suspense fallback={<ContactDirectorySkeleton locale={locale} />}>
+                <ContactDirectorySection locale={locale} />
+              </Suspense>
+            }
+          />
         }
-        locales={locales}
-        locale={locale}
-        copy={localizeContent(
-          locale,
-          inquiryType === SAMPLE_INQUIRY_TYPE ? FORM_HEADINGS.sample : FORM_HEADINGS.general,
-        )}
-        inquiryType={inquiryType}
-        privacyPolicyHref={privacyPolicyHref}
-        product={product}
-        directory={
-          <Suspense fallback={<ContactDirectorySkeleton locale={locale} />}>
-            <ContactDirectorySection locale={locale} />
-          </Suspense>
-        }
-      />
+      >
+        <ContactPageEditorial
+          faq={
+            <Suspense fallback={null}>
+              <ContactFaq locale={locale} />
+            </Suspense>
+          }
+          locales={locales}
+          locale={locale}
+          copy={localizeContent(
+            locale,
+            inquiryType === SAMPLE_INQUIRY_TYPE ? FORM_HEADINGS.sample : FORM_HEADINGS.general,
+          )}
+          inquiryType={inquiryType}
+          privacyPolicyHref={privacyPolicyHref}
+          product={product}
+          directory={
+            <Suspense fallback={<ContactDirectorySkeleton locale={locale} />}>
+              <ContactDirectorySection locale={locale} />
+            </Suspense>
+          }
+        />
+      </Suspense>
     </>
+  );
+}
+
+async function ContactPageEditorial(
+  props: ComponentProps<typeof ContactTemplate>,
+): Promise<ReactNode> {
+  const published = await publishedStructural("contact-page", props.locale);
+  if (!published) return <ContactTemplate {...props} />;
+  const editorial = published.fields;
+  return (
+    <ContactTemplate
+      {...props}
+      editorial={editorial}
+      directory={
+        <Suspense fallback={<ContactDirectorySkeleton locale={props.locale} />}>
+          <ContactDirectorySection locale={props.locale} editorial={editorial} />
+        </Suspense>
+      }
+      faq={
+        <Suspense fallback={null}>
+          <ContactFaq locale={props.locale} editorial={editorial} />
+        </Suspense>
+      }
+    />
   );
 }

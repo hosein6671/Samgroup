@@ -152,7 +152,7 @@ describe("the section maps each API outcome to the right state", () => {
 
       const tree = await ContactDirectorySection({ locale: "ar" });
 
-      expect(textOf(tree)).toContain("cannot be loaded right now");
+      expect(textOf(tree)).toContain("بيانات التواصل المباشر غير متاحة مؤقتًا");
       expect(warn).toHaveBeenCalledTimes(1);
       expect(String(warn.mock.calls.at(0)?.at(0))).toContain("[contact-us]");
     },

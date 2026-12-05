@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 
 import { ROUTES } from "@/features/site/site-routes";
-import { translator } from "@/i18n/translate";
+import { structuralTranslator, type StructuralFields } from "@/features/content/structural-copy";
 
 /**
  * The Product Finder hero — breadcrumb, title, and one neutral sentence about what the tool does.
@@ -35,11 +35,13 @@ import { translator } from "@/i18n/translate";
 export function FinderHero({
   locale,
   children,
+  editorial,
 }: {
   readonly locale: string;
   readonly children?: ReactNode;
+  readonly editorial?: StructuralFields;
 }): ReactNode {
-  const t = translator(locale);
+  const t = structuralTranslator("product-finder", locale, editorial);
   return (
     <section className="fs-sec pf-hero" data-surface="midnight">
       <div className="fs-blueprint" aria-hidden="true" />

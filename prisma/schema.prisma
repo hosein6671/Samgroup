@@ -417,6 +417,7 @@ model AdminAuditEvent {
   event String @db.VarChar(64)
   outcome String @db.VarChar(16)
   httpStatus Int? @map("http_status")
+  metadata Json?
   @@index([occurredAt, id])
   @@index([actorId, occurredAt])
   @@map("admin_audit_events")
@@ -571,6 +572,7 @@ model Product {
   claims         ProductClaim[]
   copy           ProductCopy[]
   editorialDraft ProductEditorialDraft?
+  editorialLocalizations ProductEditorialLocalization[]
   segments       ProductSegment[]
   inquiries      Inquiry[]        @relation("InquiryRelatedProduct")
 
@@ -580,6 +582,21 @@ model Product {
   @@index([categoryId])
   @@index([productTypeId])
   @@map("products")
+}
+
+/// ADR-027: independent drafts and published editorial sections for non-default locales.
+model ProductEditorialLocalization {
+  productId String @map("product_id") @db.Uuid
+  locale String
+  revision Int @default(0)
+  content Json
+  publishedSections Json? @map("published_sections")
+  translationStatus TranslationStatus @default(MACHINE_DRAFT) @map("translation_status")
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+  product Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+  localeRef Locale @relation(fields: [locale], references: [code], onDelete: Restrict, onUpdate: Cascade)
+  @@id([productId, locale])
+  @@map("product_editorial_localizations")
 }
 
 model ProductEditorialDraft {
@@ -1094,11 +1111,28 @@ model BlogPost {
   author         User?               @relation(fields: [authorId], references: [id], onDelete: SetNull)
   tags           BlogPostTag[]
   editorialDraft BlogEditorialDraft?
+  editorialLocalizations BlogEditorialLocalization[]
 
   @@index([categoryId])
   @@index([authorId])
   @@index([publishedAt])
   @@map("blog_posts")
+}
+
+/// ADR-030: independent non-default article drafts; published text stays in ContentTranslation.
+model BlogEditorialLocalization {
+  blogPostId String @map("blog_post_id") @db.Uuid
+  locale String
+  revision Int @default(0)
+  content Json
+  translationStatus TranslationStatus @default(MACHINE_DRAFT) @map("translation_status")
+  publishedAt DateTime? @map("published_at") @db.Timestamptz(6)
+  publishedUpdatedAt DateTime? @map("published_updated_at") @db.Timestamptz(6)
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+  blogPost BlogPost @relation(fields: [blogPostId], references: [id], onDelete: Cascade)
+  localeRef Locale @relation(fields: [locale], references: [code], onDelete: Restrict, onUpdate: Cascade)
+  @@id([blogPostId, locale])
+  @@map("blog_editorial_localizations")
 }
 
 model BlogEditorialDraft {
@@ -1473,6 +1507,8 @@ model Locale {
 
   seoMetaRecords          SeoMeta[]
   contentTranslations     ContentTranslation[]
+  blogEditorialLocalizations BlogEditorialLocalization[]
+  productEditorialLocalizations ProductEditorialLocalization[]
   redirects               Redirect[]
   newsletterSubscriptions NewsletterSubscription[]
 

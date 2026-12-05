@@ -2,6 +2,7 @@ import { cache } from "react";
 import type { StructuralFields, StructuralScope, SeoFields } from "@sam-group/types";
 import { STRUCTURAL_DEFAULTS } from "@sam-group/types/structural-content";
 import { structuralLists } from "@sam-group/types/structural-lists";
+import { hasContentCatalog } from "@/i18n/content-catalogs";
 import { localizeContent } from "@/i18n/localize-content";
 import { STRUCTURAL_FIXTURES, fixtureRow } from "./structural-fixtures";
 import { apiGet } from "@/lib/api-client";
@@ -39,11 +40,18 @@ export const publishedStructural = cache(
         available: boolean;
         content: { fields: StructuralFields; seo?: SeoFields } | null;
       }>(`/content/globals/${scope}`, { locale });
-      if (!result.ok) return locale === "en" ? null : { fields: builtInCopy(scope, locale) };
+      if (!result.ok)
+        return locale === "en" && !hasContentCatalog(locale)
+          ? null
+          : { fields: builtInCopy(scope, locale) };
       if (result.data.available && result.data.content) return result.data.content;
-      return { fields: locale === "en" ? {} : builtInCopy(scope, locale) };
+      return {
+        fields: locale === "en" && !hasContentCatalog(locale) ? {} : builtInCopy(scope, locale),
+      };
     } catch {
-      return locale === "en" ? null : { fields: builtInCopy(scope, locale) };
+      return locale === "en" && !hasContentCatalog(locale)
+        ? null
+        : { fields: builtInCopy(scope, locale) };
     }
   },
 );

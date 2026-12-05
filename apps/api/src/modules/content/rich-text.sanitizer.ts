@@ -1,10 +1,8 @@
 /*
- * `sanitize-html` is pinned to EXACTLY 2.17.5. Do not bump it as part of a dependency sweep.
- *
- * 2.17.6+ depends on `htmlparser2@12`, which is ESM-only, and this application compiles to
- * CommonJS. Tested, not assumed: 2.17.7 fails with "Cannot use import statement outside a module"
- * at require time, which takes the API down at BOOT rather than failing a test. 2.17.5's
- * `htmlparser2@10` ships a dual build with a `require` condition. Full note: TECH_STACK.md §Backend.
+ * sanitize-html loads an ESM parser through CommonJS require(). Keep the Node runtime aligned
+ * with package.json and the Docker images, and verify the emitted CommonJS build at startup
+ * when upgrading this dependency. Older runtime/Jest incompatibilities must not be worked
+ * around by downgrading the sanitizer or its parser past their security fixes.
  */
 import sanitizeHtml from "sanitize-html";
 

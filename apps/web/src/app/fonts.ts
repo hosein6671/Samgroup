@@ -31,7 +31,13 @@
  * names for one typeface.
  */
 
-import { IBM_Plex_Mono, Inter, Inter_Tight, Vazirmatn } from "next/font/google";
+import {
+  IBM_Plex_Mono,
+  Inter,
+  Inter_Tight,
+  Noto_Sans_Devanagari,
+  Vazirmatn,
+} from "next/font/google";
 import localFont from "next/font/local";
 
 const display = Inter_Tight({
@@ -76,6 +82,14 @@ const persian = localFont({
   preload: false,
 });
 
+// Unicode subsets and preload:false keep Hindi assets off pages without Devanagari text.
+const hindi = Noto_Sans_Devanagari({
+  subsets: ["devanagari", "latin", "latin-ext"],
+  variable: "--font-hi-src",
+  display: "swap",
+  preload: false,
+});
+
 const rtl = Vazirmatn({
   subsets: ["arabic", "latin"],
   variable: "--font-rtl-src",
@@ -90,4 +104,4 @@ const rtl = Vazirmatn({
  * some of them and not the others — which is the failure the old single layout could not have, and two layouts
  * can.
  */
-export const FONT_VARIABLES = `${display.variable} ${body.variable} ${mono.variable} ${persian.variable} ${rtl.variable}`;
+export const FONT_VARIABLES = `${display.variable} ${body.variable} ${mono.variable} ${persian.variable} ${rtl.variable} ${hindi.variable}`;

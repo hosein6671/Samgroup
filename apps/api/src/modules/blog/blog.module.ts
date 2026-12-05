@@ -1,3 +1,4 @@
+import { BlogTranslationsService } from "./blog-translations.service";
 import { Module } from "@nestjs/common";
 
 import { ContentTranslationModule } from "../../common/content/content-translation.module";
@@ -23,11 +24,8 @@ import { BlogPostsService } from "./blog-posts.service";
  * touches the CMS, and it must not gain a Payload dependency without a decision that changes that
  * ownership.
  *
- * `BlogPostsService` is deliberately unexported. `GET /pages/insights` (§2.5) and
- * `GET /pages/home`'s "3 latest posts" will both consume it, and both are unbuilt — exporting ahead
- * of a consumer invites exactly the direct cross-module table access ARCHITECTURE.md §Modules
- * prevents. `/seo/sitemap-entries` does not enumerate blog posts either, and adding them is that
- * module's gate rather than a side effect of this one.
+ * `BlogPostsService` exports publication evidence to the SEO module through the
+ * ADR-030 sitemap candidate interface. SEO never reads Blog-owned tables directly.
  *
  * Admin editing consumes SEO and owner-scoped Media service interfaces. The Blog module does not
  * query either module's tables directly, and media ownership is always fixed to BlogPost.
@@ -43,6 +41,7 @@ import { BlogPostsService } from "./blog-posts.service";
     MediaModule,
   ],
   controllers: [BlogPostsController, BlogAdminController],
-  providers: [BlogPostsService, BlogAdminService],
+  providers: [BlogPostsService, BlogAdminService, BlogTranslationsService],
+  exports: [BlogPostsService],
 })
 export class BlogModule {}

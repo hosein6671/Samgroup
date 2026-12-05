@@ -202,7 +202,10 @@ export type ProductEditorialSections = {
 };
 
 export type ProductDetailResponse = {
-  /** Published English editorial content only; absent until first publication. */
+  /** Published editorial snapshot, with its actual language; absent until first publication. */
+  /** Actual language of the published editorial snapshot; may be the default on fallback. */
+  editorialLocale?: string;
+  editorialDirection?: "ltr" | "rtl";
   editorial?: ProductEditorialSections;
   id: string;
   name: string;

@@ -3,6 +3,8 @@ import { ApiException } from "../../common/http/api.exception";
 import { ErrorCode } from "../../common/http/error-code";
 import { PrismaService } from "../../prisma/prisma.service";
 
+import { BlogTranslationsService } from "./blog-translations.service";
+import type { SeoService } from "../seo/seo.service";
 import { BlogPostsService } from "./blog-posts.service";
 
 import type { ResolvedLocale } from "../../common/locale/resolved-locale";
@@ -51,13 +53,31 @@ function createService(): Stubs {
   const prisma = {
     blogPost: { count: postCount, findMany: postFindMany, findFirst: postFindFirst },
     blogCategory: { findUnique: categoryFindUnique },
-    contentTranslation: { findMany: translationFindMany, findFirst: translationFindFirst },
+    contentTranslation: {
+      findMany: async (args: { select?: { locale?: boolean } }) => {
+        const rows = await translationFindMany(args);
+        return args.select?.locale
+          ? rows.map((row: Record<string, unknown>) => ({
+              locale: "fa",
+              translationStatus: "MACHINE_DRAFT",
+              ...row,
+            }))
+          : rows;
+      },
+      findFirst: translationFindFirst,
+    },
+    blogEditorialLocalization: { findMany: jest.fn().mockResolvedValue([]) },
   } as unknown as PrismaService;
 
   return {
     // The real translation service, not a stub: it owns the translation queries these tests assert
     // on, and stubbing it would leave those assertions checking nothing.
-    service: new BlogPostsService(prisma, new ContentTranslationService(prisma)),
+    service: new BlogPostsService(
+      prisma,
+      new ContentTranslationService(prisma),
+      { buildFor: jest.fn().mockResolvedValue({ alternates: [] }) } as unknown as SeoService,
+      new BlogTranslationsService(prisma),
+    ),
     postCount,
     postFindMany,
     postFindFirst,
@@ -211,6 +231,25 @@ describe("BlogPostsService.findAll — the category filter", () => {
 });
 
 describe("BlogPostsService.findAll — localization", () => {
+  it("does not require a translated slug when the title is translated", async () => {
+    const { service, translationFindMany } = createService();
+    translationFindMany.mockResolvedValue([
+      { entityId: POST_ROW.id, field: "title", value: "عنوان" },
+    ]);
+    const result = await service.findAll(FA, {});
+    expect(result.localeFallback).toBe(false);
+    expect(result.posts[0]?.slug).toBe(POST_ROW.slug);
+  });
+  it("treats legacy blank titles and slugs as absent", async () => {
+    const { service, translationFindMany } = createService();
+    translationFindMany.mockResolvedValue([
+      { entityId: POST_ROW.id, field: "title", value: " " },
+      { entityId: POST_ROW.id, field: "slug", value: "" },
+    ]);
+    const result = await service.findAll(FA, {});
+    expect(result.localeFallback).toBe(true);
+    expect(result.posts[0]).toMatchObject({ title: POST_ROW.title, slug: POST_ROW.slug });
+  });
   it("issues no translation query in the default locale", async () => {
     const { service, translationFindMany } = createService();
 

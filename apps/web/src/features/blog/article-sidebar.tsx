@@ -29,10 +29,12 @@ function articleHref(locale: string, slug: string): string {
  */
 export function ArticleSidebar({
   toc,
+  tocLocale,
   recentPosts,
   locale,
 }: {
   readonly toc: readonly TocEntry[];
+  readonly tocLocale?: string;
   readonly recentPosts: readonly BlogPostListItemResponse[];
   readonly locale: string;
 }): ReactNode {
@@ -45,7 +47,9 @@ export function ArticleSidebar({
           <ol>
             {toc.map((entry) => (
               <li key={entry.id} data-depth={entry.depth}>
-                <a href={`#${entry.id}`}>{entry.text}</a>
+                <a href={`#${entry.id}`} lang={tocLocale} dir="auto">
+                  {entry.text}
+                </a>
               </li>
             ))}
           </ol>

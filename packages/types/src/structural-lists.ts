@@ -608,6 +608,33 @@ export const STRUCTURAL_LISTS = {
       },
     ],
   },
+  "contact-page": {
+    pathways: [
+      {
+        source: "0",
+        title: "Product information",
+        detail:
+          "Identify a family, product, grade, application, or document needed for evaluation.",
+      },
+      {
+        source: "1",
+        title: "Request a quote",
+        detail: "Define product, quantity, packaging, destination, and trade-term context.",
+      },
+      {
+        source: "2",
+        title: "Sample request",
+        detail:
+          "Name the product and intended evaluation so the request can be reviewed in context.",
+      },
+      {
+        source: "3",
+        title: "Export & logistics",
+        detail:
+          "Share the destination, preferred packaging, shipment basis, and known constraints.",
+      },
+    ],
+  },
   "products-landing": {
     finder_facets: [
       {
@@ -808,6 +835,7 @@ export function projectStructuralLists(
   value: unknown,
 ): Record<string, Record<string, string>[]> | null {
   const blueprint = structuralLists(scope);
+  if (Object.keys(blueprint).length === 0 && (value === undefined || value === null)) return {};
   if (!value || typeof value !== "object" || Array.isArray(value)) return null;
   const data = value as Record<string, unknown>,
     result: Record<string, Record<string, string>[]> = {};

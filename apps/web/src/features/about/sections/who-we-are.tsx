@@ -80,7 +80,9 @@ export function AboutWhoWeAre({
             </div>
             <p className="ab-who-tally">
               <span className="ab-who-tally-num fs-tnum">{ordinal(locale, familyCount)}</span>
-              <span className="ab-who-tally-label">{t("Product families produced directly")}</span>
+              <span className="ab-who-tally-label">
+                {whoWeAre.familyCountLabel ?? t("Product families produced directly")}
+              </span>
             </p>
           </header>
         )}

@@ -1,5 +1,9 @@
 import "server-only";
 
+import enContent from "./messages/en.content.json";
+import arContent from "./messages/ar.content.json";
+import hiContent from "./messages/hi.content.json";
+import frContent from "./messages/fr.content.json";
 import faContent from "./messages/fa.content.json";
 
 import type { Catalog } from "./catalogs";
@@ -13,7 +17,11 @@ import type { Catalog } from "./catalogs";
  * props from its server parent instead.
  */
 export const CONTENT_CATALOGS: Readonly<Record<string, Catalog>> = {
+  en: enContent,
   fa: faContent,
+  ar: arContent,
+  hi: hiContent,
+  fr: frContent,
 };
 
 const EMPTY: Catalog = {};

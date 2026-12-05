@@ -1,3 +1,4 @@
+import { localizeContent } from "@/i18n/localize-content";
 import type { Metadata } from "next";
 import type { SeoFields } from "@sam-group/types";
 import { isIndexingEnabled } from "@/features/seo/indexing";
@@ -10,6 +11,7 @@ export function categoryMetadata(
   seo?: SeoFields,
   unavailable = false,
 ): Metadata {
+  if (seo) seo = localizeContent(locale, seo);
   const canonical = seo?.canonicalUrl || `/${locale}/products/${content.familyId}`;
   const title = seo?.metaTitle || content.meta.title;
   const description = seo?.metaDescription || content.meta.description;

@@ -8,6 +8,8 @@ import { ContentTranslationService } from "../../common/content/content-translat
 import { LocaleResolutionService } from "../../common/locale/locale-resolution.service";
 import { PrismaService } from "../../prisma/prisma.service";
 import { CategoriesService } from "../catalog/categories.service";
+import { BlogPostsService } from "../blog/blog-posts.service";
+import { ProductsService } from "../catalog/products.service";
 
 import type { SitemapEntryResponse } from "./dto/sitemap-entry.response";
 
@@ -25,16 +27,8 @@ import type { SitemapEntryResponse } from "./dto/sitemap-entry.response";
  *   English segments in `apps/web`'s route tree (FRONTEND_ARCHITECTURE.md §2) and exist in no
  *   table. Listing them here would mean hardcoding the frontend's routes into the API, and a
  *   page added to `apps/web` would then be silently missing from the sitemap.
- * - **Products.** FRONTEND_ARCHITECTURE.md §1, confirmed against SITE_STRUCTURE.md's sitemap
- *   sheet, settles that product category pages are single-level: there is no `[productSlug]`
- *   route, and grades are sections within a category page. A product entry would name a URL
- *   that returns 404. `GET /products/:slug` still exists for the Product Finder and the future
- *   admin surface — an API resource is not automatically an indexable page.
- * - **Blog posts and Payload pages.** Both are indexable and both belong here eventually, but
- *   `blog_posts` has no owning module yet and ARCHITECTURE.md §Modules forbids this one from
- *   reading it, while the Payload half arrives with the Content module. Adding either is
- *   additive: `ContentEntityType` already carries `BlogPost`, and the response shape does not
- *   change.
+ * Product and Blog candidates arrive through their owning service interfaces.
+ * SEO applies its own publication policies without reading their database models.
  */
 @Injectable()
 export class SitemapService {
@@ -44,6 +38,8 @@ export class SitemapService {
     private readonly translations: ContentTranslationService,
     private readonly localeResolution: LocaleResolutionService,
     private readonly categoryContent: CategoryContentService,
+    private readonly products: ProductsService,
+    private readonly blog: BlogPostsService,
   ) {}
 
   /**
@@ -67,9 +63,11 @@ export class SitemapService {
       this.localeResolution.resolve(),
     ]);
 
-    if (candidates.length === 0) {
-      return [];
-    }
+    const [productEntries, blogEntries] = await Promise.all([
+      this.productEntries(locale.defaultCode),
+      this.blogEntries(locale.defaultCode),
+    ]);
+    if (candidates.length === 0) return [...productEntries, ...blogEntries];
 
     const entityIds = candidates.map((candidate) => candidate.id);
 
@@ -120,14 +118,73 @@ export class SitemapService {
 
     // Both source queries are ordered, so the result is already deterministic without a sort:
     // entities by id, and within an entity the default locale followed by the rest by code.
-    return entries.flatMap((entry) => {
-      const policy = entry.locale === "en" ? policies.get(entry.slug) : undefined;
-      if (policy)
-        return policy.robotsIndex
-          ? [{ ...entry, ...(policy.canonicalUrl ? { canonicalUrl: policy.canonicalUrl } : {}) }]
-          : [];
-      return excluded.has(pairKey(entry.entityId, entry.locale)) ? [] : [entry];
+    return [
+      ...entries.flatMap((entry) => {
+        const policy = entry.locale === "en" ? policies.get(entry.slug) : undefined;
+        if (policy)
+          return policy.robotsIndex
+            ? [{ ...entry, ...(policy.canonicalUrl ? { canonicalUrl: policy.canonicalUrl } : {}) }]
+            : [];
+        return excluded.has(pairKey(entry.entityId, entry.locale)) ? [] : [entry];
+      }),
+      ...productEntries,
+      ...blogEntries,
+    ];
+  }
+
+  private async blogEntries(defaultCode: string): Promise<SitemapEntryResponse[]> {
+    const candidates = await this.blog.findSitemapCandidates(defaultCode);
+    if (!candidates.length) return [];
+    const policies = await this.prisma.seoMeta.findMany({
+      where: {
+        entityType: ContentEntityType.BlogPost,
+        entityId: { in: [...new Set(candidates.map((row) => row.id))] },
+      },
+      select: { entityId: true, locale: true, robotsIndex: true, canonicalUrl: true },
     });
+    const byPair = new Map(policies.map((row) => [`${row.entityId}:${row.locale}`, row]));
+    return candidates.flatMap((row) => {
+      const policy = byPair.get(`${row.id}:${row.locale}`);
+      if (policy?.robotsIndex === false) return [];
+      return [
+        {
+          entityType: ContentEntityType.BlogPost,
+          entityId: row.id,
+          locale: row.locale,
+          slug: row.slug,
+          lastModified: row.lastModified,
+          ...(policy?.canonicalUrl ? { canonicalUrl: policy.canonicalUrl } : {}),
+        },
+      ];
+    });
+  }
+
+  private async productEntries(defaultCode: string): Promise<SitemapEntryResponse[]> {
+    const candidates = await this.products.findEditorialSitemapCandidates(defaultCode);
+    if (!candidates.length) return [];
+    const policies = await this.prisma.seoMeta.findMany({
+      where: {
+        entityType: ContentEntityType.Product,
+        entityId: { in: candidates.map((row) => row.id) },
+      },
+      select: { entityId: true, locale: true, robotsIndex: true, canonicalUrl: true },
+    });
+    const byPair = new Map(policies.map((row) => [`${row.entityId}:${row.locale}`, row]));
+    return candidates.flatMap((row) =>
+      row.locales.flatMap((code) => {
+        const policy = byPair.get(`${row.id}:${code}`);
+        if (policy?.robotsIndex === false) return [];
+        return [
+          {
+            entityType: ContentEntityType.Product,
+            entityId: row.id,
+            locale: code,
+            slug: row.slug,
+            ...(policy?.canonicalUrl ? { canonicalUrl: policy.canonicalUrl } : {}),
+          },
+        ];
+      }),
+    );
   }
 
   /**

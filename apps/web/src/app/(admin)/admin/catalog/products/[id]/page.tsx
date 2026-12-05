@@ -1,3 +1,4 @@
+import { getActiveLocales } from "@/lib/locales";
 import Link from "next/link";
 import { randomUUID } from "node:crypto";
 import { redirect } from "next/navigation";
@@ -17,8 +18,10 @@ export const dynamic = "force-dynamic";
 export const metadata = { title: "Edit product · SAM Group Admin" };
 export default async function ProductEditorPage({
   params,
+  searchParams,
 }: {
   params: Promise<{ id: string }>;
+  searchParams: Promise<{ locale?: string }>;
 }): Promise<ReactNode> {
   const access = await requireAdminAccess("content");
   if (access.state !== "authorized")
@@ -28,6 +31,26 @@ export default async function ProductEditorPage({
       </AdminShell>
     );
   const { id } = await params;
+  const locales = await getActiveLocales();
+  const query = await searchParams;
+  const selected =
+    locales.find((item) => item.code === query.locale) ?? locales.find((item) => item.isDefault);
+  if (!selected) throw new Error("No default locale is available.");
+  const editLocale = selected.isDefault ? undefined : selected.code;
+  const schema = selected.isDefault
+    ? PRODUCT_EDITOR_SCHEMA
+    : [
+        ...PRODUCT_EDITOR_SCHEMA.filter((field) => field.name !== "name"),
+        {
+          name: "translationStatus",
+          label: "Translation review",
+          type: "select",
+          options: [
+            { label: "Machine draft / awaiting review", value: "machine_draft" },
+            { label: "Human reviewed", value: "human_reviewed" },
+          ],
+        },
+      ];
   const token = await getAdminAccessToken();
   if (!token) redirect(SESSION_END_PATH);
   const result = await apiGet<{
@@ -35,7 +58,9 @@ export default async function ProductEditorPage({
     slug: string;
     category: string;
     fields: Record<string, unknown>;
-  }>(`/admin/products/${encodeURIComponent(id)}`, {}, { accessToken: token });
+  }>(`/admin/products/${encodeURIComponent(id)}`, editLocale ? { locale: editLocale } : {}, {
+    accessToken: token,
+  });
   const images = await apiGet<ProductMediaItem[]>(
     `/admin/products/${encodeURIComponent(id)}/images`,
     {},
@@ -53,14 +78,29 @@ export default async function ProductEditorPage({
           All products
         </Link>
       </p>
+      <nav className="ad-content-locales" aria-label="Product content language">
+        <ul>
+          {locales.map((item) => (
+            <li key={item.code}>
+              <a
+                href={`/admin/catalog/products/${encodeURIComponent(id)}?locale=${item.code}`}
+                aria-current={item.code === selected.code ? "page" : undefined}
+                lang={item.code}
+              >
+                {item.nativeName}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
       {result.ok && typeof result.data.revision === "string" && result.data.fields ? (
         <>
           <p className="ad-note">
-            {result.data.category} · English content. Drafts stay private until published. Product
-            URLs and technical approvals are unchanged by this editor.
+            {result.data.category} · {selected.name} content. Drafts stay private until published.
+            Product URLs and technical approvals are unchanged by this editor.
           </p>
           <p>
-            <Link className="ad-link" href={`/en/products/${result.data.slug}`}>
+            <Link className="ad-link" href={`/${selected.code}/products/${result.data.slug}`}>
               View published product
             </Link>
           </p>
@@ -69,12 +109,17 @@ export default async function ProductEditorPage({
             productId={id}
             initial={segments.ok ? segments.data : { assigned: [], available: [] }}
           />
+          {!selected.isDefault && (
+            <p className="ad-note">Product name: {String(result.data.fields.name ?? "")}</p>
+          )}
           <ContentForm
+            key={`${id}:${selected.code}`}
+            locale={editLocale}
             pageKey={id}
             resource="product"
             revision={result.data.revision}
             operationId={randomUUID()}
-            schema={PRODUCT_EDITOR_SCHEMA}
+            schema={schema}
             initial={result.data.fields}
           />
         </>

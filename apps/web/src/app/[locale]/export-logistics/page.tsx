@@ -30,7 +30,7 @@ export async function generateMetadata({
    * it as a Persian or Arabic version would be a false signal — see `features/seo/alternates.ts`.
    */
   const canonical = absoluteUrl(localePath(locale, ROUTES.exportLogistics));
-  return {
+  return structuralMetadata("export-logistics", locale, {
     title: contentText(locale, TITLE),
     description: contentText(locale, DESCRIPTION),
     alternates: structuralAlternates(locale, ROUTES.exportLogistics),
@@ -59,7 +59,7 @@ export async function generateMetadata({
       description: contentText(locale, DESCRIPTION),
       images: ["/images/home/network-export-logistics.webp"],
     },
-  };
+  });
 }
 
 export default async function ExportLogisticsPage({

@@ -42,5 +42,6 @@ describe("shared FAQ publication boundary", () => {
     expect((await publishedCategoryContent(content, "en")).faq).toBe(content.faq);
     get.mockResolvedValueOnce(category).mockResolvedValueOnce(reply([]));
     expect((await publishedCategoryContent(content, "en")).faq).toEqual([]);
+    expect(get).not.toHaveBeenCalledWith("/locales");
   });
 });

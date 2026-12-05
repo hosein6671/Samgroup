@@ -215,7 +215,7 @@ describe("/{locale}/about-us", () => {
       const note = elementsOf(tree).find((element) => element.props.role === "note");
 
       expect(note).toBeDefined();
-      expect(textOf(tree)).toContain("has not been translated into this language");
+      expect(textOf(tree)).toContain("لم تُترجَم هذه الصفحة إلى العربية بعد");
     });
 
     it("leaves the content unannotated when the requested locale is translated", async () => {
@@ -303,7 +303,9 @@ describe("/{locale}/about-us", () => {
     it("is empty rather than invented when there is no content", async () => {
       getAboutUsContent.mockResolvedValue({ ok: false, reason: "not-configured" });
 
-      await expect(generateMetadata({ params: params() })).resolves.toEqual({});
+      await expect(generateMetadata({ params: params() })).resolves.toEqual({
+        robots: { index: false, follow: false },
+      });
     });
   });
 });

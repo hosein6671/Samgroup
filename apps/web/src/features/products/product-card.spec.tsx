@@ -82,9 +82,22 @@ describe("ProductCard — the reserved media area", () => {
     expect(hrefsIn(html)).toEqual(["/fa/products/sam-demo-engine-oil-5w-30"]);
     // the name is still the link's accessible text, not the media area
     expect(html).toMatch(
-      /<a class="pl-card-link" href="\/fa\/products\/sam-demo-engine-oil-5w-30">SAM Demo Engine Oil 5W-30<\/a>/,
+      /<a class="pl-card-link" href="\/fa\/products\/sam-demo-engine-oil-5w-30"><bdi dir="auto">SAM Demo Engine Oil 5W-30<\/bdi><\/a>/,
     );
   });
+
+  it.each(["fa", "ar"])(
+    "isolates Latin grade names inside the %s layout without changing them",
+    (locale) => {
+      const name = "CI-4, CH-4, CF-4, CD, SC/CC Engine oil additive";
+      const html = renderHtml(<ProductCard product={product({ name })} locale={locale} />);
+      expect(html).toContain(`<bdi dir="auto">${name}</bdi>`);
+      const persian = renderHtml(
+        <ProductCard product={product({ name: "افزودنی روغن موتور CI-4" })} locale={locale} />,
+      );
+      expect(persian).toContain('<bdi dir="auto">افزودنی روغن موتور CI-4</bdi>');
+    },
+  );
 
   it("still omits the summary when the row has no description", () => {
     const html = renderHtml(

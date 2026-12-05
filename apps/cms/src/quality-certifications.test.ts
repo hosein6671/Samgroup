@@ -585,7 +585,7 @@ describe("what this gate did not add", () => {
 
     assert.match(
       config,
-      /globals:\s*\[\s*AboutUs,\s*CustomizedSolutions,\s*QualityCertifications,\s*ContactUs,\s*FaqPage,\s*\.\.\.StructuralPages,?\s*\]/,
+      /globals:\s*\[\s*AboutUs,\s*CustomizedSolutions,\s*QualityCertifications,\s*ContactUs,\s*FaqPage,\s*RequestAQuote,\s*\.\.\.StructuralPages,?\s*\]/,
     );
   });
 

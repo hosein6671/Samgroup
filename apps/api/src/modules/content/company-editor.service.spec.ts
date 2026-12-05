@@ -19,6 +19,14 @@ describe("company editor gateway", () => {
     );
     expect(global.fetch).not.toHaveBeenCalled();
   });
+  it("loads FAQ titles in the requested language rather than English", async () => {
+    const fetchMock = jest
+      .fn()
+      .mockResolvedValue(new Response(JSON.stringify({ items: [], total: 0 }), { status: 200 }));
+    global.fetch = fetchMock;
+    await new CompanyEditorService(config).faqs(2, "fa");
+    expect(fetchMock.mock.calls[0][0]).toBe("http://cms.internal/api/editor/faqs?page=2&locale=fa");
+  });
   it("uses independent server credentials and the authorized actor", async () => {
     const fetchMock = jest
       .fn()

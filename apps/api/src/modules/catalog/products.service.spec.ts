@@ -921,7 +921,7 @@ describe("ProductsService.findAll — localization", () => {
 });
 
 describe("ProductsService.findBySlug", () => {
-  it("serves only the published section snapshot and only in English", async () => {
+  it("serves only the published snapshot and identifies its language on fallback", async () => {
     const { service, productFindUnique } = createService();
     const publishedSections = {
       applications: [{ title: "Published", description: "Published detail" }],
@@ -946,7 +946,11 @@ describe("ProductsService.findBySlug", () => {
         }),
       }),
     );
-    expect((await service.findBySlug("sn-500", FA)).product).not.toHaveProperty("editorial");
+    expect((await service.findBySlug("sn-500", FA)).product).toMatchObject({
+      editorial: publishedSections,
+      editorialLocale: "en",
+      editorialDirection: "ltr",
+    });
   });
   it("reads the slug off the row itself for the default locale", async () => {
     const { service, productFindUnique, translationFindFirst } = createService();

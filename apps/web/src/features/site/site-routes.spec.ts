@@ -396,7 +396,7 @@ describe("isNavHrefActive", () => {
   it("marks exactly one item on each primary destination", () => {
     expect(activeLabels(ROUTES.aboutUs)).toEqual(["About Us"]);
     expect(activeLabels(ROUTES.products)).toEqual(["Products"]);
-    expect(activeLabels(ROUTES.customizedSolutions)).toEqual(["Customized Solutions"]);
+    expect(activeLabels(ROUTES.customizedSolutions)).toEqual(["Custom supply"]);
     expect(activeLabels(ROUTES.exportLogistics)).toEqual(["Export & Logistics"]);
     expect(activeLabels(ROUTES.contactUs)).toEqual(["Contact Us"]);
   });

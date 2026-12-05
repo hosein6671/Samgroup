@@ -160,6 +160,14 @@ export const AboutUs: GlobalConfig = {
       name: "whoWeAre",
       type: "group",
       fields: [
+        {
+          name: "familyCountLabel",
+          label: "Product family count label",
+          type: "text",
+          localized: true,
+          maxLength: 300,
+          admin: { description: "Label only; the product family count is computed automatically." },
+        },
         { name: "heading", type: "text", localized: true },
         { name: "body", type: "richText", localized: true, ...safeLinksRichText },
         /*

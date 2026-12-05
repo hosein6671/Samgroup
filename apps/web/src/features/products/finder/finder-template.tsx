@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import type { ReactNode } from "react";
+import type { StructuralFields } from "@sam-group/types";
 
 /*
  * The same stylesheet arrangement the category and detail templates use, and for the same stated
@@ -64,6 +65,7 @@ export function ProductFinderTemplate({
   locales,
   query,
   products,
+  editorial,
 }: {
   /** The active locale segment. Half of every link this page emits. */
   readonly locale: string;
@@ -72,13 +74,14 @@ export function ProductFinderTemplate({
   readonly query: FinderQuery;
   /** Created by the route and deliberately un-awaited — see the boundary note above. */
   readonly products: Promise<ProductListResult>;
+  readonly editorial?: StructuralFields;
 }): ReactNode {
   return (
     <div data-brand="flagship">
       <SiteNav locale={locale} locales={locales} />
 
       <main id="main-content">
-        <FinderHero locale={locale}>
+        <FinderHero locale={locale} editorial={editorial}>
           <FinderSearch locale={locale} query={query} />
         </FinderHero>
 

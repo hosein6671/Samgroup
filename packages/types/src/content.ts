@@ -106,6 +106,7 @@ export type AboutUsHero = {
 };
 
 export type AboutUsWhoWeAre = {
+  familyCountLabel?: string;
   heading: string | null;
   /**
    * The section's prose as HTML, **sanitized server-side by NestJS before it is served** — the same
@@ -266,6 +267,25 @@ export type ContactUsContent = {
 /** `GET /content/globals/contact-us`. */
 export type ContactUsResponse = ContentGlobalResponse<ContactUsContent>;
 
+/* --------------------------------------------------- Request a Quote */
+
+/**
+ * The three text fields the "Request a Quote" route's heading section renders — the same shape
+ * as the route's own hardcoded fallback (`FORM_HEADINGS.quote` in `apps/web`), so an unpublished
+ * Global and a published one produce the identical page structure.
+ *
+ * No image field: the Global that backs this has an optional one, but the route has no figure
+ * slot to render it in yet, so nothing here exposes it until a frontend gate adds one.
+ */
+export type RequestAQuoteContent = {
+  eyebrow: string;
+  heading: string;
+  lead: string;
+};
+
+/** `GET /content/globals/request-a-quote`. */
+export type RequestAQuoteResponse = ContentGlobalResponse<RequestAQuoteContent>;
+
 /* -------------------------------------------------- Customized Solutions */
 
 /**
@@ -335,6 +355,8 @@ export type CustomizedSolutionsProcess = {
  * as unavailable rather than served headless.
  */
 export type CustomizedSolutionsContent = {
+  /** Optional page prose; submission fields and consent remain code-owned. */
+  scope?: { eyebrow: string | null; heading: string | null; lead: string | null };
   hero: CustomizedSolutionsHero;
   introduction: CustomizedSolutionsIntroduction | null;
   capabilities: CustomizedSolutionsCapability[];

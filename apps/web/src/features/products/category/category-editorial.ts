@@ -4,6 +4,12 @@ import { translator } from "@/i18n/translate";
 /** Same projection initializes the editor and overlays published narrative. */
 export function categoryEditorDefaults(content: ProductCategoryContent): Record<string, unknown> {
   return {
+    heroPrimaryLabel: content.hero.primary.label,
+    heroSecondaryLabel: content.hero.secondary.label,
+    closingEyebrow: content.closingCta?.eyebrow ?? "",
+    closingHeading: content.closingCta?.heading ?? "",
+    closingDescription: content.closingCta?.description ?? "",
+    closingActionLabel: content.closingCta?.label ?? "",
     useSharedFaq: false,
     useEditorialApplications: false,
     applicationsHeading: content.applications?.heading ?? "Applications",
@@ -34,6 +40,23 @@ export function overlayCategoryEditorial(
     typeof value[key] === "string" && value[key].trim() ? value[key] : fallback;
   return {
     ...content,
+    ...(["closingEyebrow", "closingHeading", "closingDescription", "closingActionLabel"].some(
+      (key) => typeof value[key] === "string" && value[key].trim(),
+    )
+      ? {
+          closingCta: {
+            ...content.closingCta,
+            ...Object.fromEntries(
+              Object.entries({
+                eyebrow: value.closingEyebrow,
+                heading: value.closingHeading,
+                description: value.closingDescription,
+                label: value.closingActionLabel,
+              }).filter(([, v]) => typeof v === "string" && v.trim()),
+            ),
+          },
+        }
+      : {}),
     ...(value.useEditorialApplications === true
       ? {
           applications:
@@ -57,6 +80,14 @@ export function overlayCategoryEditorial(
     hero: {
       ...content.hero,
       headline: text("heroTitle", content.hero.headline),
+      primary: {
+        ...content.hero.primary,
+        label: text("heroPrimaryLabel", content.hero.primary.label),
+      },
+      secondary: {
+        ...content.hero.secondary,
+        label: text("heroSecondaryLabel", content.hero.secondary.label),
+      },
       lead: text("heroSupportingText", content.hero.lead),
     },
     overview: {

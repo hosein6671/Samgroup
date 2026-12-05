@@ -2,14 +2,30 @@
 
 ## Status
 
-**Proposed, 27 October 2026.** The owner asked for this ADR on 27 October 2026, so that Persian
-product content can be authored, stored, published and imported. It is not accepted until the owner
-explicitly approves it. Approval of this document does not approve its implementation; code,
-migrations and the import script are separate approval gates (`CLAUDE.md` §4).
+**Accepted, 30 November 2026; proposed 27 October 2026.** The owner approved this proposal
+and ADR-029, then explicitly instructed local technical implementation. Production migration
+execution, content imports/publication and deployment remain separately authorized operations.
 
-**Amends, if accepted:** ADR-024, which gains a locale dimension for product content. Nothing in
+**Amends:** ADR-024, which gains a locale dimension for product content. Nothing in
 ADR-001 to ADR-026 is superseded. ADR-019 stays authoritative where an approved `product_copy` row
 exists.
+
+### Five-language preparation clarification, 30 November 2026
+
+The owner authorized preparation for `en`, `fa`, `ar`, `hi` and `fr` in
+[ADR-029](./ADR-029-five-language-technical-readiness.md), then approved both proposals and
+instructed local technical implementation. Acceptance does not certify implementation.
+
+Its non-default-locale design applies equally to Arabic, Hindi and French after coordinated locale
+provisioning. Completed Persian content is the editorial input for translation into the other four
+languages; English remains the platform default and the Admin source-reference behavior is
+unchanged. English copy continues through the default-locale editorial path.
+
+The live counts and missing-capability table below are the dated 27 October inspection, not a new
+production audit. New preparation must reconcile them with the current code and deployed schema.
+The locale-aware Product path and the separate Payload supported-locale expansion are both required
+before five-language technical readiness can be claimed. Neither prepares translated Product names,
+slugs or technical data, which remain outside this ADR's scope.
 
 ## Context
 

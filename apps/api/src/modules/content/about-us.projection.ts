@@ -208,7 +208,14 @@ function whoWeAreOf(doc: Record<string, unknown>): AboutUsWhoWeAre | null {
     return null;
   }
 
-  return { heading, bodyHtml, positions, figure: sectionFigure };
+  const familyCountLabel = text(source.familyCountLabel);
+  return {
+    heading,
+    bodyHtml,
+    positions,
+    figure: sectionFigure,
+    ...(familyCountLabel ? { familyCountLabel } : {}),
+  };
 }
 
 function expertiseOf(doc: Record<string, unknown>): AboutUsExpertise | null {

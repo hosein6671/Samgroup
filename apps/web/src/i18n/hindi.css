@@ -1,0 +1,16 @@
+/* Devanagari needs joined glyphs, zero tracking and room above the headline baseline. */
+html[lang="hi"],
+html[lang="hi"] [data-brand="flagship"] {
+  --font-display: var(--font-hi-src), var(--font-display-src), sans-serif;
+  --font-text: var(--font-hi-src), var(--font-body-src), sans-serif;
+  --font-technical: var(--font-hi-src), var(--font-mono-src), monospace;
+}
+
+html[lang="hi"] [data-brand="flagship"] :is(h1, h2, h3) {
+  line-height: 1.3;
+  letter-spacing: 0;
+}
+
+html[lang="hi"] :is(p, li, label, button, input, textarea, select, summary) {
+  letter-spacing: 0;
+}

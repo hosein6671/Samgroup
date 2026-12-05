@@ -1,0 +1,115 @@
+{
+  "source": "https://samgp.com/fa/contact-us",
+  "capturedAt": "2026-12-04",
+  "evidence": "Visible public contact links and footer labels in fa/en/ar, completing masked inputs and empty editor repeater placeholders.",
+  "fields": {
+    "contact-us": {
+      "generalEmail": "Info@Samgp.com",
+      "salesEmail": "Sales@samgp.com"
+    }
+  },
+  "localizedFields": {
+    "en": {
+      "footer": {
+        "lists": {
+          "columns": [
+            {
+              "source": "0",
+              "heading": "Products"
+            },
+            {
+              "source": "1",
+              "heading": "Company"
+            }
+          ],
+          "company_links": [
+            {
+              "label": "About Us",
+              "source": "0"
+            },
+            {
+              "label": "Quality & Certifications",
+              "source": "1"
+            },
+            {
+              "label": "Insights",
+              "source": "2"
+            },
+            {
+              "label": "FAQ",
+              "source": "3"
+            }
+          ]
+        }
+      }
+    },
+    "ar": {
+      "footer": {
+        "lists": {
+          "columns": [
+            {
+              "source": "0",
+              "heading": "Products"
+            },
+            {
+              "source": "1",
+              "heading": "Company"
+            }
+          ],
+          "company_links": [
+            {
+              "label": "About Us",
+              "source": "0"
+            },
+            {
+              "label": "Quality & Certifications",
+              "source": "1"
+            },
+            {
+              "label": "Insights",
+              "source": "2"
+            },
+            {
+              "label": "FAQ",
+              "source": "3"
+            }
+          ]
+        }
+      }
+    },
+    "fa": {
+      "footer": {
+        "lists": {
+          "columns": [
+            {
+              "source": "0",
+              "heading": "محصولات"
+            },
+            {
+              "source": "1",
+              "heading": "شرکت"
+            }
+          ],
+          "company_links": [
+            {
+              "label": "درباره ما",
+              "source": "0"
+            },
+            {
+              "label": "کیفیت و گواهی‌نامه‌ها",
+              "source": "1"
+            },
+            {
+              "label": "مقالات",
+              "source": "2"
+            },
+            {
+              "label": "پرسش‌های متداول",
+              "source": "3"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

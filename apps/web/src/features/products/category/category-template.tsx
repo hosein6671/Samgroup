@@ -210,7 +210,7 @@ export function ProductCategoryTemplate({
         <CategoryDocumentation {...props} />
         <CategoryFaq {...props} />
         <CategoryRelated {...props} />
-        <ClosingCta locale={locale} />
+        <ClosingCta locale={locale} copyOverride={content.closingCta} />
       </main>
 
       <SiteFooter locale={locale} />

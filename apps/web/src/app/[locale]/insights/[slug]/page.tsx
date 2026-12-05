@@ -1,3 +1,4 @@
+import { postMetadata } from "@/features/blog/post-metadata";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
@@ -5,8 +6,8 @@ import type { ReactNode } from "react";
 import { PostTemplate } from "@/features/blog/post-template";
 import { PostUnavailable } from "@/features/blog/post-unavailable";
 import { resolvePost } from "@/features/blog/resolve-post";
-import { pageAlternates, localePath } from "@/features/seo/alternates";
-import { JsonLd } from "@/features/seo/json-ld";
+import { localePath } from "@/features/seo/alternates";
+import { JsonLd, type JsonLdObject } from "@/features/seo/json-ld";
 import { absoluteUrl } from "@/features/seo/site";
 import { articleJsonLd, breadcrumbJsonLd } from "@/features/seo/structured-data";
 import { ROUTES } from "@/features/site/site-routes";
@@ -85,7 +86,7 @@ async function findRecentPosts(
  * page have nothing to describe, and naming the requested slug in a `<title>` would echo
  * caller-supplied text while implying the article is real.
  *
- * No description is emitted. `BlogPost` has no `excerpt` column, and cutting the body at a character
+ * Descriptions come only from published editorial SEO. `BlogPost` has no `excerpt` column, and cutting the body at a character
  * count to produce one would publish a sentence the editor never wrote — the same rule the card
  * holds to.
  */
@@ -99,30 +100,8 @@ export async function generateMetadata({
 
   if (!result.ok) return {};
 
-  /*
-   * The canonical is built from the record's **resolved** slug, not from the requested one.
-   *
-   * The API resolves an article's slug per locale, so a request can legitimately arrive on one
-   * spelling and resolve to the record's own — and the canonical must name the record, or two URLs
-   * claim to be the same page without either pointing at the other.
-   *
-   * No `hreflang`. Article slugs are localized and `BlogPostResponse` carries no alternates list, so
-   * there is no record of which locales this post is genuinely translated into; inventing the set by
-   * assuming every active locale would be the false-language signal
-   * `features/seo/alternates.ts` exists to prevent.
-   */
-  return {
-    title: result.record.title,
-    ...(result.record.featuredImage
-      ? {
-          openGraph: { images: [absoluteUrl(result.record.featuredImage.url)] },
-          twitter: { images: [absoluteUrl(result.record.featuredImage.url)] },
-        }
-      : {}),
-    alternates: pageAlternates({
-      canonicalPath: articlePath(locale, result.record.slug),
-    }),
-  };
+  const defaultCode = (await getActiveLocales()).find((item) => item.isDefault)?.code;
+  return postMetadata(result.record, locale, defaultCode);
 }
 
 /** One article's site-relative path. The index's segment is structural; the slug is localized. */
@@ -148,7 +127,9 @@ export default async function InsightPostPage({
   const [locales, result] = await Promise.all([getActiveLocales(), resolvePost(slug, locale)]);
 
   if (result.ok) {
-    const url = absoluteUrl(articlePath(locale, result.record.slug));
+    const url = absoluteUrl(
+      result.record.seo?.canonicalUrl || articlePath(locale, result.record.slug),
+    );
     const recentPosts = await findRecentPosts(locale, result.record.slug);
 
     return (
@@ -163,14 +144,17 @@ export default async function InsightPostPage({
          * BlogPost-owned Media record.
          */}
         <JsonLd
-          data={articleJsonLd({
-            url,
-            headline: result.record.title,
-            datePublished: result.record.publishedAt,
-            dateModified: result.record.updatedAt,
-            locale,
-            imageUrl: result.record.featuredImage?.url,
-          })}
+          data={
+            (result.record.seo?.structuredDataOverride as JsonLdObject | null | undefined) ??
+            articleJsonLd({
+              url,
+              headline: result.record.title,
+              datePublished: result.record.publishedAt,
+              dateModified: result.record.updatedAt,
+              locale: result.record.contentLocale ?? locale,
+              imageUrl: result.record.featuredImage?.url,
+            })
+          }
         />
         <JsonLd
           data={breadcrumbJsonLd([

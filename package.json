@@ -2,9 +2,9 @@
   "name": "sam-group-platform",
   "version": "0.1.0",
   "private": true,
-  "packageManager": "pnpm@11.20.0",
+  "packageManager": "pnpm@11.29.0",
   "engines": {
-    "node": ">=24.0.0"
+    "node": ">=24.23.0"
   },
   "scripts": {
     "build": "turbo run build",
@@ -28,19 +28,19 @@
     "prepare": "husky"
   },
   "dependencies": {
-    "@prisma/adapter-pg": "7.9.1",
-    "@prisma/client": "7.9.1",
-    "argon2": "0.44.0"
+    "@prisma/adapter-pg": "7.10.1",
+    "@prisma/client": "7.10.1",
+    "argon2": "0.45.2"
   },
   "devDependencies": {
     "@sam-group/eslint-config": "workspace:*",
-    "eslint": "^10.8.0",
-    "eslint-config-prettier": "^10.1.8",
+    "eslint": "^10.16.0",
+    "eslint-config-prettier": "^10.1.9",
     "husky": "^9.1.7",
-    "lint-staged": "^17.3.0",
-    "prettier": "^3.9.6",
-    "prisma": "7.9.1",
-    "tsx": "^4.23.11",
-    "turbo": "^2.10.8"
+    "lint-staged": "^17.6.3",
+    "prettier": "^3.10.2",
+    "prisma": "7.10.1",
+    "tsx": "^4.23.15",
+    "turbo": "^2.11.13"
   }
 }

@@ -7,3 +7,5 @@
  * outside the token system (docs/design/DESIGN_SYSTEM.md §12).
  */
 @import "@sam-group/config/tailwind";
+
+@import "../i18n/hindi.css";

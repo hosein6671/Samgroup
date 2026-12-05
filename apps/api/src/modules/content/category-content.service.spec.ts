@@ -45,3 +45,27 @@ describe("published category narrative", () => {
     await expect(service.read("base-oils", "en")).rejects.toThrow("unavailable");
   });
 });
+
+describe("published category actions", () => {
+  it("projects action text but never editor-provided destinations", async () => {
+    const find = jest.fn().mockResolvedValue({
+      docs: [
+        {
+          categoryKey: "base-oils",
+          _status: "published",
+          closingHeading: "متن پایانی",
+          closingActionLabel: "درخواست اختصاصی",
+          closingHref: "https://untrusted.invalid",
+        },
+      ],
+    });
+    const service = new CategoryContentService({ find } as unknown as PayloadClient);
+    expect(await service.read("base-oils", "fa")).toEqual({
+      available: true,
+      fields: {
+        closingHeading: "متن پایانی",
+        closingActionLabel: "درخواست اختصاصی",
+      },
+    });
+  });
+});

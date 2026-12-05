@@ -58,6 +58,19 @@ describe("content editor save actions", () => {
     expect(state.message).toContain("changed");
     expect(mocks.revalidate).not.toHaveBeenCalled();
   });
+  it("keeps a translated Product save and its public invalidation scoped to that locale", async () => {
+    mocks.patch.mockResolvedValue({ ok: true, data: { revision: "4", slug: "example" } });
+    const input = form();
+    input.set("locale", "hi");
+    expect((await saveContent(previous, input)).saved).toBe(true);
+    expect(mocks.patch).toHaveBeenCalledWith(
+      "/admin/products/product-id",
+      expect.objectContaining({ locale: "hi" }),
+      { accessToken: "server-only-token" },
+    );
+    expect(mocks.revalidate).toHaveBeenCalledWith("/hi/products/example");
+    expect(mocks.revalidate).not.toHaveBeenCalledWith("/en/products/example");
+  });
   it("does not write without editorial access", async () => {
     mocks.access.mockResolvedValue({ state: "forbidden" });
     expect((await saveContent(previous, form())).saved).toBe(false);

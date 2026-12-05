@@ -58,9 +58,9 @@ import { getActiveLocales } from "@/lib/locales";
  * both trees carry `noindex, nofollow` from their own layouts, and the proof route is what this
  * one is validated against.
  */
-const PRODUCTS_TITLE = "Petroleum Products & Lubricants | SAM Group";
+const PRODUCTS_TITLE = "Six Petroleum Product Families | SAM Group";
 const PRODUCTS_DESCRIPTION =
-  "Browse SAM Group base oils, lubricant additives, automotive and industrial lubricants, marine oils, antifreeze, and coolants by family, application, or grade.";
+  "Explore six SAM Group product families, from base oils and additives to automotive, industrial and marine lubricants, antifreeze and coolants.";
 const PRODUCTS_IMAGE = "/images/products-portfolio-review.webp";
 
 /**
@@ -75,7 +75,7 @@ export async function generateMetadata({
   const { locale } = await params;
   const canonical = `/${locale}/products`;
 
-  return {
+  return structuralMetadata("products-landing", locale, {
     title: contentText(locale, PRODUCTS_TITLE),
     description: contentText(locale, PRODUCTS_DESCRIPTION),
     alternates: { canonical },
@@ -99,7 +99,7 @@ export async function generateMetadata({
       description: contentText(locale, PRODUCTS_DESCRIPTION),
       images: [PRODUCTS_IMAGE],
     },
-  };
+  });
 }
 
 export const PRODUCTS_SEO = {

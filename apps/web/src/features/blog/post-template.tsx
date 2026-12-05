@@ -5,6 +5,7 @@ import "../home/flagship.css";
 import "./insights.css";
 
 import { SiteFooter } from "@/features/site/site-footer";
+import { entityLocaleTargets } from "@/features/site/entity-locale-targets";
 import { SiteNav, type SiteNavProps } from "@/features/site/site-nav";
 import { ROUTES } from "@/features/site/site-routes";
 
@@ -76,7 +77,15 @@ export function PostTemplate({
 
   return (
     <div data-brand="flagship">
-      <SiteNav locale={locale} locales={locales} />
+      <SiteNav
+        locale={locale}
+        locales={locales}
+        localeTargets={
+          post.seo
+            ? entityLocaleTargets(locales, locale, post.slug, "insights", post.seo.alternates)
+            : undefined
+        }
+      />
 
       <main id="main-content">
         <article>
@@ -90,7 +99,9 @@ export function PostTemplate({
                     <a href={`/${locale}${ROUTES.insights}`}>{t("Insights")}</a>
                   </li>
                   {/* The current page: marked as such rather than linked to itself. */}
-                  <li aria-current="page">{post.title}</li>
+                  <li aria-current="page" lang={post.titleLocale} dir="auto">
+                    {post.title}
+                  </li>
                 </ol>
               </nav>
 
@@ -112,7 +123,9 @@ export function PostTemplate({
                 </span>
               </p>
 
-              <h1 className="fs-d1 in-post-title">{post.title}</h1>
+              <h1 className="fs-d1 in-post-title" lang={post.titleLocale} dir="auto">
+                {post.title}
+              </h1>
 
               {localeFallback && (
                 <p className="in-fallback-note in-fallback-note--dark">
@@ -145,7 +158,12 @@ export function PostTemplate({
                  * that renders a `BlogPost.content` value as markup rather than text, and it does
                  * so only after that sanitization boundary — never on the raw column.
                  */}
-                <div className="in-post-content" dangerouslySetInnerHTML={{ __html: html }} />
+                <div
+                  className="in-post-content"
+                  lang={post.contentLocale}
+                  dir="auto"
+                  dangerouslySetInnerHTML={{ __html: html }}
+                />
 
                 {/*
                  * Rendered only when the post actually carries tags — no row exists in `blog_tags`
@@ -170,7 +188,12 @@ export function PostTemplate({
                 </p>
               </div>
 
-              <ArticleSidebar toc={toc} recentPosts={recentPosts} locale={locale} />
+              <ArticleSidebar
+                toc={toc}
+                tocLocale={post.contentLocale}
+                recentPosts={recentPosts}
+                locale={locale}
+              />
             </div>
           </section>
         </article>

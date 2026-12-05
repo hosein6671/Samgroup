@@ -1,4 +1,5 @@
 import { createElement, type ReactNode } from "react";
+import { translator, type Translate } from "@/i18n/translate";
 
 import {
   inlinePlainText,
@@ -181,5 +182,31 @@ export function structuralEditorDefaults(
               : {}),
           },
         }),
+  };
+}
+
+/** Ordinary prose overrides only; blank or missing fields retain the current localized copy. */
+export function structuralTranslator(
+  scope: StructuralScope,
+  locale: string,
+  fields: StructuralFields = {},
+): Translate {
+  const fallback = translator(locale);
+  const overrides = new Map<string, string>();
+  for (const [section, slots] of Object.entries(STRUCTURAL_DEFAULTS[scope])) {
+    const raw = fields[section];
+    const values =
+      raw && typeof raw === "object" && !Array.isArray(raw) ? (raw as Record<string, unknown>) : {};
+    for (const [key, source] of Object.entries(slots as Record<string, string>)) {
+      const value = values[key];
+      if (typeof value === "string" && value.trim()) overrides.set(source, inlinePlainText(value));
+    }
+  }
+  return (source, values) => {
+    const override = overrides.get(source);
+    if (override === undefined) return fallback(source, values);
+    return override.replace(/\{(\w+)\}/g, (match, key: string) =>
+      values && Object.hasOwn(values, key) ? String(values[key]) : match,
+    );
   };
 }

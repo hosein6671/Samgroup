@@ -46,3 +46,6 @@ AGENTS.md
 
 # Misc
 .vercel/
+
+# Local security-upgrade backups and verification tooling
+/tmp/security-upgrade/

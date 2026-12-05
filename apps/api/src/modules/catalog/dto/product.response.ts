@@ -159,6 +159,9 @@ export type ProductGradeSummaryResponse = {
 };
 
 export type ProductDetailResponse = {
+  /** Actual language of the published editorial snapshot; may be the default on fallback. */
+  editorialLocale?: string;
+  editorialDirection?: "ltr" | "rtl";
   editorial?: import("@sam-group/types").ProductEditorialSections;
   id: string;
   name: string;

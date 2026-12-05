@@ -94,16 +94,24 @@ export interface Config {
   db: {
     defaultIDType: number;
   };
-  fallbackLocale: ('false' | 'none' | 'null') | false | null | ('en' | 'fa' | 'ar') | ('en' | 'fa' | 'ar')[];
+  fallbackLocale:
+    | ('false' | 'none' | 'null')
+    | false
+    | null
+    | ('en' | 'fa' | 'ar' | 'hi' | 'fr')
+    | ('en' | 'fa' | 'ar' | 'hi' | 'fr')[];
   globals: {
     'about-us': AboutUs;
     'customized-solutions': CustomizedSolution;
     'quality-certifications': QualityCertification;
     'contact-us': ContactUs;
     'faq-page': FaqPage;
+    'request-a-quote': RequestAQuote;
     home: Home;
     'products-landing': ProductsLanding;
     'export-logistics': ExportLogistic;
+    'contact-page': ContactPage;
+    'product-finder': ProductFinder;
     header: Header;
     footer: Footer;
   };
@@ -113,13 +121,16 @@ export interface Config {
     'quality-certifications': QualityCertificationsSelect<false> | QualityCertificationsSelect<true>;
     'contact-us': ContactUsSelect<false> | ContactUsSelect<true>;
     'faq-page': FaqPageSelect<false> | FaqPageSelect<true>;
+    'request-a-quote': RequestAQuoteSelect<false> | RequestAQuoteSelect<true>;
     home: HomeSelect<false> | HomeSelect<true>;
     'products-landing': ProductsLandingSelect<false> | ProductsLandingSelect<true>;
     'export-logistics': ExportLogisticsSelect<false> | ExportLogisticsSelect<true>;
+    'contact-page': ContactPageSelect<false> | ContactPageSelect<true>;
+    'product-finder': ProductFinderSelect<false> | ProductFinderSelect<true>;
     header: HeaderSelect<false> | HeaderSelect<true>;
     footer: FooterSelect<false> | FooterSelect<true>;
   };
-  locale: 'en' | 'fa' | 'ar';
+  locale: 'en' | 'fa' | 'ar' | 'hi' | 'fr';
   widgets: {
     collections: CollectionsWidget;
   };
@@ -162,11 +173,13 @@ export interface User {
   enableAPIKey?: boolean | null;
   apiKey?: string | null;
   apiKeyIndex?: string | null;
+  hasAPIKey?: boolean | null;
   email: string;
   resetPasswordToken?: string | null;
   resetPasswordExpiration?: string | null;
   salt?: string | null;
   hash?: string | null;
+  resetPasswordRequestedAt?: string | null;
   loginAttempts?: number | null;
   lockUntil?: string | null;
   sessions?:
@@ -292,6 +305,7 @@ export interface Media {
    */
   alt: string;
   prefix?: string | null;
+  _objectKey?: string | null;
   updatedAt: string;
   createdAt: string;
   url?: string | null;
@@ -346,6 +360,30 @@ export interface ProductCategoryContent {
   documentationHeading: string;
   documentationIntro: string;
   documentationNote: string;
+  /**
+   * Empty keeps the existing copy. The action destination is fixed.
+   */
+  heroPrimaryLabel?: string | null;
+  /**
+   * Empty keeps the existing copy. The action destination is fixed.
+   */
+  heroSecondaryLabel?: string | null;
+  /**
+   * Empty keeps the existing copy. The action destination is fixed.
+   */
+  closingEyebrow?: string | null;
+  /**
+   * Empty keeps the existing copy. The action destination is fixed.
+   */
+  closingHeading?: string | null;
+  /**
+   * Empty keeps the existing copy. The action destination is fixed.
+   */
+  closingDescription?: string | null;
+  /**
+   * Empty keeps the existing copy. The action destination is fixed.
+   */
+  closingActionLabel?: string | null;
   /**
    * Optional. Every field falls back to the page's own content when left empty — an empty title or description is never shipped.
    */
@@ -536,11 +574,13 @@ export interface UsersSelect<T extends boolean = true> {
   enableAPIKey?: T;
   apiKey?: T;
   apiKeyIndex?: T;
+  hasAPIKey?: T;
   email?: T;
   resetPasswordToken?: T;
   resetPasswordExpiration?: T;
   salt?: T;
   hash?: T;
+  resetPasswordRequestedAt?: T;
   loginAttempts?: T;
   lockUntil?: T;
   sessions?:
@@ -590,6 +630,7 @@ export interface PagesSelect<T extends boolean = true> {
 export interface MediaSelect<T extends boolean = true> {
   alt?: T;
   prefix?: T;
+  _objectKey?: T;
   updatedAt?: T;
   createdAt?: T;
   url?: T;
@@ -634,6 +675,12 @@ export interface ProductCategoryContentSelect<T extends boolean = true> {
   documentationHeading?: T;
   documentationIntro?: T;
   documentationNote?: T;
+  heroPrimaryLabel?: T;
+  heroSecondaryLabel?: T;
+  closingEyebrow?: T;
+  closingHeading?: T;
+  closingDescription?: T;
+  closingActionLabel?: T;
   seo?:
     | T
     | {
@@ -761,6 +808,10 @@ export interface AboutUs {
     imageCaption?: string | null;
   };
   whoWeAre?: {
+    /**
+     * Label only; the product family count is computed automatically.
+     */
+    familyCountLabel?: string | null;
     heading?: string | null;
     body?: {
       root: {
@@ -1038,6 +1089,11 @@ export interface CustomizedSolution {
           id?: string | null;
         }[]
       | null;
+  };
+  scope?: {
+    eyebrow?: string | null;
+    heading?: string | null;
+    lead?: string | null;
   };
   /**
    * Claim-controlled requirement dimensions. Do not add availability, performance, MOQ or formulation claims without approved evidence.
@@ -1457,6 +1513,27 @@ export interface FaqPage {
      */
     keywords?: string[] | null;
   };
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "request-a-quote".
+ */
+export interface RequestAQuote {
+  id: number;
+  eyebrow: string;
+  heading: string;
+  lead: string;
+  /**
+   * Optional. Not yet rendered anywhere — see this field's own note.
+   */
+  image?: (number | null) | Media;
+  /**
+   * Optional caption. Unused while `image` has no render slot.
+   */
+  imageCaption?: string | null;
   _status?: ('draft' | 'published') | null;
   updatedAt?: string | null;
   createdAt?: string | null;
@@ -2071,6 +2148,153 @@ export interface ExportLogistic {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "contact-page".
+ */
+export interface ContactPage {
+  id: number;
+  hero: {
+    eyebrow: string;
+    heading: string;
+    lead: string;
+    action: string;
+  };
+  pathways: {
+    eyebrow: string;
+    heading: string;
+  };
+  directory: {
+    eyebrow: string;
+    heading: string;
+    lead: string;
+  };
+  faq: {
+    eyebrow: string;
+    heading: string;
+    action: string;
+  };
+  lists?: {
+    pathways?:
+      | {
+          source: '0' | '1' | '2' | '3';
+          title?: string | null;
+          detail?: string | null;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  /**
+   * Optional. Every field falls back to the page's own content when left empty — an empty title or description is never shipped.
+   */
+  seo?: {
+    /**
+     * Falls back to the page title.
+     */
+    metaTitle?: string | null;
+    /**
+     * Falls back to the page's own content. Aim for roughly 150–160 characters.
+     */
+    metaDescription?: string | null;
+    /**
+     * Override only. Leave empty unless this page deliberately points at another URL.
+     */
+    canonicalUrl?: string | null;
+    /**
+     * Falls back to the meta title.
+     */
+    ogTitle?: string | null;
+    /**
+     * Falls back to the meta description.
+     */
+    ogDescription?: string | null;
+    twitterCardType?: ('summary' | 'summary_large_image') | null;
+    /**
+     * Falls back to the Open Graph title.
+     */
+    twitterTitle?: string | null;
+    /**
+     * Falls back to the Open Graph description.
+     */
+    twitterDescription?: string | null;
+    /**
+     * Uncheck to mark this page noindex.
+     */
+    robotsIndex?: boolean | null;
+    /**
+     * Uncheck to mark this page nofollow.
+     */
+    robotsFollow?: boolean | null;
+    /**
+     * Internal content planning. Not a ranking factor in modern search.
+     */
+    keywords?: string[] | null;
+  };
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "product-finder".
+ */
+export interface ProductFinder {
+  id: number;
+  hero: {
+    heading: string;
+    lead: string;
+  };
+  lists?: {};
+  /**
+   * Optional. Every field falls back to the page's own content when left empty — an empty title or description is never shipped.
+   */
+  seo?: {
+    /**
+     * Falls back to the page title.
+     */
+    metaTitle?: string | null;
+    /**
+     * Falls back to the page's own content. Aim for roughly 150–160 characters.
+     */
+    metaDescription?: string | null;
+    /**
+     * Override only. Leave empty unless this page deliberately points at another URL.
+     */
+    canonicalUrl?: string | null;
+    /**
+     * Falls back to the meta title.
+     */
+    ogTitle?: string | null;
+    /**
+     * Falls back to the meta description.
+     */
+    ogDescription?: string | null;
+    twitterCardType?: ('summary' | 'summary_large_image') | null;
+    /**
+     * Falls back to the Open Graph title.
+     */
+    twitterTitle?: string | null;
+    /**
+     * Falls back to the Open Graph description.
+     */
+    twitterDescription?: string | null;
+    /**
+     * Uncheck to mark this page noindex.
+     */
+    robotsIndex?: boolean | null;
+    /**
+     * Uncheck to mark this page nofollow.
+     */
+    robotsFollow?: boolean | null;
+    /**
+     * Internal content planning. Not a ranking factor in modern search.
+     */
+    keywords?: string[] | null;
+  };
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "header".
  */
 export interface Header {
@@ -2166,6 +2390,7 @@ export interface AboutUsSelect<T extends boolean = true> {
   whoWeAre?:
     | T
     | {
+        familyCountLabel?: T;
         heading?: T;
         body?: T;
         bodyHtml?: T;
@@ -2330,6 +2555,13 @@ export interface CustomizedSolutionsSelect<T extends boolean = true> {
               description?: T;
               id?: T;
             };
+      };
+  scope?:
+    | T
+    | {
+        eyebrow?: T;
+        heading?: T;
+        lead?: T;
       };
   whatCanWeCustomize?:
     | T
@@ -2549,6 +2781,21 @@ export interface FaqPageSelect<T extends boolean = true> {
         robotsFollow?: T;
         keywords?: T;
       };
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "request-a-quote_select".
+ */
+export interface RequestAQuoteSelect<T extends boolean = true> {
+  eyebrow?: T;
+  heading?: T;
+  lead?: T;
+  image?: T;
+  imageCaption?: T;
   _status?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -2963,6 +3210,103 @@ export interface ExportLogisticsSelect<T extends boolean = true> {
               id?: T;
             };
       };
+  seo?:
+    | T
+    | {
+        metaTitle?: T;
+        metaDescription?: T;
+        canonicalUrl?: T;
+        ogTitle?: T;
+        ogDescription?: T;
+        twitterCardType?: T;
+        twitterTitle?: T;
+        twitterDescription?: T;
+        robotsIndex?: T;
+        robotsFollow?: T;
+        keywords?: T;
+      };
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "contact-page_select".
+ */
+export interface ContactPageSelect<T extends boolean = true> {
+  hero?:
+    | T
+    | {
+        eyebrow?: T;
+        heading?: T;
+        lead?: T;
+        action?: T;
+      };
+  pathways?:
+    | T
+    | {
+        eyebrow?: T;
+        heading?: T;
+      };
+  directory?:
+    | T
+    | {
+        eyebrow?: T;
+        heading?: T;
+        lead?: T;
+      };
+  faq?:
+    | T
+    | {
+        eyebrow?: T;
+        heading?: T;
+        action?: T;
+      };
+  lists?:
+    | T
+    | {
+        pathways?:
+          | T
+          | {
+              source?: T;
+              title?: T;
+              detail?: T;
+              id?: T;
+            };
+      };
+  seo?:
+    | T
+    | {
+        metaTitle?: T;
+        metaDescription?: T;
+        canonicalUrl?: T;
+        ogTitle?: T;
+        ogDescription?: T;
+        twitterCardType?: T;
+        twitterTitle?: T;
+        twitterDescription?: T;
+        robotsIndex?: T;
+        robotsFollow?: T;
+        keywords?: T;
+      };
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "product-finder_select".
+ */
+export interface ProductFinderSelect<T extends boolean = true> {
+  hero?:
+    | T
+    | {
+        heading?: T;
+        lead?: T;
+      };
+  lists?: T | {};
   seo?:
     | T
     | {

@@ -1,3 +1,9 @@
+const { translations, exactFaq } = vi.hoisted(() => ({ translations: vi.fn(), exactFaq: vi.fn() }));
+vi.mock("@/features/seo/page-translations", async (original) => ({
+  ...(await original<typeof import("@/features/seo/page-translations")>()),
+  publishedPageTranslations: translations,
+}));
+vi.mock("@/features/faq/published-faq", () => ({ publishedFaqTranslation: exactFaq }));
 const { publishedStructural } = vi.hoisted(() => ({ publishedStructural: vi.fn() }));
 vi.mock("@/features/content/published-structural", () => ({ publishedStructural }));
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -13,7 +19,6 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const { getActiveLocales } = vi.hoisted(() => ({ getActiveLocales: vi.fn() }));
 const { getSitemapEntries } = vi.hoisted(() => ({ getSitemapEntries: vi.fn() }));
-const { getBlogPosts } = vi.hoisted(() => ({ getBlogPosts: vi.fn() }));
 const { resolvePrivacyPolicy } = vi.hoisted(() => ({ resolvePrivacyPolicy: vi.fn() }));
 
 vi.mock("@/lib/locales", () => ({ getActiveLocales }));
@@ -21,7 +26,6 @@ vi.mock("@/lib/seo", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@/lib/seo")>()),
   getSitemapEntries,
 }));
-vi.mock("@/lib/blog", () => ({ getBlogPosts }));
 vi.mock("@/features/legal/privacy-policy", () => ({
   PRIVACY_POLICY_SLUG: "privacy-policy",
   resolvePrivacyPolicy,
@@ -39,10 +43,11 @@ const ORIGINAL_ORIGIN = process.env.SITE_PUBLIC_URL;
 
 beforeEach(() => {
   publishedStructural.mockReset().mockResolvedValue({ fields: {} });
+  translations.mockReset().mockResolvedValue({ codes: ["en"], defaultCode: "en" });
+  exactFaq.mockReset().mockResolvedValue([]);
   delete process.env.SITE_PUBLIC_URL;
   getActiveLocales.mockReset().mockResolvedValue(LOCALES);
   getSitemapEntries.mockReset().mockResolvedValue([]);
-  getBlogPosts.mockReset().mockResolvedValue({ ok: false, reason: "unreachable" });
   resolvePrivacyPolicy.mockReset().mockResolvedValue({ ok: false, reason: "not-found" });
 });
 
@@ -172,87 +177,50 @@ describe("Product Family pages come from the API, per translated locale", () => 
   });
 });
 
-describe("published articles", () => {
-  it("lists each post by its own last-modified date, not its publication date", async () => {
-    getBlogPosts.mockResolvedValue({
-      ok: true,
-      posts: [
-        {
-          slug: "first-post",
-          publishedAt: "2026-08-01T00:00:00.000Z",
-          updatedAt: "2026-08-05T00:00:00.000Z",
-        },
-      ],
-      total: 1,
-      page: 1,
-      limit: 20,
-    });
-
+describe("published article sitemap evidence", () => {
+  it("uses the API publication timestamp for each language", async () => {
+    getSitemapEntries.mockResolvedValue([
+      {
+        entityType: "BlogPost",
+        entityId: "a",
+        locale: "en",
+        slug: "first-post",
+        lastModified: "2026-08-05T00:00:00.000Z",
+      },
+      {
+        entityType: "BlogPost",
+        entityId: "a",
+        locale: "fa",
+        slug: "first-post",
+        lastModified: "2026-08-08T00:00:00.000Z",
+      },
+    ]);
     const result = await sitemap();
-    const article = result.find((entry) => entry.url.endsWith("/en/insights/first-post"));
-
-    expect(article).toBeDefined();
-    // Distinct from `publishedAt` above, and asserted against that value specifically — a
-    // regression that reads the wrong field would still pass a test using the same timestamp for
-    // both.
-    expect(article?.lastModified).toEqual(new Date("2026-08-05T00:00:00.000Z"));
+    expect(
+      result.find((entry) => entry.url.endsWith("/en/insights/first-post"))?.lastModified,
+    ).toEqual(new Date("2026-08-05T00:00:00.000Z"));
+    expect(
+      result.find((entry) => entry.url.endsWith("/fa/insights/first-post"))?.lastModified,
+    ).toEqual(new Date("2026-08-08T00:00:00.000Z"));
   });
-
-  it("walks pages until the reported total is covered", async () => {
-    getBlogPosts
-      .mockResolvedValueOnce({
-        ok: true,
-        posts: [
-          {
-            slug: "a",
-            publishedAt: "2026-08-01T00:00:00.000Z",
-            updatedAt: "2026-08-01T00:00:00.000Z",
-          },
-        ],
-        total: 2,
-        page: 1,
-        limit: 1,
-      })
-      .mockResolvedValueOnce({
-        ok: true,
-        posts: [
-          {
-            slug: "b",
-            publishedAt: "2026-08-02T00:00:00.000Z",
-            updatedAt: "2026-08-02T00:00:00.000Z",
-          },
-        ],
-        total: 2,
-        page: 2,
-        limit: 1,
-      });
-
+  it("omits inactive languages and articles canonicalized elsewhere", async () => {
+    getSitemapEntries.mockResolvedValue([
+      { entityType: "BlogPost", entityId: "a", locale: "de", slug: "a" },
+      {
+        entityType: "BlogPost",
+        entityId: "b",
+        locale: "en",
+        slug: "b",
+        canonicalUrl: "https://samgp.com/en/insights/other",
+      },
+    ]);
+    expect((await urls()).some((url) => /insights\//.test(url))).toBe(false);
+  });
+  it("keeps structural pages when publication evidence is unavailable", async () => {
+    getSitemapEntries.mockResolvedValue(null);
     const listed = await urls();
-
-    expect(listed).toContain("https://samgp.com/en/insights/a");
-    expect(listed).toContain("https://samgp.com/en/insights/b");
-    expect(getBlogPosts).toHaveBeenCalledTimes(2);
-  });
-
-  it("stops rather than looping when the API stops answering mid-walk", async () => {
-    getBlogPosts
-      .mockResolvedValueOnce({
-        ok: true,
-        posts: [
-          {
-            slug: "a",
-            publishedAt: "2026-08-01T00:00:00.000Z",
-            updatedAt: "2026-08-01T00:00:00.000Z",
-          },
-        ],
-        total: 500,
-        page: 1,
-        limit: 1,
-      })
-      .mockResolvedValue({ ok: false, reason: "unreachable" });
-
-    expect(await urls()).toContain("https://samgp.com/en/insights/a");
-    expect(getBlogPosts).toHaveBeenCalledTimes(2);
+    expect(listed).toContain("https://samgp.com/en/insights");
+    expect(listed.some((url) => /insights\//.test(url))).toBe(false);
   });
 });
 
@@ -324,15 +292,46 @@ it("omits categories whose published canonical points elsewhere", async () => {
 });
 
 it("omits a structural page that is noindex, canonicalized elsewhere, or unavailable", async () => {
-  publishedStructural.mockImplementation(async (scope: string) =>
-    scope === "home"
-      ? { fields: {}, seo: { robotsIndex: false } }
-      : scope === "products-landing"
-        ? { fields: {}, seo: { canonicalUrl: "https://example.com/catalogue" } }
-        : null,
-  );
+  translations.mockResolvedValue({ codes: [], defaultCode: "en" });
   const result = await urls();
   expect(result).not.toContain("https://samgp.com/en");
   expect(result).not.toContain("https://samgp.com/en/products");
   expect(result).not.toContain("https://samgp.com/en/export-logistics");
+});
+
+it("does not submit a translated Finder or use contact channels as page evidence", async () => {
+  translations.mockImplementation(async (scope: string) => ({
+    codes: ["product-finder", "contact-us"].includes(scope) ? ["en", "fa"] : ["en"],
+    defaultCode: "en",
+  }));
+  const listed = await urls();
+  expect(listed).not.toContain("https://samgp.com/fa/products/finder");
+  expect(listed).not.toContain("https://samgp.com/fa/contact-us");
+});
+it("checks publication of every CMS structural page, including the default locale", async () => {
+  translations.mockResolvedValue({ codes: [], defaultCode: "en" });
+  const listed = await urls();
+  for (const path of [
+    "/about-us",
+    "/customized-solutions",
+    "/quality-certifications",
+    "/contact-us",
+    "/contact-us/request-a-quote",
+  ])
+    expect(listed).not.toContain("https://samgp.com/en" + path);
+  expect(listed).toContain("https://samgp.com/en/insights");
+});
+it("submits published equivalents for each of the five active languages", async () => {
+  getActiveLocales.mockResolvedValue([...LOCALES, { code: "hi" }, { code: "fr" }]);
+  translations.mockImplementation(async (scope: string) => ({
+    codes: scope === "home" ? ["en", "fa", "ar", "hi", "fr"] : ["en"],
+    defaultCode: "en",
+  }));
+  const listed = await urls();
+  for (const code of ["en", "fa", "ar", "hi", "fr"])
+    expect(listed).toContain("https://samgp.com/" + code);
+});
+it("does not submit a fallback privacy policy under the requested language", async () => {
+  resolvePrivacyPolicy.mockResolvedValue({ ok: true, localeFallback: true, page: {} });
+  expect(await urls()).not.toContain("https://samgp.com/en/privacy-policy");
 });

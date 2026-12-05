@@ -69,6 +69,10 @@ export type BlogPostListItemResponse = {
 };
 
 export type BlogPostDetailResponse = {
+  /** Additive fields; older API responses remain readable by Web during rollout. */
+  titleLocale?: string;
+  contentLocale?: string;
+  seo?: import("@sam-group/types").SeoFields;
   id: string;
   title: string;
   slug: string;

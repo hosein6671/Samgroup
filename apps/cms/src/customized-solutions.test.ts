@@ -129,6 +129,7 @@ describe("customized solutions schema", () => {
       "hero",
       "introduction",
       "process",
+      "scope",
       "whatCanWeCustomize",
       "seo",
     ]);
