@@ -99,14 +99,15 @@ export const dynamicParams = false;
  * which would bake the deployed container's gate state in at whatever it was at process start.
  */
 export function generateMetadata(): Metadata {
+  const robots = robotsMetadata();
   return {
     metadataBase: siteUrl(),
     applicationName: "SAM Group",
     authors: [{ name: "SAM Group", url: siteUrl().href }],
     creator: "SAM Group",
     publisher: "SAM Group",
-    // Inherited by every page in this tree. See the module note: P1 is not the SEO launch.
-    robots: robotsMetadata(),
+    // When open, let pages set their own policy. Next adds noindex to 404 responses.
+    ...(robots.index ? {} : { robots }),
   };
 }
 

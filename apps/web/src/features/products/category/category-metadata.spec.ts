@@ -1,4 +1,5 @@
 import { afterEach, describe, expect, it } from "vitest";
+import { categoryTranslations } from "@/features/seo/entity-translations";
 import { getCategoryContent } from "./data";
 import { categoryMetadata } from "./category-metadata";
 import type { SeoFields } from "@sam-group/types";
@@ -10,6 +11,31 @@ describe("category published SEO", () => {
     else process.env.SITE_SEO_INDEXING = original;
   });
   const content = getCategoryContent("base-oils")!;
+  it("links only active canonical translations of the same family in both directions", () => {
+    const entries = ["en", "fa", "ar", "hi"].map((locale) => ({
+      locale,
+      entityId: "1",
+      entityType: "Category",
+      slug: "base-oils",
+      ...(locale === "ar" ? { canonicalUrl: "/en/products/base-oils" } : {}),
+    }));
+    entries.push({ ...entries[0]!, entityId: "2", slug: "other" });
+    const locales = ["en", "fa", "ar"].map((code) => ({ code }));
+    for (const code of ["en", "fa"]) {
+      const translations = categoryTranslations(entries, locales, "base-oils", code);
+      expect(
+        categoryMetadata(content, code, undefined, false, translations, "en").alternates?.languages,
+      ).toEqual({
+        en: "https://samgp.com/en/products/base-oils",
+        fa: "https://samgp.com/fa/products/base-oils",
+        "x-default": "https://samgp.com/en/products/base-oils",
+      });
+      expect(
+        categoryMetadata(content, code, undefined, true, translations, "en").alternates?.languages,
+      ).toBeUndefined();
+    }
+    expect(categoryTranslations(entries, locales, "base-oils", "ar")).toEqual([]);
+  });
   it("keeps the global launch gate above page preferences", () => {
     delete process.env.SITE_SEO_INDEXING;
     expect(

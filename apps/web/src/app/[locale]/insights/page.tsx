@@ -4,7 +4,11 @@ import type { ReactNode } from "react";
 
 import { InsightsTemplate } from "@/features/blog/insights-template";
 import { readInsightsQuery } from "@/features/blog/insights-query";
-import { structuralAlternates, localePath } from "@/features/seo/alternates";
+import { insightTranslations } from "@/features/seo/entity-translations";
+import { isIndexingEnabled } from "@/features/seo/indexing";
+import { getSitemapEntries } from "@/lib/seo";
+import { defaultLocale } from "@/lib/locale-contract";
+import { pageAlternates, localePath } from "@/features/seo/alternates";
 import { JsonLd } from "@/features/seo/json-ld";
 import { absoluteUrl } from "@/features/seo/site";
 import { collectionPageJsonLd } from "@/features/seo/structured-data";
@@ -37,9 +41,7 @@ const DESCRIPTION = "Articles published by SAM Group.";
  * unfiltered, page-1 URL, and that is exactly what is emitted here — deliberately built from the
  * route rather than from `searchParams`, so no query string can ever reach it.
  *
- * `robots` is still not declared. `app/[locale]/layout.tsx` owns that for the whole tree and a
- * route-level override would be a second answer to a settled question. No `hreflang`: the index's
- * own chrome is code-owned English in all three locales.
+ * Include secondary indexes only where there is published article content.
  */
 export async function generateMetadata({
   params,
@@ -47,11 +49,21 @@ export async function generateMetadata({
   readonly params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const { locale } = await params;
+  const [locales, entries] = await Promise.all([getActiveLocales(), getSitemapEntries()]);
+  const primary = defaultLocale(locales).code;
+  const codes = insightTranslations(entries, locales, primary);
+  const enabled = isIndexingEnabled();
 
   return {
     title: contentText(locale, TITLE),
     description: contentText(locale, DESCRIPTION),
-    alternates: structuralAlternates(locale, ROUTES.insights),
+    alternates: pageAlternates({
+      canonicalPath: localePath(locale, ROUTES.insights),
+      defaultLocaleCode: primary,
+      translations: codes.includes(locale) ? codes.map((code) => ({ locale: code, slug: "" })) : [],
+      pathForLocale: (code) => localePath(code, ROUTES.insights),
+    }),
+    robots: { index: enabled && codes.includes(locale), follow: enabled },
     openGraph: {
       type: "website",
       siteName: "SAM Group",

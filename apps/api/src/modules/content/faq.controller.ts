@@ -27,14 +27,14 @@ export class FaqService {
       // The locale's own question and answer, never a fallback to English.
       locale,
       "fallback-locale": "none",
+      // Publication is shared across locales. Filter before pagination, even for English.
+      "where[question][exists]": "true",
+      "where[answer][exists]": "true",
       depth: "0",
       sort: "sortOrder,entryKey",
       page: String(query.page),
       limit: String(query.limit),
     };
-    // Another locale lists only the entries translated into it. `question` and `answer` are
-    // localized and both required, so an entry with a question in this locale has an answer too.
-    if (locale !== "en") filters["where[question][exists]"] = "true";
     if (query.category) filters["where[topic][equals]"] = query.category;
     if (query.relatedCategory)
       filters["where[relatedCategoryKeys][contains]"] = query.relatedCategory;

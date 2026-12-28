@@ -40,6 +40,23 @@ describe("published category narrative", () => {
       expect.objectContaining({ locale: "fa", "fallback-locale": "none" }),
     );
   });
+  it("requires published localized narrative for shared slug discovery", async () => {
+    const doc = {
+      categoryKey: "base-oils",
+      _status: "published",
+      heroTitle: "title",
+      overviewText: "body",
+    };
+    find
+      .mockResolvedValueOnce({ docs: [doc] })
+      .mockResolvedValueOnce({ docs: [{ ...doc, heroSupportingText: "text" }] });
+    expect((await service.sitemapPolicies("fa")).get("base-oils")?.translated).toBe(false);
+    expect((await service.sitemapPolicies("fa")).get("base-oils")?.translated).toBe(true);
+    expect(find).toHaveBeenCalledWith(
+      "product-category-content",
+      expect.objectContaining({ locale: "fa", "fallback-locale": "none" }),
+    );
+  });
   it("does not turn upstream failure into empty content", async () => {
     find.mockRejectedValue(new Error("unavailable"));
     await expect(service.read("base-oils", "en")).rejects.toThrow("unavailable");

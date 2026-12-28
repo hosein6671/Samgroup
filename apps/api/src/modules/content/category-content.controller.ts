@@ -82,23 +82,32 @@ export class CategoryContentService {
       ...(doc.seo ? { seo: normalizeSeo(doc.seo, locale, []) } : {}),
     };
   }
-  async sitemapPolicies(): Promise<Map<string, SeoFields>> {
+  async sitemapPolicies(
+    locale: string,
+  ): Promise<Map<string, { translated: boolean; seo?: SeoFields }>> {
     const result = await this.payload.find("product-category-content", {
       "where[_status][equals]": "published",
-      locale: "en",
+      locale,
       "fallback-locale": "none",
       depth: "0",
       limit: "100",
     });
-    const policies = new Map<string, SeoFields>();
+    const policies = new Map<string, { translated: boolean; seo?: SeoFields }>();
     for (const doc of result.docs) {
       if (
         doc._status === "published" &&
         typeof doc.categoryKey === "string" &&
-        CATEGORY_CONTENT_KEYS.includes(doc.categoryKey) &&
-        doc.seo
-      )
-        policies.set(doc.categoryKey, normalizeSeo(doc.seo, "en", []));
+        CATEGORY_CONTENT_KEYS.includes(doc.categoryKey)
+      ) {
+        // A shared slug is valid when the published narrative exists without locale fallback.
+        const translated = [doc.heroTitle, doc.heroSupportingText, doc.overviewText].every(
+          (value) => typeof value === "string" && value.trim().length > 0,
+        );
+        policies.set(doc.categoryKey, {
+          translated,
+          ...(doc.seo ? { seo: normalizeSeo(doc.seo, locale, []) } : {}),
+        });
+      }
     }
     return policies;
   }

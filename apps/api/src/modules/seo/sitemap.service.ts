@@ -1,5 +1,6 @@
+import { LocalesService } from "../localization/locales.service";
 import { CategoryContentService } from "../content/category-content.controller";
-import { Injectable } from "@nestjs/common";
+import { Injectable, Logger } from "@nestjs/common";
 
 // Value imports, not `import type`: emitDecoratorMetadata writes constructor parameter types
 // into design:paramtypes at runtime, and a type-only import erases to nothing.
@@ -32,6 +33,8 @@ import type { SitemapEntryResponse } from "./dto/sitemap-entry.response";
  */
 @Injectable()
 export class SitemapService {
+  private readonly logger = new Logger(SitemapService.name);
+
   constructor(
     private readonly prisma: PrismaService,
     private readonly categories: CategoriesService,
@@ -40,6 +43,7 @@ export class SitemapService {
     private readonly categoryContent: CategoryContentService,
     private readonly products: ProductsService,
     private readonly blog: BlogPostsService,
+    private readonly locales: LocalesService,
   ) {}
 
   /**
@@ -50,7 +54,7 @@ export class SitemapService {
    * covering every language. A `?locale=` filter would hand it a partial sitemap.
    */
   async findEntries(): Promise<SitemapEntryResponse[]> {
-    const [candidates, locale] = await Promise.all([
+    const [candidates, locale, active] = await Promise.all([
       // Read through CategoriesService, not `prisma.category`: `categories` belongs to the
       // Catalog module and ARCHITECTURE.md §Modules routes cross-module access through the
       // owning module's service interface.
@@ -61,20 +65,33 @@ export class SitemapService {
       // locale carries `isDefault`. The `Locale` table is not queried here: LocaleResolution
       // reads it through LocalesService, which LocalizationModule owns.
       this.localeResolution.resolve(),
+      this.locales.findActive(),
     ]);
-
-    const [productEntries, blogEntries] = await Promise.all([
-      this.productEntries(locale.defaultCode),
-      this.blogEntries(locale.defaultCode),
-    ]);
-    if (candidates.length === 0) return [...productEntries, ...blogEntries];
 
     const entityIds = candidates.map((candidate) => candidate.id);
-
-    const [translated, excluded, policies] = await Promise.all([
-      this.translations.findTranslatedSlugsForEntities(ContentEntityType.Category, entityIds),
-      this.findExcludedPairs(ContentEntityType.Category, entityIds),
-      this.categoryContent.sitemapPolicies(),
+    // Keep independent sources parallel. A failed locale must not erase unrelated URLs
+    // or expose a page whose indexing policy could not be read.
+    const [productEntries, blogEntries, translated, excluded, policies] = await Promise.all([
+      this.productEntries(locale.defaultCode),
+      this.blogEntries(locale.defaultCode),
+      entityIds.length
+        ? this.translations.findTranslatedSlugsForEntities(ContentEntityType.Category, entityIds)
+        : [],
+      entityIds.length
+        ? this.findExcludedPairs(ContentEntityType.Category, entityIds)
+        : new Set<string>(),
+      Promise.all(
+        (entityIds.length ? active : []).map(async ({ code }) => {
+          try {
+            return { code, pages: await this.categoryContent.sitemapPolicies(code) };
+          } catch {
+            this.logger.warn(
+              `Category policies unavailable for ${code}, omitting these sitemap entries`,
+            );
+            return { code, pages: null };
+          }
+        }),
+      ),
     ]);
 
     const slugsByEntity = new Map<string, { locale: string; slug: string }[]>();
@@ -87,6 +104,8 @@ export class SitemapService {
     }
 
     const entries: SitemapEntryResponse[] = [];
+    const policyByLocale = new Map(policies.map(({ code, pages }) => [code, pages]));
+    const keys = new Map(candidates.map(({ id, slug }) => [id, slug]));
 
     for (const candidate of candidates) {
       // The default locale's slug is the entity's own column, always present, and emitted
@@ -99,19 +118,26 @@ export class SitemapService {
         slug: candidate.slug,
       });
 
-      for (const row of slugsByEntity.get(candidate.id) ?? []) {
+      const slugs = new Map(
+        (slugsByEntity.get(candidate.id) ?? []).map((row) => [row.locale, row.slug]),
+      );
+      for (const { code, pages } of policies) {
+        if (!slugs.has(code) && pages?.get(candidate.slug)?.translated)
+          slugs.set(code, candidate.slug);
+      }
+      for (const [code, slug] of [...slugs].sort(([a], [b]) => a.localeCompare(b))) {
         // A `slug` translation row written FOR the default locale is skipped rather than
         // emitted twice: the base column is authoritative for that locale, and a duplicate
         // <url> is a sitemap error. Same guard as buildAlternates.
-        if (row.locale === locale.defaultCode) {
+        if (code === locale.defaultCode) {
           continue;
         }
 
         entries.push({
           entityType: ContentEntityType.Category,
           entityId: candidate.id,
-          locale: row.locale,
-          slug: row.slug,
+          locale: code,
+          slug,
         });
       }
     }
@@ -120,7 +146,10 @@ export class SitemapService {
     // entities by id, and within an entity the default locale followed by the rest by code.
     return [
       ...entries.flatMap((entry) => {
-        const policy = entry.locale === "en" ? policies.get(entry.slug) : undefined;
+        const key = keys.get(entry.entityId);
+        const pages = policyByLocale.get(entry.locale);
+        if (!pages) return [];
+        const policy = key ? pages.get(key)?.seo : undefined;
         if (policy)
           return policy.robotsIndex
             ? [{ ...entry, ...(policy.canonicalUrl ? { canonicalUrl: policy.canonicalUrl } : {}) }]

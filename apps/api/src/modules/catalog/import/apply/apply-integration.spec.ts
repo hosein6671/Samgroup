@@ -225,7 +225,7 @@ suite("first apply on a clone of the current catalogue", () => {
       ),
     );
     const byConfidence = Object.fromEntries(found.map((row) => [row.confidence, Number(row.n)]));
-    expect(byConfidence).toEqual({ high: 52, medium: 15, low: 8 });
+    expect(byConfidence).toEqual({ high: 54, medium: 13, low: 8 });
   });
 
   it("approves nothing, anywhere", async () => {

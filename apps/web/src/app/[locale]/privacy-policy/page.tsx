@@ -89,7 +89,7 @@ import { getActiveLocales } from "@/lib/locales";
  * choices. Where no value exists at any step the key is omitted rather than filled with a guess, so
  * this route never writes meta copy about a legal document.
  *
- * Every non-success outcome returns `{}`. A 404 and an unavailable page have nothing to describe,
+ * Every non-success outcome disables indexing. A 404 and an unavailable page have nothing to describe,
  * and naming the route in a `<title>` would imply a policy exists.
  */
 export async function generateMetadata({
@@ -112,7 +112,7 @@ export async function generateMetadata({
    * On `not-found` the component calls `notFound()` immediately afterwards and Next renders its
    * own not-found page, so the canonical never reaches a rendered document in that case.
    */
-  if (!result.ok) return { alternates };
+  if (!result.ok) return { alternates, robots: { index: false, follow: false } };
 
   const { seo, title } = result.page;
 

@@ -1,6 +1,8 @@
 import { isIndexingEnabled } from "@/features/seo/indexing";
 import { pageAlternates } from "@/features/seo/alternates";
 import { defaultLocale } from "@/lib/locale-contract";
+import { categoryTranslations } from "@/features/seo/entity-translations";
+import { getSitemapEntries } from "@/lib/seo";
 import { categoryMetadata } from "@/features/products/category/category-metadata";
 import { getPublishedCategoryData } from "@/features/products/category/published-category-content";
 import { notFound } from "next/navigation";
@@ -135,8 +137,19 @@ export async function generateMetadata({
 
   const content = categoryContentFor(slug, locale);
   if (content) {
-    const published = await getPublishedCategoryData(slug, locale);
-    return categoryMetadata(content, locale, published?.seo, published === null);
+    const [published, locales, entries] = await Promise.all([
+      getPublishedCategoryData(slug, locale),
+      getActiveLocales(),
+      getSitemapEntries(),
+    ]);
+    return categoryMetadata(
+      content,
+      locale,
+      published?.seo,
+      published === null,
+      categoryTranslations(entries, locales, slug, locale),
+      defaultLocale(locales).code,
+    );
   }
 
   /*

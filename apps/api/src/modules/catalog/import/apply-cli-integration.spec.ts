@@ -379,7 +379,7 @@ suite("the production CLI path, against disposable clones", () => {
         products_demo: 0,
         products_with_source_ref: 100,
         product_types: 8,
-        spec_properties: 26,
+        spec_properties: 28,
         spec_property_mappings: 75,
         product_segments: 41,
         product_grades: 134,

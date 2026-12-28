@@ -1,3 +1,4 @@
+import { canonicalEntry, insightTranslations } from "@/features/seo/entity-translations";
 import { GLOBAL_PAGE_PATHS, publishedPageTranslations } from "@/features/seo/page-translations";
 import { structuralInSitemap } from "@/features/content/structural-seo";
 import { getFaqPageContent, faqInSitemap } from "@/features/faq/page-content";
@@ -35,12 +36,8 @@ import type { MetadataRoute } from "next";
  *
  * ── What is deliberately excluded, and why ──────────────────────────────────
  *
- * - **Non-default locales of structural routes.** `/fa/export-logistics` returns 200 and serves
- *   **English** copy: structural page text is code-owned and untranslated. Submitting all three
- *   locales would submit three near-identical English pages, which is a duplicate-content signal
- *   rather than an international one. The default locale is the honest single entry until the
- *   structural copy is translated — see `features/seo/alternates.ts` for the same reasoning applied
- *   to `hreflang`.
+ * - Secondary structural routes without translation evidence, including Insights indexes
+ *   without any published article in the requested language.
  * Product detail candidates also come from the API publication interface.
  * - **The Product Finder, and any filtered or paginated view.** SEO_ARCHITECTURE.md §7: only clean,
  *   unfiltered list URLs are submitted, never query-parameter combinations.
@@ -183,17 +180,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const url = absoluteUrl(
       `${localePath(entry.locale, section)}/${encodeURIComponent(entry.slug)}`,
     );
-    if (entry.canonicalUrl) {
-      try {
-        if (absoluteUrl(entry.canonicalUrl) !== url) continue;
-      } catch {
-        continue;
-      }
-    }
+    if (!canonicalEntry(entry, section)) continue;
     urls.push({
       url,
       ...(entry.lastModified ? { lastModified: new Date(entry.lastModified) } : {}),
     });
+  }
+
+  for (const code of insightTranslations(entries, locales, primary)) {
+    if (code !== primary) urls.push({ url: absoluteUrl(localePath(code, ROUTES.insights)) });
   }
 
   // Additional structural locales require both translated chrome and actual published content.

@@ -591,10 +591,15 @@ suite("public Specification exposure", () => {
       const page = await products.findAll(EN, { page: 1, limit: 100 } as never);
       expect(page.products.map((row) => row.slug)).toContain(PROBE_SLUG);
       expect(page.total).toBe(productsBeforeProbe + 1);
-      expect(Object.keys(page.products[0] ?? {}).sort()).toEqual([
+      const probe = page.products.find((row) => row.slug === PROBE_SLUG);
+      expect(probe?.featuredImage).toBeNull();
+      expect(probe?.applicationGroup).toBeNull();
+      expect(Object.keys(probe ?? {}).sort()).toEqual([
+        "applicationGroup",
         "categoryId",
         "createdAt",
         "description",
+        "featuredImage",
         "id",
         "name",
         "slug",

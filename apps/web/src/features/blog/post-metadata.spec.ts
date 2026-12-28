@@ -63,6 +63,17 @@ describe("article metadata from publication evidence", () => {
     expect(metadata.title).toBe(post.title);
     expect(metadata.alternates?.languages).toBeUndefined();
   });
+  it("keeps English fallback out of translated results, including legacy responses", () => {
+    vi.stubEnv("SITE_SEO_INDEXING", "true");
+    for (const meta of [
+      postMetadata(post, "fa", "en", true),
+      postMetadata({ ...post, seo, contentLocale: "en" }, "fr", "en"),
+      postMetadata({ ...post, seo, titleLocale: "en" }, "fr", "en"),
+    ]) {
+      expect(meta.robots).toEqual({ index: false, follow: true });
+      expect(meta.alternates?.languages).toBeUndefined();
+    }
+  });
   it("uses explicit canonical and social overrides", () => {
     const metadata = postMetadata(
       {
