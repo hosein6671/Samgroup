@@ -59,6 +59,21 @@ afterEach(() => {
 const urls = async (): Promise<string[]> => (await sitemap()).map((entry) => entry.url);
 
 describe("structural routes", () => {
+  it("lists secondary Insights indexes only for translated canonical posts", async () => {
+    getSitemapEntries.mockResolvedValue([
+      { entityType: "BlogPost", entityId: "a", locale: "fa", slug: "post" },
+      {
+        entityType: "BlogPost",
+        entityId: "a",
+        locale: "ar",
+        slug: "post",
+        canonicalUrl: "/en/insights/post",
+      },
+    ]);
+    const result = await urls();
+    expect(result).toContain("https://samgp.com/fa/insights");
+    expect(result).not.toContain("https://samgp.com/ar/insights");
+  });
   it("lists the nine indexable structural pages in the default locale", async () => {
     expect(await urls()).toEqual([
       "https://samgp.com/en",

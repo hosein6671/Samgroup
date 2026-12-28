@@ -8,8 +8,13 @@ export function postMetadata(
   post: BlogPostDetailResponse,
   locale: string,
   defaultCode?: string,
+  localeFallback = false,
 ): Metadata {
   const seo = post.seo;
+  const fallback =
+    localeFallback ||
+    [post.titleLocale, post.contentLocale].some((code) => code !== undefined && code !== locale);
+  const enabled = isIndexingEnabled();
   const canonical = seo?.canonicalUrl || `/${locale}/insights/${encodeURIComponent(post.slug)}`;
   const title = seo?.metaTitle || post.title;
   const description = seo?.metaDescription || undefined;
@@ -23,19 +28,15 @@ export function postMetadata(
     ...(description ? { description } : {}),
     alternates: pageAlternates({
       canonicalPath: canonical,
-      translations: seo?.alternates,
+      translations: fallback || seo?.robotsIndex === false ? [] : seo?.alternates,
       defaultLocaleCode: defaultCode,
       pathForLocale: (code, slug) => `/${code}/insights/${encodeURIComponent(slug)}`,
     }),
-    ...(seo
-      ? {
-          keywords: seo.keywords,
-          robots: {
-            index: isIndexingEnabled() && seo.robotsIndex,
-            follow: isIndexingEnabled() && seo.robotsFollow,
-          },
-        }
-      : {}),
+    keywords: seo?.keywords,
+    robots: {
+      index: enabled && !fallback && seo?.robotsIndex !== false,
+      follow: enabled && seo?.robotsFollow !== false,
+    },
     openGraph: {
       type: "article",
       title: seo?.ogTitle || title,

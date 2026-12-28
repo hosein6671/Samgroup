@@ -1,3 +1,4 @@
+import { LocalizationModule } from "../localization/localization.module";
 import { BlogModule } from "../blog/blog.module";
 import { ContentModule } from "../content/content.module";
 import { Module } from "@nestjs/common";
@@ -32,6 +33,7 @@ import { SitemapService } from "./sitemap.service";
     PrismaModule,
     ContentTranslationModule,
     LocaleResolutionModule,
+    LocalizationModule,
     CatalogModule,
     BlogModule,
     ContentModule,

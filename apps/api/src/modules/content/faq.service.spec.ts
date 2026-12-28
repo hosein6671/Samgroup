@@ -43,16 +43,20 @@ describe("published shared FAQ", () => {
     findPage.mockRejectedValue(new Error("unavailable"));
     await expect(service.list(new FaqQuery(), "en")).rejects.toThrow("unavailable");
   });
-  it("lists only the entries translated into another locale, never English fallbacks", async () => {
-    findPage.mockResolvedValue({ docs: [], total: 0 });
-    expect(await service.list(new FaqQuery(), "fa")).toEqual({ items: [], total: 0 });
-    expect(findPage).toHaveBeenCalledWith(
-      "faq-entries",
-      expect.objectContaining({
-        locale: "fa",
-        "fallback-locale": "none",
-        "where[question][exists]": "true",
-      }),
-    );
-  });
+  it.each(["en", "fa"])(
+    "requires both localized fields before pagination in %s",
+    async (locale) => {
+      findPage.mockResolvedValue({ docs: [], total: 0 });
+      expect(await service.list(new FaqQuery(), locale)).toEqual({ items: [], total: 0 });
+      expect(findPage).toHaveBeenCalledWith(
+        "faq-entries",
+        expect.objectContaining({
+          locale,
+          "fallback-locale": "none",
+          "where[question][exists]": "true",
+          "where[answer][exists]": "true",
+        }),
+      );
+    },
+  );
 });

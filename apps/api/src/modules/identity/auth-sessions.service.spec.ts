@@ -64,7 +64,9 @@ describeWithDatabase("AuthSessionsService, against PostgreSQL", () => {
   let users: UsersService;
 
   beforeAll(async () => {
-    prisma = new PrismaService(new ConfigService({ databaseUrl: DATABASE_URL }));
+    prisma = new PrismaService(
+      new ConfigService({ databaseUrl: DATABASE_URL, databasePoolMax: 5 }),
+    );
     await prisma.onModuleInit();
     sessions = new AuthSessionsService(prisma);
     users = new UsersService(prisma);

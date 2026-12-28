@@ -1,3 +1,4 @@
+import { pageAlternates } from "@/features/seo/alternates";
 import { localizeContent } from "@/i18n/localize-content";
 import type { Metadata } from "next";
 import type { SeoFields } from "@sam-group/types";
@@ -10,6 +11,8 @@ export function categoryMetadata(
   locale: string,
   seo?: SeoFields,
   unavailable = false,
+  translations: readonly { locale: string; slug: string }[] = [],
+  defaultCode?: string,
 ): Metadata {
   if (seo) seo = localizeContent(locale, seo);
   const canonical = seo?.canonicalUrl || `/${locale}/products/${content.familyId}`;
@@ -23,7 +26,17 @@ export function categoryMetadata(
     title,
     description,
     keywords: seo?.keywords,
-    alternates: { canonical },
+    alternates:
+      !unavailable &&
+      seo?.robotsIndex !== false &&
+      translations.some((row) => row.locale === locale)
+        ? pageAlternates({
+            canonicalPath: canonical,
+            translations,
+            defaultLocaleCode: defaultCode,
+            pathForLocale: (code, slug) => `/${code}/products/${encodeURIComponent(slug)}`,
+          })
+        : { canonical },
     robots: {
       index: enabled && (seo?.robotsIndex ?? true),
       follow: enabled && (seo?.robotsFollow ?? true),

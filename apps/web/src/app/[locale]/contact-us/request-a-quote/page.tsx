@@ -1,4 +1,4 @@
-import { translatedGlobalAlternates } from "@/features/seo/page-translations";
+import { publishedPageRobots, translatedGlobalAlternates } from "@/features/seo/page-translations";
 import type { Metadata } from "next";
 import { contentText, localizeContent } from "@/i18n/localize-content";
 import type { ReactNode } from "react";
@@ -40,6 +40,7 @@ export async function generateMetadata({
   return {
     title: contentText(locale, TITLE),
     description: contentText(locale, DESCRIPTION),
+    robots: await publishedPageRobots("request-a-quote", locale),
     alternates: await translatedGlobalAlternates(
       "request-a-quote",
       locale,

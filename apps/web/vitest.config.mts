@@ -61,6 +61,8 @@ export default defineConfig({
   },
   test: {
     environment: "node",
+    // Unit tests opt into an API explicitly. Never inherit a running server from the build.
+    env: { API_INTERNAL_URL: "", SITE_SEO_INDEXING: "false" },
     // Colocated with source, per TESTING_STRATEGY.md §"Test files colocated with source".
     include: ["src/**/*.spec.{ts,tsx}"],
   },

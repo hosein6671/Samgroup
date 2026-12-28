@@ -2,7 +2,18 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { findTags } from "@test/element-tree";
 
-import LocaleLayout from "./layout";
+import LocaleLayout, { generateMetadata } from "./layout";
+
+it("keeps the closed gate without inheriting index on a not-found response", () => {
+  try {
+    vi.stubEnv("SITE_SEO_INDEXING", "false");
+    expect(generateMetadata().robots).toEqual({ index: false, follow: false });
+    vi.stubEnv("SITE_SEO_INDEXING", "true");
+    expect(generateMetadata().robots).toBeUndefined();
+  } finally {
+    vi.unstubAllEnvs();
+  }
+});
 
 /**
  * The document's language identity — `<html lang>` and `<html dir>`.

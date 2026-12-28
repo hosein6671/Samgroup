@@ -101,7 +101,7 @@ export async function generateMetadata({
   if (!result.ok) return {};
 
   const defaultCode = (await getActiveLocales()).find((item) => item.isDefault)?.code;
-  return postMetadata(result.record, locale, defaultCode);
+  return postMetadata(result.record, locale, defaultCode, result.localeFallback);
 }
 
 /** One article's site-relative path. The index's segment is structural; the slug is localized. */

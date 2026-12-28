@@ -1,3 +1,4 @@
+import type { LocalesService } from "../localization/locales.service";
 import type { SeoFields } from "@sam-group/types";
 import type { CategoryContentService } from "../content/category-content.controller";
 import { ContentEntityType } from "../../common/content/content-entity-type";
@@ -35,6 +36,8 @@ type Stubs = {
 };
 
 type Overrides = {
+  unavailable?: string;
+  localized?: Map<string, { translated: boolean; seo?: SeoFields }>;
   policies?: Map<string, SeoFields>;
   candidates?: { id: string; slug: string }[];
   translations?: { entityId: string; locale: string; value: string }[];
@@ -76,7 +79,12 @@ function createService(overrides: Overrides = {}): Stubs {
     new ContentTranslationService(prisma),
     localeResolution,
     {
-      sitemapPolicies: jest.fn().mockResolvedValue(overrides.policies ?? new Map()),
+      sitemapPolicies: jest.fn(async (code: string) => {
+        if (code === overrides.unavailable) throw new Error("unavailable");
+        return code === "fa"
+          ? (overrides.localized ?? new Map())
+          : new Map([...(overrides.policies ?? [])].map(([key, seo]) => [key, { seo }]));
+      }),
     } as unknown as CategoryContentService,
     {
       findEditorialSitemapCandidates: jest
@@ -86,12 +94,44 @@ function createService(overrides: Overrides = {}): Stubs {
     {
       findSitemapCandidates: jest.fn().mockResolvedValue(overrides.blogCandidates ?? []),
     } as unknown as BlogPostsService,
+    {
+      findActive: async () => [{ code: "en" }, { code: "fa" }, { code: "ar" }],
+    } as unknown as LocalesService,
   );
 
   return { service, findSitemapCandidates, translationFindMany, seoMetaFindMany, resolve };
 }
 
 describe("SitemapService.findEntries", () => {
+  it("isolates failed category policy reads by locale without advertising unknown policies", async () => {
+    const { service } = createService({
+      unavailable: "fa",
+      translations: [translationRow(BASE_OILS.id, "fa", "local")],
+      productCandidates: [{ id: "p", slug: "product", locales: ["fa"] }],
+    });
+    expect((await service.findEntries()).map((row) => row.slug)).toEqual(["base-oils", "product"]);
+  });
+  it("includes published shared slugs, preferring translated slugs and respecting local exclusions", async () => {
+    const localized = new Map([[BASE_OILS.slug, { translated: true }]]);
+    expect((await createService({ localized }).service.findEntries()).map((e) => e.slug)).toEqual([
+      "base-oils",
+      "base-oils",
+    ]);
+    expect(
+      (
+        await createService({
+          localized,
+          translations: [translationRow(BASE_OILS.id, "fa", "local")],
+        }).service.findEntries()
+      ).map((e) => e.slug),
+    ).toEqual(["base-oils", "local"]);
+    const blocked = new Map([
+      [BASE_OILS.slug, { translated: true, seo: { robotsIndex: false } as SeoFields }],
+    ]);
+    expect(
+      (await createService({ localized: blocked }).service.findEntries()).map((e) => e.locale),
+    ).toEqual(["en"]);
+  });
   it("includes content-backed Products even when no Category candidates exist", async () => {
     const { service } = createService({
       candidates: [],

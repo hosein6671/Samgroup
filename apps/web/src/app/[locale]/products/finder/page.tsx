@@ -1,6 +1,4 @@
 import { structuralMetadata } from "@/features/content/structural-seo";
-import { Suspense } from "react";
-import type { ComponentProps } from "react";
 import { publishedStructural } from "@/features/content/published-structural";
 import type { Metadata } from "next";
 import { contentText } from "@/i18n/localize-content";
@@ -123,7 +121,10 @@ export default async function ProductFinderPage({
   readonly searchParams: Promise<Record<string, string | string[] | undefined>>;
 }): Promise<ReactNode> {
   const [{ locale }, rawQuery] = await Promise.all([params, searchParams]);
-  const locales = await getActiveLocales();
+  const [locales, copy] = await Promise.all([
+    getActiveLocales(),
+    publishedStructural("product-finder", locale),
+  ]);
 
   const query = readFinderQuery(rawQuery);
 
@@ -152,24 +153,12 @@ export default async function ProductFinderPage({
   });
 
   return (
-    <Suspense
-      fallback={
-        <ProductFinderTemplate
-          locales={locales}
-          locale={locale}
-          query={query}
-          products={products}
-        />
-      }
-    >
-      <PublishedFinder locales={locales} locale={locale} query={query} products={products} />
-    </Suspense>
+    <ProductFinderTemplate
+      locales={locales}
+      locale={locale}
+      query={query}
+      products={products}
+      editorial={copy?.fields}
+    />
   );
-}
-
-async function PublishedFinder(
-  props: ComponentProps<typeof ProductFinderTemplate>,
-): Promise<ReactNode> {
-  const copy = await publishedStructural("product-finder", props.locale);
-  return <ProductFinderTemplate {...props} editorial={copy?.fields} />;
 }
