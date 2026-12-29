@@ -19,6 +19,24 @@
 #      and restart nginx.
 # ---------------------------------------------------------------------------
 
+# Store only immutable Next build assets. Leave HTML and router responses uncached.
+proxy_cache_path /var/cache/nginx/sam-assets levels=1:2 keys_zone=sam_assets:2m max_size=64m inactive=24h;
+map "$upstream_status:$upstream_http_cache_control" $sam_skip_asset_store {
+    default 1;
+    "200:public, max-age=31536000, immutable" 0;
+}
+
+# Cache only the public XML response on this separate path.
+proxy_cache_path /var/cache/nginx/sam-sitemap keys_zone=sam_sitemap:1m max_size=8m inactive=15m;
+map $request_uri $sam_skip_sitemap {
+    default 1;
+    /sitemap.xml 0;
+}
+map "$upstream_status:$upstream_http_content_type:$upstream_http_cache_control" $sam_unverified_sitemap {
+    default 1;
+    "200:application/xml:public, max-age=0, must-revalidate" 0;
+}
+
 resolver 127.0.0.11 valid=10s ipv6=off;
 
 # No nginx version in the Server header or on error pages.
@@ -104,6 +122,41 @@ server {
     # ever needs it, so from outside it is simply absent.
     location /api/ {
         return 404;
+    }
+
+    location ^~ /_next/static/ {
+        set $web_upstream ${SAM_WEB_UPSTREAM};
+        proxy_pass $web_upstream;
+        proxy_cache sam_assets;
+        proxy_cache_key "$host$request_uri";
+        proxy_cache_bypass $args $http_authorization $http_cookie;
+        proxy_no_cache $args $http_authorization $http_cookie $sam_skip_asset_store;
+        proxy_cache_lock on;
+    }
+
+    location = /sitemap.xml {
+        set $web_upstream ${SAM_WEB_UPSTREAM};
+        proxy_pass $web_upstream;
+        # No client cookies, authorization, forwarded host or Next router state in the cache.
+        proxy_pass_request_headers off;
+        proxy_set_header Host ${SAM_PUBLIC_HOST};
+        proxy_set_header X-Forwarded-Proto https;
+        proxy_set_header Connection "";
+        proxy_cache sam_sitemap;
+        proxy_cache_key "sam-public-sitemap-v1";
+        proxy_cache_bypass $sam_skip_sitemap;
+        proxy_no_cache $sam_skip_sitemap $sam_unverified_sitemap;
+        # Only the exact public XML response above may override Next's zero freshness.
+        proxy_ignore_headers Cache-Control;
+        proxy_cache_valid 200 3m;
+        proxy_cache_lock on;
+        proxy_cache_lock_timeout 55s;
+        proxy_cache_lock_age 55s;
+        proxy_cache_background_update on;
+        proxy_cache_use_stale updating;
+        gzip on;
+        gzip_types application/xml;
+        gzip_vary on;
     }
 
     location / {
