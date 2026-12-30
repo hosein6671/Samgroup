@@ -30,6 +30,13 @@
    1 · FLAGSHIP TOKENS
    ============================================================================ */
 
+/* Match Shabnam's line wrapping during the swap without fetching another font. */
+@font-face {
+  font-family: ShabnamMetrics;
+  src: local("Tahoma");
+  size-adjust: 98%;
+}
+
 [data-brand="flagship"] {
   /* --- Raw palette, from the approved prototype --- */
   --fs-ink: #030b1f;
@@ -4008,7 +4015,12 @@
 }
 .fs-cine-grain {
   position: absolute;
-  inset: -50%;
+  /* Keep the same overscan and tile origin when font loading resizes the hero. */
+  top: 0;
+  left: 0;
+  width: 200%;
+  height: 200%;
+  transform: translate(-25%, -25%);
   z-index: 3;
   opacity: 0.05;
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
@@ -4977,15 +4989,15 @@ html[data-loader="active"] .fs-loader {
   inset-inline: 0;
   height: 50.5vh;
   background: var(--fs-ink);
-  transition:
-    height 1s cubic-bezier(0.77, 0, 0.18, 1),
-    transform 0.9s var(--e-entrance);
+  transition: transform 1s cubic-bezier(0.77, 0, 0.18, 1);
 }
 .fs-loader-half--top {
   top: 0;
+  --loader-travel: -35.5vh;
 }
 .fs-loader-half--bottom {
   bottom: 0;
+  --loader-travel: 35.5vh;
 }
 .fs-loader-in {
   position: absolute;
@@ -5038,12 +5050,13 @@ html[data-loader="active"] .fs-loader {
   opacity: 0;
 }
 .fs-loader[data-state="part"] .fs-loader-half {
-  height: 15vh;
+  /* Move 50.5vh panels outwards until the original 15vh bars remain visible. */
+  transform: translateY(var(--loader-travel));
 }
 /* No letterbox on narrow screens: the halves slide away instead. */
 @media (max-width: 960px) {
-  .fs-loader[data-state="part"] .fs-loader-half {
-    height: 50.5vh;
+  .fs-loader-half {
+    transition: transform 0.9s var(--e-entrance);
   }
   .fs-loader[data-state="part"] .fs-loader-half--top {
     transform: translateY(-100%);
@@ -5072,7 +5085,7 @@ html[data-loader="active"] .fs-loader {
 }
 @keyframes fs-loader-failsafe-part {
   to {
-    height: 15vh;
+    transform: translateY(var(--loader-travel));
   }
 }
 @keyframes fs-loader-failsafe-up {
