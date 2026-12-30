@@ -58,6 +58,9 @@ const mono = IBM_Plex_Mono({
   subsets: ["latin"],
   weight: ["400", "500"],
   variable: "--font-mono-src",
+  // Keep the 0.6em character advance while dates and reading times load.
+  adjustFontFallback: false,
+  fallback: ["Courier New", "monospace"],
   display: "swap",
 });
 
@@ -78,6 +81,9 @@ const persian = localFont({
     { path: "./fonts/shabnam/Shabnam-Bold.woff2", weight: "700", style: "normal" },
   ],
   variable: "--font-fa-src",
+  // Latin-based fallback metrics undercount Arabic-script line wraps.
+  adjustFontFallback: false,
+  fallback: ["ShabnamMetrics", "Arial"],
   display: "swap",
   preload: false,
 });
