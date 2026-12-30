@@ -30,6 +30,12 @@
    1 · FLAGSHIP TOKENS
    ============================================================================ */
 
+/* Keep the self-hosted display face if the server and client builds generated
+   different next/font class hashes. The generated variable always wins. */
+:where(html) {
+  --font-display-src: "Inter Tight", "Inter Tight Fallback";
+}
+
 /* Match Shabnam's line wrapping during the swap without fetching another font. */
 @font-face {
   font-family: ShabnamMetrics;
